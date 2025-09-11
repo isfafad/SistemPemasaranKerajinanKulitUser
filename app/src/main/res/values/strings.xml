@@ -41,4 +41,17 @@
     <string name="detail_jumlah_produk">"Jumlah : "</string>
     <string name="tambah_keranjang">Tambah Keranjang</string>
     <string name="lihat_keranjang">Lihat Keranjang</string>
+    <string name="keranjang_nama_produk">Bahan Kulit Sapi Motif Buaya</string>
+    <string name="keranjang_string_format_harga_produk">Rp. %1$s</string>
+    <string name="keranjang_total_berat_barang">Total berat barang</string>
+    <string name="keranjang_isi_total_berat_barang">%1$s Gram</string>
+    <string name="keranjang_invoice_COD">Invoice jika COD (Cash On Delivery)</string>
+    <string name="keranjang_subtotal">Subtotal</string>
+    <string name="keranjang_isi_subtotal">Rp. %1$s</string>
+    <string name="keranjang_biaya_pengiriman">Biaya Pengiriman</string>
+    <string name="keranjang_isi_biaya_pengiriman">Rp. 0</string>
+    <string name="keranjang_total">Total</string>
+    <string name="keranjang_isi_total">"Rp. %1$s "</string>
+    <string name="pesan_cod">Pesan COD</string>
+    <string name="pesan_paket">Pesan Paket</string>
 </resources>

@@ -8,6 +8,7 @@
     <color name="black">#FF000000</color>
     <color name="white">#FFFFFFFF</color>
     <color name="silver">#9AA59F</color>
+    <color name="silver_text">#6F7384</color>
     <color name="hijau_primary">#3C946C</color>
 
 </resources>
