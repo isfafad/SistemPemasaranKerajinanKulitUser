@@ -175,7 +175,7 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_marginTop="5dp"
-        android:layout_marginEnd="16dp"
+        android:layout_marginEnd="20dp"
         android:layout_marginStart="20dp"
         android:layout_marginBottom="16dp"
         tools:listitem="@layout/item_detail_pesanan"
@@ -272,7 +272,7 @@
         android:text="@string/status_pesanan_string_format_total_harga"
         />
 
-    <LinearLayout
+    <androidx.constraintlayout.widget.ConstraintLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_marginHorizontal="8dp"
@@ -285,11 +285,13 @@
             android:id="@+id/btn_riwayat_chat"
             android:layout_width="wrap_content"
             android:layout_height="35dp"
-            android:layout_marginEnd="8dp"
+            android:layout_marginEnd="12dp"
             android:textSize="12sp"
             android:background="@drawable/btn_chat"
             android:textAllCaps="false"
-            android:textColor="@color/black"/>
+            android:textColor="@color/black"
+            card_view:layout_constraintTop_toTopOf="parent"
+            card_view:layout_constraintEnd_toStartOf="@+id/btn_riwayat_bukti_transfer"/>
 
         <ImageButton
             android:id="@+id/btn_riwayat_bukti_transfer"
@@ -299,7 +301,9 @@
             android:textSize="12sp"
             android:background="@drawable/btn_bukti_transfer"
             android:textAllCaps="false"
-            android:textColor="@color/black"/>
+            android:textColor="@color/black"
+            card_view:layout_constraintEnd_toEndOf="parent"
+            card_view:layout_constraintTop_toTopOf="parent"/>
 
-    </LinearLayout>
+    </androidx.constraintlayout.widget.ConstraintLayout>
 </androidx.constraintlayout.widget.ConstraintLayout>

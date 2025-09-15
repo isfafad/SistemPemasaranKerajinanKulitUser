@@ -13,6 +13,9 @@
         android:theme="@style/Theme.SistemPemasaranKerajinanKulitMahasiswa"
         tools:targetApi="31">
         <activity
+            android:name=".ui.ProofUploadActivity"
+            android:exported="false" />
+        <activity
             android:name=".ui.ShippingActivity"
             android:exported="false" />
         <activity

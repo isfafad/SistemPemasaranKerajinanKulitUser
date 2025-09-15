@@ -80,4 +80,9 @@
     <string name="total_harga">Total Harga</string>
     <string name="status_pesanan_isi_alamat"> Pesanan dilakukan COD</string>
     <string name="status_pesanan_string_format_total_harga">Rp %1$s</string>
+    <!-- TODO: Remove or change this placeholder text -->
+    <string name="hello_blank_fragment">Hello blank fragment</string>
+    <string name="isfa">Isfa Fadil Muhammad</string>
+    <string name="bukti_transfer_catatan">Catatan : \nBukti Transfer hanya digunakan untuk metode pembayaran pesan paket</string>
+    <string name="upload_bukti">Upload Bukti</string>
 </resources>
