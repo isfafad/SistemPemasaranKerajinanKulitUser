@@ -17,13 +17,46 @@
         android:layout_height="wrap_content"
         tools:context=".ui.ShippingActivity">
 
+        <com.google.android.material.appbar.AppBarLayout
+            android:id="@+id/appbar_shipping"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:background="@android:color/transparent" app:elevation="0dp" app:layout_constraintTop_toTopOf="parent">
+
+            <com.google.android.material.appbar.MaterialToolbar
+                android:id="@+id/toolbar_shipping"
+                android:layout_width="match_parent"
+                android:layout_height="?attr/actionBarSize">
+
+                <RelativeLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent">
+
+                    <TextView
+                        android:id="@+id/profile_name_page"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_gravity="start|center_vertical"
+                        android:layout_marginTop="20dp"
+                        android:layout_marginStart="45dp"
+                        android:fontFamily="@font/plus_jakarta_sans_bold"
+                        android:text="Pengiriman Paket"
+                        android:textColor="@color/black"
+                        android:textSize="18sp" />
+
+                </RelativeLayout>
+
+            </com.google.android.material.appbar.MaterialToolbar>
+
+        </com.google.android.material.appbar.AppBarLayout>
+
         <TextView
             android:id="@+id/tv_ongkir_provinsi"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:textColor="@color/black"
             android:textSize="16sp"
-            android:layout_marginTop="30dp"
+            android:layout_marginTop="10dp"
             android:layout_marginStart="30dp"
             android:layout_marginEnd="30dp"
             android:textAlignment="gravity"
@@ -31,7 +64,7 @@
             android:text="@string/ongkir_provinsi"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toTopOf="parent"/>
+            app:layout_constraintTop_toBottomOf="@+id/appbar_shipping"/>
 
         <Spinner
             android:id="@+id/spinner_ongkir_provinsi"
