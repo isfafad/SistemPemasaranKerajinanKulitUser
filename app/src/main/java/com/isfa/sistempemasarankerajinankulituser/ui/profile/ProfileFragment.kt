@@ -1,4 +1,4 @@
-package com.isfa.sistempemasarankerajinankulitmahasiswa.ui.profile
+package com.isfa.sistempemasarankerajinankulituser.ui.profile
 
 import androidx.fragment.app.viewModels
 import android.os.Bundle
@@ -6,7 +6,7 @@ import androidx.fragment.app.Fragment
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
-import com.isfa.sistempemasarankerajinankulitmahasiswa.R
+import com.isfa.sistempemasarankerajinankulituser.R
 
 class ProfileFragment : Fragment() {
 

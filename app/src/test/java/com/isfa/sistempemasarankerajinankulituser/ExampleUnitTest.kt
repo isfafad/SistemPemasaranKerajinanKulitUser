@@ -1,4 +1,4 @@
-package com.isfa.sistempemasarankerajinankulitmahasiswa
+package com.isfa.sistempemasarankerajinankulituser
 
 import org.junit.Test
 

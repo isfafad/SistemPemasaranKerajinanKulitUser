@@ -19,6 +19,6 @@ dependencyResolutionManagement {
     }
 }
 
-rootProject.name = "SistemPemasaranKerajinanKulitMahasiswa"
+rootProject.name = "SistemPemasaranKerajinanKulitUser"
 include(":app")
  

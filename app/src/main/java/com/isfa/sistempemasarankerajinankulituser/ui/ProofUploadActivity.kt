@@ -1,17 +1,17 @@
-package com.isfa.sistempemasarankerajinankulitmahasiswa.ui
+package com.isfa.sistempemasarankerajinankulituser.ui
 
 import android.os.Bundle
 import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
-import com.isfa.sistempemasarankerajinankulitmahasiswa.R
+import com.isfa.sistempemasarankerajinankulituser.R
 
-class DetailProductActivity : AppCompatActivity() {
+class ProofUploadActivity : AppCompatActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
-        setContentView(R.layout.activity_detail_product)
+        setContentView(R.layout.activity_proof_upload)
         ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main)) { v, insets ->
             val systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars())
             v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom)

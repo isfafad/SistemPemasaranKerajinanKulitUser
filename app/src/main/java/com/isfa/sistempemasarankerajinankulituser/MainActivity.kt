@@ -1,4 +1,4 @@
-package com.isfa.sistempemasarankerajinankulitmahasiswa
+package com.isfa.sistempemasarankerajinankulituser
 
 import android.os.Bundle
 import com.google.android.material.bottomnavigation.BottomNavigationView
@@ -7,7 +7,7 @@ import androidx.navigation.findNavController
 import androidx.navigation.ui.AppBarConfiguration
 import androidx.navigation.ui.setupActionBarWithNavController
 import androidx.navigation.ui.setupWithNavController
-import com.isfa.sistempemasarankerajinankulitmahasiswa.databinding.ActivityMainBinding
+import com.isfa.sistempemasarankerajinankulituser.databinding.ActivityMainBinding
 
 class MainActivity : AppCompatActivity() {
 

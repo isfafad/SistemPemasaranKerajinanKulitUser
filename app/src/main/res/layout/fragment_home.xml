@@ -9,7 +9,7 @@
     app:layout_constraintTop_toTopOf="parent"
     app:layout_constraintStart_toStartOf="parent"
     app:layout_constraintEnd_toEndOf="parent"
-    tools:context="com.isfa.sistempemasarankerajinankulitmahasiswa.ui.home.HomeFragment"
+    tools:context="com.isfa.sistempemasarankerajinankulituser.ui.home.HomeFragment"
         >
     <!--    android:paddingTop="?attr/actionBarSize"-->
 

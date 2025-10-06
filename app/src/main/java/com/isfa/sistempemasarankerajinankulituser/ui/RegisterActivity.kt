@@ -1,11 +1,11 @@
-package com.isfa.sistempemasarankerajinankulitmahasiswa.ui
+package com.isfa.sistempemasarankerajinankulituser.ui
 
 import android.os.Bundle
 import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
-import com.isfa.sistempemasarankerajinankulitmahasiswa.R
+import com.isfa.sistempemasarankerajinankulituser.R
 
 class RegisterActivity : AppCompatActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
