@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?>
+<merge xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    tools:parentTag="androidx.constraintlayout.widget.ConstraintLayout">
+
+    <Button
+        android:id="@+id/btn_hitung_ongkir"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="20dp"
+        android:layout_marginStart="30dp"
+        android:layout_marginEnd="30dp"
+        android:textColor="@color/white"
+        android:textSize="14sp"
+        android:paddingHorizontal="30dp"
+        android:text="@string/hitung_ongkir"
+        android:fontFamily="@font/plus_jakarta_sans_bold"
+        android:textAllCaps="false"
+        android:background="@drawable/border_btn"
+        app:backgroundTint="@color/hijau_primary"
+        android:letterSpacing="0"
+        app:layout_constraintTop_toBottomOf="@+id/cl_ongkir_total_pengiriman_paket"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"/>
+
+    <Button
+        android:id="@+id/btn_ongkir_pesan_paket"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="16dp"
+        android:textColor="@color/white"
+        android:textSize="14sp"
+        android:layout_marginStart="30dp"
+        android:layout_marginEnd="30dp"
+        android:text="@string/pesan_paket"
+        android:fontFamily="@font/plus_jakarta_sans_bold"
+        android:textAllCaps="false"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/btn_hitung_ongkir"
+        android:background="@drawable/border_btn"
+        app:backgroundTint="@color/hijau_primary"
+        android:letterSpacing="0">
+    </Button>
+</merge>

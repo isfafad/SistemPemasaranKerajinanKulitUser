@@ -10,5 +10,6 @@
     <color name="silver">#9AA59F</color>
     <color name="silver_text">#6F7384</color>
     <color name="hijau_primary">#3C946C</color>
-
+    <color name="putih_tulang">#F8F6F4</color>
+    <color name="grey">#2C2C2C</color>
 </resources>
