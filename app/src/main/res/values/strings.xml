@@ -91,4 +91,6 @@
     <string name="bukti_nama_user">Yadin</string>
     <string name="bukti_string_format_total_harga">Rp %1$s</string>
     <string name="bukti_transfer_catatan_2">Sekali lagi, bukti transfer hanya digunakan untuk metode pembayaran pesan paket</string>
+    <string name="admin">Admin</string>
+    <string name="kirim">Kirim Pesan</string>
 </resources>
