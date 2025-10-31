@@ -2,6 +2,8 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools" >
 
+    <uses-permission android:name="android.permission.INTERNET" />
+
     <application
         android:allowBackup="true"
         android:dataExtractionRules="@xml/data_extraction_rules"
@@ -10,31 +12,32 @@
         android:label="@string/app_name"
         android:roundIcon="@mipmap/ic_launcher_round"
         android:supportsRtl="true"
-        android:theme="@style/Theme.SistemPemasaranKerajinanKulitMahasiswa"
+        android:usesCleartextTraffic="true"
+        android:theme="@style/Theme.SistemPemasaranKerajinanKulitUser"
         tools:targetApi="31" >
         <activity
-            android:name="com.isfa.sistempemasarankerajinankulituser.ui.ChatActivity"
+            android:name="com.isfa.sistempemasarankerajinankulituser.ui.chat.ChatActivity"
             android:exported="false" />
         <activity
-            android:name="com.isfa.sistempemasarankerajinankulituser.ui.LivechatActivity"
+            android:name="com.isfa.sistempemasarankerajinankulituser.ui.livechat.LivechatActivity"
             android:exported="false" />
         <activity
-            android:name=".ui.ProofUploadActivity"
+            android:name=".ui.proofupload.ProofUploadActivity"
             android:exported="false" />
         <activity
-            android:name=".ui.ShippingActivity"
+            android:name=".ui.shipping.ShippingActivity"
             android:exported="false" />
         <activity
-            android:name=".ui.DetailProductActivity"
+            android:name=".ui.detailproduct.DetailProductActivity"
             android:exported="false" />
         <activity
-            android:name=".ui.RegisterActivity"
-            android:exported="false" />
-        <activity
-            android:name=".ui.LoginActivity"
+            android:name=".ui.register.RegisterActivity"
             android:exported="false" />
         <activity
             android:name=".MainActivity"
+            android:exported="false" />
+        <activity
+            android:name=".ui.login.LoginActivity"
             android:exported="true"
             android:label="@string/app_name" >
             <intent-filter>

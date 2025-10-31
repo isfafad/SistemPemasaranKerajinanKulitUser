@@ -4,17 +4,21 @@ plugins {
 }
 
 android {
-    namespace = "com.isfa.sistempemasarankerajinankulitmahasiswa"
+    namespace = "com.isfa.sistempemasarankerajinankulituser"
     compileSdk = 34
 
     defaultConfig {
-        applicationId = "com.isfa.sistempemasarankerajinankulitmahasiswa"
+        applicationId = "com.isfa.sistempemasarankerajinankulituser"
         minSdk = 24
         targetSdk = 34
         versionCode = 1
         versionName = "1.0"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
+    }
+
+    buildFeatures {
+        buildConfig = true
     }
 
     buildTypes {
@@ -24,6 +28,11 @@ android {
                 getDefaultProguardFile("proguard-android-optimize.txt"),
                 "proguard-rules.pro"
             )
+            buildConfigField("String", "BASE_URL", "\"http://151.240.0.145:8080/\"")
+        }
+
+        getByName("debug") {
+            buildConfigField("String", "BASE_URL", "\"http://151.240.0.145:8080/\"")
         }
     }
     compileOptions {
@@ -50,6 +59,14 @@ dependencies {
     implementation(libs.androidx.navigation.ui.ktx)
     implementation(libs.androidx.activity)
     implementation(libs.androidx.legacy.support.v4)
+    implementation("com.google.android.material:material:1.4.0")
+    implementation("androidx.viewpager2:viewpager2:1.0.0")
+    implementation("com.squareup.retrofit2:retrofit:2.9.0")
+    implementation("com.squareup.retrofit2:converter-gson:2.9.0")
+    implementation("com.squareup.okhttp3:logging-interceptor:4.11.0")
+    implementation("androidx.lifecycle:lifecycle-viewmodel:2.3.1")
+    implementation("androidx.lifecycle:lifecycle-livedata:2.3.1")
+    implementation("androidx.activity:activity-ktx:1.3.0")
     implementation(libs.androidx.fragment.ktx)
     testImplementation(libs.junit)
     androidTestImplementation(libs.androidx.junit)

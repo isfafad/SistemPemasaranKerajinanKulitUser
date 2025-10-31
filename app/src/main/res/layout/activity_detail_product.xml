@@ -5,7 +5,7 @@
     android:id="@+id/main"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    tools:context="com.isfa.sistempemasarankerajinankulituser.ui.DetailProductActivity">
+    tools:context="com.isfa.sistempemasarankerajinankulituser.ui.detailproduct.DetailProductActivity">
 
     <com.google.android.material.appbar.AppBarLayout
         android:id="@+id/appbar_detail_product"
@@ -194,10 +194,11 @@
             android:text="@string/tambah_keranjang"
             android:fontFamily="@font/plus_jakarta_sans_bold"
             android:textAllCaps="false"
-            android:background="@drawable/border_btn"
+            app:cornerRadius="15dp"
+            android:paddingTop="12dp"
+            android:paddingBottom="12dp"
             app:backgroundTint="@color/hijau_primary"
-            android:letterSpacing="0">
-        </Button>
+            android:letterSpacing="0"/>
 
         <Button
             android:id="@+id/btn_hapus_produk"
@@ -210,10 +211,11 @@
             android:text="@string/lihat_keranjang"
             android:fontFamily="@font/plus_jakarta_sans_bold"
             android:textAllCaps="false"
-            android:background="@drawable/border_btn"
+            app:cornerRadius="15dp"
+            android:paddingTop="12dp"
+            android:paddingBottom="12dp"
             app:backgroundTint="@color/hijau_primary"
-            android:letterSpacing="0">
-        </Button>
+            android:letterSpacing="0"/>
 
     </LinearLayout>
 

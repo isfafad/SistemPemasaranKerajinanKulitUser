@@ -15,7 +15,7 @@
         android:id="@+id/main"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        tools:context=".ui.ShippingActivity">
+        tools:context=".ui.shipping.ShippingActivity">
 
         <com.google.android.material.appbar.AppBarLayout
             android:id="@+id/appbar_shipping"

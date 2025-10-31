@@ -1,5 +1,5 @@
 <resources>
-    <string name="app_name">SistemPemasaranKerajinanKulitMahasiswa</string>
+    <string name="app_name">SistemPemasaranKerajinanKulitUser</string>
     <string name="title_home">Home</string>
     <string name="title_dashboard">Dashboard</string>
     <string name="title_notifications">Notifications</string>
@@ -93,4 +93,8 @@
     <string name="bukti_transfer_catatan_2">Sekali lagi, bukti transfer hanya digunakan untuk metode pembayaran pesan paket</string>
     <string name="admin">Admin</string>
     <string name="kirim">Kirim Pesan</string>
+    <string name="register">Register</string>
+    <string name="title_catalog">Katalog</string>
+    <string name="title_order_status">Status Pesanan</string>
+    <string name="title_cart">Keranjang</string>
 </resources>

@@ -5,7 +5,7 @@
     android:id="@+id/main"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    tools:context="com.isfa.sistempemasarankerajinankulituser.ui.ProofUploadActivity">
+    tools:context="com.isfa.sistempemasarankerajinankulituser.ui.proofupload.ProofUploadActivity">
 
     <com.google.android.material.appbar.AppBarLayout
         android:id="@+id/appbar_proof_upload"
@@ -214,19 +214,22 @@
         android:id="@+id/btn_upload_bukti"
         android:layout_width="0dp"
         android:layout_height="wrap_content"
+        android:layout_marginTop="16dp"
         android:layout_marginStart="40dp"
         android:layout_marginEnd="40dp"
-        android:layout_marginTop="16dp"
-        android:background="@drawable/border_btn"
-        android:fontFamily="@font/plus_jakarta_sans_bold"
-        android:text="@string/upload_bukti"
-        android:textAllCaps="false"
         android:textColor="@color/white"
         android:textSize="14sp"
-        app:backgroundTint="@color/hijau_primary"
-        app:layout_constraintTop_toBottomOf="@+id/ib_proof_upload"
+        android:text="@string/upload_bukti"
+        android:fontFamily="@font/plus_jakarta_sans_bold"
+        android:textAllCaps="false"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
-        android:letterSpacing="0"/>
+        app:layout_constraintTop_toBottomOf="@+id/ib_proof_upload"
+        app:cornerRadius="15dp"
+        android:paddingTop="12dp"
+        android:paddingBottom="12dp"
+        app:backgroundTint="@color/hijau_primary"
+        android:letterSpacing="0">
+    </Button>
 
 </androidx.constraintlayout.widget.ConstraintLayout>

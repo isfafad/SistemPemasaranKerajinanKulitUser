@@ -26,7 +26,7 @@ class MainActivity : AppCompatActivity() {
         // menu should be considered as top level destinations.
         val appBarConfiguration = AppBarConfiguration(
             setOf(
-                R.id.navigation_home, R.id.navigation_dashboard, R.id.navigation_notifications
+                R.id.navigation_home, R.id.navigation_catalog, R.id.navigation_cart, R.id.navigation_order_status, R.id.navigation_profile
             )
         )
         setupActionBarWithNavController(navController, appBarConfiguration)
