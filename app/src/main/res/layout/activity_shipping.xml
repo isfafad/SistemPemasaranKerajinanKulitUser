@@ -331,7 +331,7 @@
         </androidx.constraintlayout.widget.ConstraintLayout>
 
         <include
-            android:id="@+id/user_profile_section"
+            android:id="@+id/user_profile_section_shipping"
             layout="@layout/activity_shipping_2"
             android:layout_width="0dp"
             android:layout_height="wrap_content"

@@ -242,7 +242,7 @@
                 app:layout_constraintTop_toBottomOf="@+id/layuotPassword" />
 
             <Button
-                android:id="@+id/btn_explore_produk"
+                android:id="@+id/btn_register"
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
                 android:textColor="@color/white"

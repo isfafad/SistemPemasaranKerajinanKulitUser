@@ -1,4 +1,4 @@
-package com.isfa.sistempemasarankerajinankulituser.ui.bottomnav.cart
+package com.isfa.sistempemasarankerajinankulituser.ui.bottomnav.orderstatus
 
 import android.os.Bundle
 import android.view.LayoutInflater
@@ -7,13 +7,12 @@ import android.view.ViewGroup
 import androidx.fragment.app.Fragment
 import androidx.lifecycle.ViewModelProvider
 import com.isfa.sistempemasarankerajinankulituser.databinding.FragmentOrderStatusBinding
+import com.isfa.sistempemasarankerajinankulituser.ui.bottomnav.cart.OrderStatusViewModel
 
 class OrderStatusFragment : Fragment() {
 
     private var _binding: FragmentOrderStatusBinding? = null
-
-    // This property is only valid between onCreateView and
-    // onDestroyView.
+    
     // Keranjang
     private val binding get() = _binding!!
 
@@ -23,7 +22,7 @@ class OrderStatusFragment : Fragment() {
         savedInstanceState: Bundle?
     ): View {
         val cartViewModel =
-            ViewModelProvider(this).get(CartViewModel::class.java)
+            ViewModelProvider(this).get(OrderStatusViewModel::class.java)
 
         _binding = FragmentOrderStatusBinding.inflate(inflater, container, false)
         val root: View = binding.root
