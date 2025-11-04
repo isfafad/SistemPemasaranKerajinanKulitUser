@@ -17,7 +17,7 @@ class ViewModelFactory(private val repository: DataRepository) :
                 LoginViewModel(repository) as T
             }
             modelClass.isAssignableFrom(CatalogViewModel::class.java) -> {
-                LoginViewModel(repository) as T
+                CatalogViewModel(repository) as T
             }
             else -> throw IllegalArgumentException("Unknown ViewModel class: " + modelClass.name)
         }

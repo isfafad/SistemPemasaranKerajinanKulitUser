@@ -1,5 +1,6 @@
 package com.isfa.sistempemasarankerajinankulituser.ui.bottomnav.catalog
 
+import android.util.Log
 import android.view.LayoutInflater
 import android.view.ViewGroup
 import androidx.recyclerview.widget.DiffUtil
@@ -27,7 +28,7 @@ class ListCatalogAdapter : ListAdapter<ResultsItemCatalog, ListCatalogAdapter.My
 
     class MyViewHolder(private val binding: ItemCatalogBinding) : RecyclerView.ViewHolder(binding.root) {
         fun bind(item: ResultsItemCatalog) {
-            binding.ivItemImgProduct.load(BASE_URL + item.gambar) {
+            binding.ivItemImgProduct.load(BASE_URL + "images/" + item.gambar) {
                 placeholder(R.drawable.default_foto)
                 error(R.drawable.error_image)
             }
@@ -37,6 +38,8 @@ class ListCatalogAdapter : ListAdapter<ResultsItemCatalog, ListCatalogAdapter.My
                 item.harga?.let { formatRupiah(it) }
             )
             binding.tvItemPriceProduct.text = formattedPrice
+
+            Log.d("ListCatalogAdapter", "Gambar URL: ${BASE_URL + "images/" + item.gambar}")
         }
     }
 

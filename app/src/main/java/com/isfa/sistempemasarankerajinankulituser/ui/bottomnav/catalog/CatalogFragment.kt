@@ -28,8 +28,6 @@ class CatalogFragment : Fragment() {
         container: ViewGroup?,
         savedInstanceState: Bundle?
     ): View {
-        val catalogViewModel =
-            ViewModelProvider(this).get(CatalogViewModel::class.java)
 
         _binding = FragmentCatalogBinding.inflate(inflater, container, false)
         val root: View = binding.root
@@ -42,7 +40,7 @@ class CatalogFragment : Fragment() {
         val apiService = ApiConfig.getApiService()
         val repository = DataRepository.getInstance(apiService)
         val factory = ViewModelFactory(repository)
-        catalogViewModel = ViewModelProvider(requireActivity(), factory).get(CatalogViewModel::class.java)
+        catalogViewModel = ViewModelProvider(this, factory).get(CatalogViewModel::class.java)
 
         getAllProduct()
         observeViewModel()

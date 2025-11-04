@@ -5,6 +5,7 @@ import com.isfa.sistempemasarankerajinankulituser.data.response.LoginResponse
 import okhttp3.MultipartBody
 import retrofit2.http.Field
 import retrofit2.http.FormUrlEncoded
+import retrofit2.http.GET
 import retrofit2.http.Header
 import retrofit2.http.Multipart
 import retrofit2.http.POST
@@ -18,6 +19,7 @@ interface ApiService {
         @Field("password") password: String,
     ): LoginResponse
 
+    @GET("user/getallproduct")
     suspend fun GetAllProduct(
         @Header("Authorization") token: String
     ): CatalogResponse
