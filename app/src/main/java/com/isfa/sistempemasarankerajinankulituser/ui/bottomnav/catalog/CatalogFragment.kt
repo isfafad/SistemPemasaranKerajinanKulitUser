@@ -58,7 +58,6 @@ class CatalogFragment : Fragment() {
     }
 
 
-
     private fun observeViewModel() {
         catalogViewModel.loading.observe(viewLifecycleOwner) { isLoading ->
             showLoading(isLoading)

@@ -34,7 +34,7 @@
     <string name="company_alamat">Jl. Wiguna Selatan Indah V No.1, Surabaya</string>
     <string name="company_buka">Senin - Jum’at 09:00 - 17:00</string>
     <string name="title_profile">Profil</string>
-    <string name="detail_harga_produk">Rp.450.000</string>
+    <string name="string_format_detail_harga_produk">Rp. %1$s</string>
     <string name="detail_nama_produk">Dompet Wanita - Kulit Ular Pelangi</string>
     <string name="detail_string_format_stok_produk">Stok Tersisa : %1$s</string>
     <string name="detail_detail_produk">Constructed with high-quality silicone material, the Loop Silicone Strong Magnetic Watch ensures a comfortable and secure fit on your wrist. The soft and flexible silicone is gentle on the skin, making it ideal for extended wear. Its lightweight design allows for a seamless blend of comfort and durability.</string>
@@ -101,6 +101,8 @@
     <string name="nama_produk">Nama Produk</string>
     <string name="harga_produk">Harga Produk</string>
     <string name="catalog_string_format_harga_produk">Rp. %1$s</string>
+    <string name="id_product">2</string>
+    <string name="product_recommendation">Rekomendasi Produk</string>
 
 
     <!-- Category Recycler View -->

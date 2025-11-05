@@ -22,6 +22,9 @@ data class MetaCatalog(
 
 data class ResultsItemCatalog(
 
+	@field:SerializedName("id")
+	val id: Int? = null,
+
 	@field:SerializedName("nama")
 	val nama: String? = null,
 
@@ -29,5 +32,5 @@ data class ResultsItemCatalog(
 	val harga: Int? = null,
 
 	@field:SerializedName("gambar")
-	val gambar: String? = null
+	val gambar: String? = null,
 )

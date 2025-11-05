@@ -1,6 +1,8 @@
 package com.isfa.sistempemasarankerajinankulituser.data.repository
 
+import com.isfa.sistempemasarankerajinankulituser.data.response.AddCartItemResponse
 import com.isfa.sistempemasarankerajinankulituser.data.response.CatalogResponse
+import com.isfa.sistempemasarankerajinankulituser.data.response.DetailProductResponse
 import com.isfa.sistempemasarankerajinankulituser.data.response.LoginResponse
 import com.isfa.sistempemasarankerajinankulituser.data.retrofit.ApiService
 
@@ -16,12 +18,20 @@ class DataRepository private constructor(private val apiService: ApiService) {
         }
     }
 
-    suspend fun userLogin(email : String, password : String ) : LoginResponse{
-        return apiService.UserLogin(email, password)
+    suspend fun Login(email : String, password : String ) : LoginResponse{
+        return apiService.Login(email, password)
     }
 
     suspend fun getAllProduct(token : String) : CatalogResponse {
-        return apiService.GetAllProduct(token)
+        return apiService.getAllProduct(token)
+    }
+
+    suspend fun getDetailProduct(token : String, id_product : Int) : DetailProductResponse{
+        return apiService.getDetailProduct(token, id_product)
+    }
+
+    suspend fun addCartItem(token: String, id_product: Int, quantity : Int) : AddCartItemResponse {
+        return apiService.addCartItem(token, id_product, quantity)
     }
 
 }

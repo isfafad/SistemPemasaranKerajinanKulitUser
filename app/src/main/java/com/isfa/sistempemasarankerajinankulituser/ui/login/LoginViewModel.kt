@@ -27,7 +27,7 @@ class LoginViewModel (private val repository: DataRepository) : ViewModel(){
         viewModelScope.launch {
             _loading.value = true
             try {
-                val response = repository.userLogin(email, password)
+                val response = repository.Login(email, password)
 
                 _data.value = response.results
                 _message.value = response.meta?.message!!

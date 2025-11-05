@@ -1,5 +1,6 @@
 package com.isfa.sistempemasarankerajinankulituser.ui.bottomnav.catalog
 
+import android.content.Intent
 import android.util.Log
 import android.view.LayoutInflater
 import android.view.ViewGroup
@@ -11,6 +12,7 @@ import com.isfa.sistempemasarankerajinankulituser.data.response.ResultsItemCatal
 import com.isfa.sistempemasarankerajinankulituser.databinding.ItemCatalogBinding
 import coil.load
 import com.isfa.sistempemasarankerajinankulituser.R
+import com.isfa.sistempemasarankerajinankulituser.ui.detailproduct.DetailProductActivity
 import java.text.NumberFormat
 import java.util.Locale
 
@@ -38,8 +40,13 @@ class ListCatalogAdapter : ListAdapter<ResultsItemCatalog, ListCatalogAdapter.My
                 item.harga?.let { formatRupiah(it) }
             )
             binding.tvItemPriceProduct.text = formattedPrice
+            val idProduct = item.id
 
-            Log.d("ListCatalogAdapter", "Gambar URL: ${BASE_URL + "images/" + item.gambar}")
+            itemView.setOnClickListener {
+                val intent = Intent(itemView.context, DetailProductActivity::class.java)
+                intent.putExtra(DetailProductActivity.EXTRAIDPRODUCT, idProduct)
+                itemView.context.startActivity(intent)
+            }
         }
     }
 

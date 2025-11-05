@@ -47,8 +47,6 @@ class LoginActivity : AppCompatActivity() {
 
         loginViewModel.data.observe(this) { results ->
             if (results != null) {
-                // Login sukses, navigasi ke halaman selanjutnya
-                // misal: findNavController().navigate(...)
                 sharedPrefToken(results)
                 val intent = Intent(this@LoginActivity, MainActivity::class.java)
                 startActivity(intent)
