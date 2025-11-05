@@ -1,6 +1,7 @@
 package com.isfa.sistempemasarankerajinankulituser.ui.detailproduct
 
 import android.content.Context
+import android.content.Intent
 import android.os.Bundle
 import android.util.Log
 import android.view.View
@@ -11,6 +12,7 @@ import androidx.lifecycle.ViewModelProvider
 import coil.load
 import com.isfa.sistempemasarankerajinankulitadmin.data.retrofit.ApiConfig
 import com.isfa.sistempemasarankerajinankulitadmin.data.retrofit.ApiConfig.Companion.BASE_URL
+import com.isfa.sistempemasarankerajinankulituser.MainActivity
 import com.isfa.sistempemasarankerajinankulituser.R
 import com.isfa.sistempemasarankerajinankulituser.data.repository.DataRepository
 import com.isfa.sistempemasarankerajinankulituser.data.response.ResultsDetailProduct
@@ -41,10 +43,11 @@ class DetailProductActivity : AppCompatActivity() {
         binding.btnTambahProduk.setOnClickListener {
             addCartItem()
         }
-//        binding.btnLihatKeranjang.setOnClickListener{
-//            val intent = Intent(this, KeranjangActivity::class.java)
-//            startActivity(intent)
-//        }
+        binding.btnLihatKeranjang.setOnClickListener{
+            val intent = Intent(this, MainActivity::class.java)
+            intent.putExtra(MainActivity.EXTRA_TARGET_FRAGMENT, MainActivity.FRAGMENT_KERANJANG)
+            startActivity(intent)
+        }
     }
 
     private fun getDetailProduct() {

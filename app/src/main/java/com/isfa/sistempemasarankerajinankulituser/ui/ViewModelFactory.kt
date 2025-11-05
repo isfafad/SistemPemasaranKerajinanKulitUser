@@ -4,6 +4,7 @@ import android.content.Context
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.ViewModelProvider
 import com.isfa.sistempemasarankerajinankulituser.data.repository.DataRepository
+import com.isfa.sistempemasarankerajinankulituser.ui.bottomnav.cart.CartViewModel
 import com.isfa.sistempemasarankerajinankulituser.ui.bottomnav.catalog.CatalogViewModel
 import com.isfa.sistempemasarankerajinankulituser.ui.detailproduct.DetailProductViewModel
 import com.isfa.sistempemasarankerajinankulituser.ui.login.LoginViewModel
@@ -22,6 +23,9 @@ class ViewModelFactory(private val repository: DataRepository) :
             }
             modelClass.isAssignableFrom(DetailProductViewModel::class.java) -> {
                 DetailProductViewModel(repository) as T
+            }
+            modelClass.isAssignableFrom(CartViewModel::class.java) -> {
+                CartViewModel(repository) as T
             }
             else -> throw IllegalArgumentException("Unknown ViewModel class: " + modelClass.name)
         }

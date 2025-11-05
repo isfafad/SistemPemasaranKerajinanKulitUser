@@ -39,7 +39,6 @@ class LoginViewModel (private val repository: DataRepository) : ViewModel(){
                 Log.e(TAG, "CekResponseError: ${e.message.toString()}")
 
             } finally {
-                // 6. Selalu hentikan loading, baik sukses maupun gagal
                 _loading.value = false
             }
         }

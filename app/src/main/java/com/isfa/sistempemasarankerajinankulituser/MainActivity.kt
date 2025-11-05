@@ -1,5 +1,6 @@
 package com.isfa.sistempemasarankerajinankulituser
 
+import android.content.Intent
 import android.os.Bundle
 import com.google.android.material.bottomnavigation.BottomNavigationView
 import androidx.appcompat.app.AppCompatActivity
@@ -26,10 +27,35 @@ class MainActivity : AppCompatActivity() {
 
         val appBarConfiguration = AppBarConfiguration(
             setOf(
-                R.id.navigation_home, R.id.navigation_catalog, R.id.navigation_cart, R.id.navigation_order_status, R.id.navigation_profile
+                R.id.navigation_home,
+                R.id.navigation_catalog,
+                R.id.navigation_cart,
+                R.id.navigation_order_status,
+                R.id.navigation_profile
             )
         )
         setupActionBarWithNavController(navController, appBarConfiguration)
         navView.setupWithNavController(navController)
+
+        handleIntent(intent)
+    }
+
+    override fun onNewIntent(intent: Intent?) {
+        super.onNewIntent(intent)
+        handleIntent(intent)
+    }
+
+    private fun handleIntent(intent: Intent?) {
+        val targetFragment = intent?.getStringExtra(EXTRA_TARGET_FRAGMENT)
+
+        if (targetFragment == FRAGMENT_KERANJANG) {
+            binding.navView.selectedItemId = R.id.navigation_cart
+            intent.removeExtra(EXTRA_TARGET_FRAGMENT)
+        }
+    }
+
+    companion object {
+        const val EXTRA_TARGET_FRAGMENT = "EXTRA_TARGET_FRAGMENT"
+        const val FRAGMENT_KERANJANG = "FRAGMENT_KERANJANG"
     }
 }
