@@ -2,7 +2,9 @@ package com.isfa.sistempemasarankerajinankulituser.data.retrofit
 
 import com.isfa.sistempemasarankerajinankulituser.data.response.AddCartItemResponse
 import com.isfa.sistempemasarankerajinankulituser.data.response.CatalogResponse
+import com.isfa.sistempemasarankerajinankulituser.data.response.CreateOrderWithCodResponse
 import com.isfa.sistempemasarankerajinankulituser.data.response.DetailProductResponse
+import com.isfa.sistempemasarankerajinankulituser.data.response.GetAllOrderResponse
 import com.isfa.sistempemasarankerajinankulituser.data.response.GetCartResponse
 import com.isfa.sistempemasarankerajinankulituser.data.response.LoginResponse
 import retrofit2.http.Field
@@ -15,7 +17,7 @@ import retrofit2.http.Path
 interface ApiService {
     @FormUrlEncoded
     @POST("user/login")
-    suspend fun Login(
+    suspend fun login(
         @Field("email") email: String,
         @Field("password") password: String,
     ): LoginResponse
@@ -43,4 +45,15 @@ interface ApiService {
     suspend fun getCart(
         @Header("Authorization") token: String
     ): GetCartResponse
+
+    @POST("user/postcod/order/{id_keranjang}")
+    suspend fun createOrderWithCod(
+        @Header("Authorization") token: String,
+        @Path("id_keranjang") id_keranjang: Int
+    ): CreateOrderWithCodResponse
+
+    @GET("user/getallorder")
+    suspend fun getAllOrder(
+        @Header("Authorization") token: String
+    ): GetAllOrderResponse
 }

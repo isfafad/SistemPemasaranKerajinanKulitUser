@@ -46,6 +46,7 @@ class HomeFragment : Fragment(), View.OnClickListener {
         binding.userProfileSection3.btnFacebook.setOnClickListener(this)
         binding.userProfileSection3.btnInstagram.setOnClickListener(this)
         binding.userProfileSection3.btnYoutube.setOnClickListener(this)
+        binding.btnExploreProduk.setOnClickListener(this)
     }
 
     private fun getListCategory(): ArrayList<Category> {
@@ -79,6 +80,10 @@ class HomeFragment : Fragment(), View.OnClickListener {
                 }
                 R.id.btn_youtube -> {
 
+                }
+                R.id.btn_explore_produk -> {
+                    val bottomNavView = requireActivity().findViewById<com.google.android.material.bottomnavigation.BottomNavigationView>(R.id.nav_view)
+                    bottomNavView.selectedItemId = R.id.navigation_catalog
                 }
             }
         }

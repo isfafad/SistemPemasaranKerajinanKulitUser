@@ -241,7 +241,7 @@
             app:layout_constraintEnd_toEndOf="parent">
 
             <Button
-                android:id="@+id/btn_edit_produk"
+                android:id="@+id/btn_pesan_cod"
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
                 android:layout_weight="1"
@@ -259,7 +259,7 @@
                 android:letterSpacing="0"/>
 
             <Button
-                android:id="@+id/btn_hapus_produk"
+                android:id="@+id/btn_pesan_paket"
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
                 android:layout_weight="1"

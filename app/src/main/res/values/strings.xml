@@ -76,6 +76,7 @@
     <string name="tas_kulit_wanita">Tas Kulit Wanita</string>
     <string name="titik_dua">" : "</string>
     <string name="dua">2</string>
+    <string name="pesanan_string_format_harga">Rp. %1$s</string>
     <string name="alamat">Alamat</string>
     <string name="total_harga">Total Harga</string>
     <string name="status_pesanan_isi_alamat"> Pesanan dilakukan COD</string>
@@ -103,6 +104,11 @@
     <string name="catalog_string_format_harga_produk">Rp. %1$s</string>
     <string name="id_product">2</string>
     <string name="product_recommendation">Rekomendasi Produk</string>
+    <string name="id_order_default">Id637212%1$s</string>
+    <string name="resi_paket">Resi Paket</string>
+    <string name="chat">Chat</string>
+    <string name="bukti_transfer">Bukti Transfer</string>
+
 
 
     <!-- Category Recycler View -->

@@ -7,11 +7,8 @@
     android:layout_height="wrap_content"
     android:background="@drawable/border"
     android:orientation="horizontal"
-    android:elevation="12dp"
     android:layout_marginBottom="12dp"
-    android:layout_marginStart="10dp"
-    android:layout_marginEnd="10dp"
-    android:padding="20dp">
+    android:padding="6dp">
 
     <LinearLayout
         android:id="@+id/iv_pesanan_masuk_subjud_1"
@@ -26,7 +23,7 @@
             android:layout_height="wrap_content"
             android:fontFamily="@font/plus_jakarta_sans_bold"
             android:textColor="@color/black"
-            android:layout_marginStart="8dp"
+            android:layout_marginStart="16dp"
             android:textSize="16sp"
             card_view:layout_constraintStart_toStartOf="parent"
             card_view:layout_constraintTop_toTopOf="parent"
@@ -34,7 +31,7 @@
             />
 
         <TextView
-            android:id="@+id/iv_pesanan_masuk_subjud_1_id"
+            android:id="@+id/iv_pesanan_masuk_id"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:fontFamily="@font/plus_jakarta_sans_bold"
@@ -53,7 +50,7 @@
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_marginTop="3dp"
-        android:layout_marginStart="8dp"
+        android:layout_marginStart="16dp"
         android:src="@drawable/diterima"
         card_view:layout_constraintTop_toBottomOf="@+id/iv_pesanan_masuk_subjud_1"
         card_view:layout_constraintStart_toStartOf="parent"/>
@@ -72,6 +69,7 @@
         <TableRow
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
+            android:layout_marginStart="16dp"
             android:layout_marginBottom="8dp">
 
             <TextView
@@ -95,6 +93,7 @@
         <TableRow
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
+            android:layout_marginStart="16dp"
             android:layout_marginBottom="8dp">
 
             <TextView
@@ -119,6 +118,7 @@
         <TableRow
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
+            android:layout_marginStart="16dp"
             android:layout_marginBottom="8dp">
 
             <TextView
@@ -143,6 +143,7 @@
         <TableRow
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
+            android:layout_marginStart="16dp"
             android:layout_marginBottom="8dp">
 
             <TextView
@@ -172,7 +173,7 @@
         android:layout_height="wrap_content"
         android:fontFamily="@font/plus_jakarta_sans_bold"
         android:textColor="@color/black"
-        android:layout_marginStart="8dp"
+        android:layout_marginStart="16dp"
         android:textSize="16sp"
         android:layout_marginTop="12dp"
         card_view:layout_constraintStart_toStartOf="parent"
@@ -186,7 +187,7 @@
         android:layout_height="wrap_content"
         android:layout_marginTop="5dp"
         android:layout_marginEnd="20dp"
-        android:layout_marginStart="20dp"
+        android:layout_marginStart="22dp"
         android:layout_marginBottom="16dp"
         tools:listitem="@layout/item_detail_pesanan"
         tools:itemCount="3"
@@ -198,7 +199,7 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_marginTop="12dp"
-        android:layout_marginStart="8dp"
+        android:layout_marginStart="16dp"
         android:layout_marginBottom="16dp"
         card_view:layout_constraintStart_toStartOf="parent"
         card_view:layout_constraintTop_toBottomOf="@+id/rvDetailPesanan">
@@ -211,7 +212,6 @@
             <TextView
                 android:fontFamily="@font/plus_jakarta_sans_bold"
                 android:textColor="@color/black"
-                android:layout_marginEnd="16dp"
                 android:textSize="16sp"
                 android:text="@string/ongkos_kirim" />
 
@@ -234,7 +234,7 @@
         android:layout_height="wrap_content"
         android:fontFamily="@font/plus_jakarta_sans_bold"
         android:textColor="@color/black"
-        android:layout_marginStart="8dp"
+        android:layout_marginStart="16dp"
         android:textSize="16sp"
         android:layout_marginTop="12dp"
         card_view:layout_constraintStart_toStartOf="parent"
@@ -243,12 +243,12 @@
         />
 
     <TextView
-        android:id="@+id/tv_pesanan_masuk_subjud_4_sub"
+        android:id="@+id/tv_pesanan_masuk_alamat"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:fontFamily="@font/plus_jakarta_sans_medium"
         android:textColor="@color/black"
-        android:layout_marginStart="8dp"
+        android:layout_marginStart="16dp"
         android:textSize="12sp"
         card_view:layout_constraintStart_toStartOf="parent"
         card_view:layout_constraintTop_toBottomOf="@id/tv_pesanan_masuk_subjud_4"
@@ -261,21 +261,21 @@
         android:layout_height="wrap_content"
         android:fontFamily="@font/plus_jakarta_sans_bold"
         android:textColor="@color/black"
-        android:layout_marginStart="8dp"
+        android:layout_marginStart="16dp"
         android:textSize="16sp"
         android:layout_marginTop="12dp"
         card_view:layout_constraintStart_toStartOf="parent"
-        card_view:layout_constraintTop_toBottomOf="@id/tv_pesanan_masuk_subjud_4_sub"
+        card_view:layout_constraintTop_toBottomOf="@id/tv_pesanan_masuk_alamat"
         android:text="@string/total_harga"
         />
 
     <TextView
-        android:id="@+id/tv_pesanan_masuk_subjud_5_sub"
+        android:id="@+id/tv_pesanan_masuk_total_harga"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:fontFamily="@font/plus_jakarta_sans_medium"
         android:textColor="@color/black"
-        android:layout_marginStart="8dp"
+        android:layout_marginStart="16dp"
         android:textSize="12sp"
         card_view:layout_constraintStart_toStartOf="parent"
         card_view:layout_constraintTop_toBottomOf="@id/tv_pesanan_masuk_subjud_5"
@@ -287,31 +287,59 @@
         android:layout_height="wrap_content"
         android:layout_marginHorizontal="8dp"
         android:layout_marginTop="16dp"
+        android:layout_marginBottom="12dp"
         card_view:layout_constraintBottom_toBottomOf="parent"
         card_view:layout_constraintEnd_toEndOf="parent"
-        card_view:layout_constraintTop_toBottomOf="@+id/tv_pesanan_masuk_subjud_5_sub">
+        card_view:layout_constraintTop_toBottomOf="@+id/tv_pesanan_masuk_total_harga">
 
-        <ImageButton
-            android:id="@+id/btn_riwayat_chat"
+        <Button
+            android:id="@+id/btn_resi"
             android:layout_width="wrap_content"
-            android:layout_height="35dp"
+            android:layout_height="wrap_content"
+            android:textColor="@color/black"
+            android:textSize="12sp"
+            android:text="@string/resi_paket"
+            android:fontFamily="@font/plus_jakarta_sans_bold"
+            android:textAllCaps="false"
             android:layout_marginEnd="12dp"
-            android:textSize="12sp"
-            android:background="@drawable/btn_chat"
-            android:textAllCaps="false"
-            android:textColor="@color/black"
-            card_view:layout_constraintTop_toTopOf="parent"
-            card_view:layout_constraintEnd_toStartOf="@+id/btn_riwayat_bukti_transfer"/>
+            card_view:cornerRadius="15dp"
+            card_view:backgroundTint="@color/oranye_resi"
+            android:letterSpacing="0"
+            android:paddingHorizontal="10dp"
+            card_view:layout_constraintEnd_toStartOf="@+id/btn_chat"
+            card_view:layout_constraintTop_toTopOf="parent"/>
 
-        <ImageButton
-            android:id="@+id/btn_riwayat_bukti_transfer"
+        <Button
+            android:id="@+id/btn_chat"
             android:layout_width="wrap_content"
-            android:layout_height="35dp"
-            android:layout_marginEnd="8dp"
-            android:textSize="12sp"
-            android:background="@drawable/btn_bukti_transfer"
-            android:textAllCaps="false"
+            android:layout_height="wrap_content"
             android:textColor="@color/black"
+            android:textSize="12sp"
+            android:text="@string/chat"
+            android:fontFamily="@font/plus_jakarta_sans_bold"
+            android:textAllCaps="false"
+            android:layout_marginEnd="12dp"
+            card_view:cornerRadius="15dp"
+            card_view:backgroundTint="@color/biru_chat"
+            android:letterSpacing="0"
+            android:paddingHorizontal="10dp"
+            card_view:layout_constraintEnd_toStartOf="@+id/btn_bukti_transfer"
+            card_view:layout_constraintTop_toTopOf="parent"/>
+
+        <Button
+            android:id="@+id/btn_bukti_transfer"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:textColor="@color/black"
+            android:textSize="12sp"
+            android:text="@string/bukti_transfer"
+            android:fontFamily="@font/plus_jakarta_sans_bold"
+            android:textAllCaps="false"
+            android:layout_marginEnd="2dp"
+            card_view:cornerRadius="15dp"
+            card_view:backgroundTint="@color/kuning_bukti_tf"
+            android:letterSpacing="0"
+            android:paddingHorizontal="10dp"
             card_view:layout_constraintEnd_toEndOf="parent"
             card_view:layout_constraintTop_toTopOf="parent"/>
 

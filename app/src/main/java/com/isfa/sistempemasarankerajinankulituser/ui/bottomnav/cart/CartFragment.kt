@@ -26,6 +26,7 @@ class CartFragment : Fragment() {
     private val binding get() = _binding!!
     private lateinit var cartViewModel: CartViewModel
     private val listCartAdapter = ListCartAdapter()
+    var id_keranjang : Int? = null
 
     override fun onCreateView(
         inflater: LayoutInflater,
@@ -53,6 +54,10 @@ class CartFragment : Fragment() {
         }
         getDataCart()
         observeViewModel()
+
+        binding.btnPesanCod.setOnClickListener{
+            createOrderCod()
+        }
     }
 
     private fun getDataCart(){
@@ -66,7 +71,8 @@ class CartFragment : Fragment() {
     }
 
     private fun observeViewModel() {
-        cartViewModel.loading.observe(viewLifecycleOwner) { isLoading ->
+        // Get Cart
+        cartViewModel.isCartLoading.observe(viewLifecycleOwner) { isLoading ->
             showLoading(isLoading)
         }
 
@@ -84,20 +90,17 @@ class CartFragment : Fragment() {
             }
         }
 
+        // Create Order With Cod
+        cartViewModel.isOrderWithCodLoading.observe(viewLifecycleOwner){ isLoading ->
+            showLoading(isLoading)
+        }
+
         cartViewModel.message.observe(viewLifecycleOwner) { message ->
             Toast.makeText(requireActivity(), message, Toast.LENGTH_SHORT).show()
         }
 
         cartViewModel.error.observe(viewLifecycleOwner) { errorMsg ->
-            Log.e("LoginFragment", "Error: $errorMsg")
-        }
-    }
-
-    private fun showLoading(isLoading: Boolean) {
-        if (isLoading) {
-            binding.progressBar.visibility = View.VISIBLE
-        } else {
-            binding.progressBar.visibility = View.GONE
+            Log.e("CartFragment", "Error: $errorMsg")
         }
     }
 
@@ -123,6 +126,26 @@ class CartFragment : Fragment() {
             data?.totalSementara?.let { formatRupiah(it) }
         )
         binding.tvKeranjangIsiTotal.text = formattedPriceTotal
+
+        id_keranjang = data?.id
+    }
+
+    private fun createOrderCod(){
+        val sharedPrefToken = requireActivity().getSharedPreferences("TokenUserPref", Context.MODE_PRIVATE)
+        val token = sharedPrefToken.getString("token", null)
+        if (token != null){
+            cartViewModel.createOrderWithCod("Bearer $token", id_keranjang!!)
+        } else {
+            Toast.makeText(requireActivity(), "Token atau id keranjang tidak ditemukan", Toast.LENGTH_SHORT).show()
+        }
+    }
+
+    private fun showLoading(isLoading: Boolean) {
+        if (isLoading) {
+            binding.progressBar.visibility = View.VISIBLE
+        } else {
+            binding.progressBar.visibility = View.GONE
+        }
     }
 
     override fun onDestroyView() {

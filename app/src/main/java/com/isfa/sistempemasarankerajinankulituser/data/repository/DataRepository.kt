@@ -2,7 +2,9 @@ package com.isfa.sistempemasarankerajinankulituser.data.repository
 
 import com.isfa.sistempemasarankerajinankulituser.data.response.AddCartItemResponse
 import com.isfa.sistempemasarankerajinankulituser.data.response.CatalogResponse
+import com.isfa.sistempemasarankerajinankulituser.data.response.CreateOrderWithCodResponse
 import com.isfa.sistempemasarankerajinankulituser.data.response.DetailProductResponse
+import com.isfa.sistempemasarankerajinankulituser.data.response.GetAllOrderResponse
 import com.isfa.sistempemasarankerajinankulituser.data.response.GetCartResponse
 import com.isfa.sistempemasarankerajinankulituser.data.response.LoginResponse
 import com.isfa.sistempemasarankerajinankulituser.data.retrofit.ApiService
@@ -19,8 +21,8 @@ class DataRepository private constructor(private val apiService: ApiService) {
         }
     }
 
-    suspend fun Login(email : String, password : String ) : LoginResponse{
-        return apiService.Login(email, password)
+    suspend fun login(email : String, password : String ) : LoginResponse{
+        return apiService.login(email, password)
     }
 
     suspend fun getAllProduct(token : String) : CatalogResponse {
@@ -37,6 +39,14 @@ class DataRepository private constructor(private val apiService: ApiService) {
 
     suspend fun getCart(token: String) : GetCartResponse {
         return apiService.getCart(token)
+    }
+
+    suspend fun createOrderWithCod(token: String, id_keranjang : Int) : CreateOrderWithCodResponse {
+        return apiService.createOrderWithCod(token, id_keranjang)
+    }
+
+    suspend fun getAllOrder(token: String) : GetAllOrderResponse {
+        return apiService.getAllOrder(token)
     }
 
 }

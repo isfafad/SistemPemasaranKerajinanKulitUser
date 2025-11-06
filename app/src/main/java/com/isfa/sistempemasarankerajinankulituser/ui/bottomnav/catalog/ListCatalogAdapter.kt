@@ -1,7 +1,6 @@
 package com.isfa.sistempemasarankerajinankulituser.ui.bottomnav.catalog
 
 import android.content.Intent
-import android.util.Log
 import android.view.LayoutInflater
 import android.view.ViewGroup
 import androidx.recyclerview.widget.DiffUtil

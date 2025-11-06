@@ -8,12 +8,16 @@ import androidx.lifecycle.viewModelScope
 import com.isfa.sistempemasarankerajinankulituser.data.repository.DataRepository
 import com.isfa.sistempemasarankerajinankulituser.data.response.ItemsItemCart
 import com.isfa.sistempemasarankerajinankulituser.data.response.ResultsGetCart
+import com.isfa.sistempemasarankerajinankulituser.data.response.ResultsOrderWithCod
 import kotlinx.coroutines.launch
 
 class CartViewModel (private val repository: DataRepository) : ViewModel() {
 
-    private val _loading = MutableLiveData<Boolean>()
-    val loading: LiveData<Boolean> = _loading
+    private val _isCartLoading = MutableLiveData<Boolean>()
+    val isCartLoading: LiveData<Boolean> = _isCartLoading
+
+    private val _isOrderWithCodLoading = MutableLiveData<Boolean>()
+    val isOrderWithCodLoading: LiveData<Boolean> = _isOrderWithCodLoading
 
     private val _dataCart = MutableLiveData<ResultsGetCart?>()
     val dataCart: LiveData<ResultsGetCart?> = _dataCart
@@ -29,7 +33,7 @@ class CartViewModel (private val repository: DataRepository) : ViewModel() {
 
     fun getCart(token: String) {
         viewModelScope.launch {
-            _loading.value = true
+            _isCartLoading.value = true
             try {
                 val response = repository.getCart(token)
 
@@ -44,7 +48,27 @@ class CartViewModel (private val repository: DataRepository) : ViewModel() {
                 Log.e(TAG, "CekResponseError: ${e.message.toString()}")
 
             } finally {
-                _loading.value = false
+                _isCartLoading.value = false
+            }
+        }
+    }
+
+    fun createOrderWithCod(token: String, id_keranjang : Int) {
+        viewModelScope.launch {
+            _isOrderWithCodLoading.value = true
+            try {
+                val response = repository.createOrderWithCod(token, id_keranjang)
+
+                _message.value = response.meta?.message!!
+                Log.d(TAG, "CekResponse Sukses: $response")
+
+            } catch (e: Exception) {
+                _error.value = e.message.toString()
+                _message.value = e.message.toString()
+                Log.e(TAG, "CekResponseError: ${e.message.toString()}")
+
+            } finally {
+                _isOrderWithCodLoading.value = false
             }
         }
     }
