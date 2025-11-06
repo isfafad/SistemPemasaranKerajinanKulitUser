@@ -8,6 +8,8 @@ import com.isfa.sistempemasarankerajinankulituser.data.response.GetAllOrderRespo
 import com.isfa.sistempemasarankerajinankulituser.data.response.GetCartResponse
 import com.isfa.sistempemasarankerajinankulituser.data.response.GetShippingResponse
 import com.isfa.sistempemasarankerajinankulituser.data.response.LoginResponse
+import com.isfa.sistempemasarankerajinankulituser.data.response.RajaOngkirCityResponse
+import com.isfa.sistempemasarankerajinankulituser.data.response.RajaOngkirProvinceResponse
 import retrofit2.http.Field
 import retrofit2.http.FormUrlEncoded
 import retrofit2.http.GET
@@ -63,4 +65,15 @@ interface ApiService {
         @Header("Authorization") token: String,
         @Path("id_keranjang") id_keranjang: Int
     ): GetShippingResponse
+
+    @GET("api/v1/destination/province")
+    suspend fun getProvinces(
+        @Header("Key") apiKey: String
+    ): RajaOngkirProvinceResponse
+
+    @GET("api/v1/destination/city/{province_id}")
+    suspend fun getCity(
+        @Header("Key") apiKey: String,
+        @Path("province_id") idProvince: Int
+    ): RajaOngkirCityResponse
 }
