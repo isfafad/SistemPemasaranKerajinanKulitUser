@@ -108,7 +108,9 @@
     <string name="resi_paket">Resi Paket</string>
     <string name="chat">Chat</string>
     <string name="bukti_transfer">Bukti Transfer</string>
-
+    <string name="ongkir_isi_total_berat_barang">%1$s Gram</string>
+    <string name="ongkir_harga_total">Rp. %1$s</string>
+    <string name="ongkir_harga_subtotal">Rp. %1$s</string>
 
 
     <!-- Category Recycler View -->

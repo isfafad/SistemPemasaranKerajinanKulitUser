@@ -1,6 +1,7 @@
 package com.isfa.sistempemasarankerajinankulituser.ui.bottomnav.cart
 
 import android.content.Context
+import android.content.Intent
 import android.os.Bundle
 import android.util.Log
 import android.view.LayoutInflater
@@ -17,6 +18,7 @@ import com.isfa.sistempemasarankerajinankulituser.data.response.ItemsItemCart
 import com.isfa.sistempemasarankerajinankulituser.data.response.ResultsGetCart
 import com.isfa.sistempemasarankerajinankulituser.databinding.FragmentCartBinding
 import com.isfa.sistempemasarankerajinankulituser.ui.ViewModelFactory
+import com.isfa.sistempemasarankerajinankulituser.ui.shipping.ShippingActivity
 import java.text.NumberFormat
 import java.util.Locale
 
@@ -57,6 +59,12 @@ class CartFragment : Fragment() {
 
         binding.btnPesanCod.setOnClickListener{
             createOrderCod()
+        }
+
+        binding.btnPesanPaket.setOnClickListener{
+            val intent = Intent(requireActivity(), ShippingActivity::class.java)
+            intent.putExtra(ShippingActivity.EXTRAIDKERANJANG, id_keranjang)
+            startActivity(intent)
         }
     }
 
@@ -148,17 +156,18 @@ class CartFragment : Fragment() {
         }
     }
 
+    private fun formatRupiah(harga: Int): String {
+        val formatter = NumberFormat.getInstance(Locale("id", "ID"))
+        return formatter.format(harga)
+    }
+
+    private fun formatTotalBerat(stok: Int): String {
+        return String.format("%,d", stok).replace(',', '.')
+    }
+
     override fun onDestroyView() {
         super.onDestroyView()
         _binding = null
     }
 }
 
-private fun formatRupiah(harga: Int): String {
-    val formatter = NumberFormat.getInstance(Locale("id", "ID"))
-    return formatter.format(harga)
-}
-
-private fun formatTotalBerat(stok: Int): String {
-    return String.format("%,d", stok).replace(',', '.')
-}

@@ -203,7 +203,7 @@
             android:layout_marginEnd="30dp"
             android:textAlignment="gravity"
             android:fontFamily="@font/plus_jakarta_sans_medium"
-            android:text="@string/keranjang_isi_total_berat_barang"
+            android:text="@string/ongkir_isi_total_berat_barang"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toBottomOf="@id/tv_ongkir_total_berat_barang"/>
@@ -254,7 +254,7 @@
                 android:textSize="12sp"
                 android:textAlignment="gravity"
                 android:fontFamily="@font/plus_jakarta_sans_medium"
-                android:text="@string/keranjang_isi_subtotal"
+                android:text="@string/ongkir_harga_subtotal"
                 app:layout_constraintTop_toTopOf="parent"
                 app:layout_constraintEnd_toEndOf="parent"
                 />
@@ -317,14 +317,14 @@
                 app:layout_constraintStart_toStartOf="parent"
                 />
             <TextView
-                android:id="@+id/tv_ongkir_isi_total_pengiriman_paket"
+                android:id="@+id/tv_ongkir_harga_total_pengiriman_paket"
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
                 android:textColor="@color/black"
                 android:textSize="16sp"
                 android:textAlignment="gravity"
                 android:fontFamily="@font/plus_jakarta_sans_medium"
-                android:text="@string/keranjang_isi_total"
+                android:text="@string/ongkir_harga_total"
                 app:layout_constraintTop_toTopOf="parent"
                 app:layout_constraintEnd_toEndOf="parent"
                 />
@@ -339,6 +339,17 @@
             app:layout_constraintTop_toBottomOf="@id/cl_ongkir_total_pengiriman_paket"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintEnd_toEndOf="parent" />
+
+        <ProgressBar
+            android:id="@+id/progressBar"
+            style="?android:attr/progressBarStyle"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            android:visibility="gone"/>
 
     </androidx.constraintlayout.widget.ConstraintLayout>
 </ScrollView>

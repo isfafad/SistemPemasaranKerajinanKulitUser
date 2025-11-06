@@ -6,6 +6,7 @@ import com.isfa.sistempemasarankerajinankulituser.data.response.CreateOrderWithC
 import com.isfa.sistempemasarankerajinankulituser.data.response.DetailProductResponse
 import com.isfa.sistempemasarankerajinankulituser.data.response.GetAllOrderResponse
 import com.isfa.sistempemasarankerajinankulituser.data.response.GetCartResponse
+import com.isfa.sistempemasarankerajinankulituser.data.response.GetShippingResponse
 import com.isfa.sistempemasarankerajinankulituser.data.response.LoginResponse
 import retrofit2.http.Field
 import retrofit2.http.FormUrlEncoded
@@ -56,4 +57,10 @@ interface ApiService {
     suspend fun getAllOrder(
         @Header("Authorization") token: String
     ): GetAllOrderResponse
+
+    @GET("user/getshipping/order/{id_keranjang}")
+    suspend fun getShipping(
+        @Header("Authorization") token: String,
+        @Path("id_keranjang") id_keranjang: Int
+    ): GetShippingResponse
 }

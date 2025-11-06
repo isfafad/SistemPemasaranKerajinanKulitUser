@@ -9,6 +9,7 @@ import com.isfa.sistempemasarankerajinankulituser.ui.bottomnav.cart.OrderStatusV
 import com.isfa.sistempemasarankerajinankulituser.ui.bottomnav.catalog.CatalogViewModel
 import com.isfa.sistempemasarankerajinankulituser.ui.detailproduct.DetailProductViewModel
 import com.isfa.sistempemasarankerajinankulituser.ui.login.LoginViewModel
+import com.isfa.sistempemasarankerajinankulituser.ui.shipping.ShippingViewModel
 
 class ViewModelFactory(private val repository: DataRepository) :
     ViewModelProvider.Factory {
@@ -30,6 +31,9 @@ class ViewModelFactory(private val repository: DataRepository) :
             }
             modelClass.isAssignableFrom(OrderStatusViewModel::class.java) -> {
                 OrderStatusViewModel(repository) as T
+            }
+            modelClass.isAssignableFrom(ShippingViewModel::class.java) -> {
+                ShippingViewModel(repository) as T
             }
             else -> throw IllegalArgumentException("Unknown ViewModel class: " + modelClass.name)
         }

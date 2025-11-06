@@ -8,7 +8,6 @@ import androidx.lifecycle.viewModelScope
 import com.isfa.sistempemasarankerajinankulituser.data.repository.DataRepository
 import com.isfa.sistempemasarankerajinankulituser.data.response.ItemsItemCart
 import com.isfa.sistempemasarankerajinankulituser.data.response.ResultsGetCart
-import com.isfa.sistempemasarankerajinankulituser.data.response.ResultsOrderWithCod
 import kotlinx.coroutines.launch
 
 class CartViewModel (private val repository: DataRepository) : ViewModel() {
