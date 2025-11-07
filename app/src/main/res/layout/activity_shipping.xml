@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 
-<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+<androidx.core.widget.NestedScrollView xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     android:id="@+id/container"
@@ -102,7 +102,34 @@
             android:layout_marginEnd="30dp"
             android:background="@drawable/spinner_background_with_arrow"
             app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toBottomOf="@+id/tv_ongkir_provinsi" />
+            app:layout_constraintTop_toBottomOf="@+id/tv_ongkir_kota" />
+
+        <TextView
+            android:id="@+id/tv_ongkir_kecamatan"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:textColor="@color/black"
+            android:textSize="16sp"
+            android:layout_marginTop="20dp"
+            android:layout_marginStart="30dp"
+            android:layout_marginEnd="30dp"
+            android:textAlignment="gravity"
+            android:fontFamily="@font/plus_jakarta_sans_medium"
+            android:text="@string/ongkir_kecamatan"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/spinner_ongkir_kota"/>
+
+        <Spinner
+            android:id="@+id/spinner_ongkir_kecamatan"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="10dp"
+            android:layout_marginStart="30dp"
+            android:layout_marginEnd="30dp"
+            android:background="@drawable/spinner_background_with_arrow"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@+id/tv_ongkir_kecamatan" />
 
         <TextView
             android:id="@+id/tv_ongkir_kurir"
@@ -118,7 +145,7 @@
             android:text="@string/ongkir_kurir"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toBottomOf="@+id/spinner_ongkir_kota"/>
+            app:layout_constraintTop_toBottomOf="@+id/spinner_ongkir_kecamatan"/>
 
         <Spinner
             android:id="@+id/spinner_ongkir_kurir"
@@ -129,7 +156,7 @@
             android:layout_marginEnd="30dp"
             android:background="@drawable/spinner_background_with_arrow"
             app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toBottomOf="@+id/tv_ongkir_provinsi" />
+            app:layout_constraintTop_toBottomOf="@+id/tv_ongkir_kurir" />
 
         <TextView
             android:id="@+id/tv_ongkir_alamat_lengkap"
@@ -280,7 +307,7 @@
                 android:textSize="12sp"
                 android:textAlignment="gravity"
                 android:fontFamily="@font/plus_jakarta_sans_medium"
-                android:text="@string/keranjang_isi_biaya_pengiriman"
+                android:text="@string/keranjang_isi_biaya_pengiriman_default"
                 app:layout_constraintTop_toTopOf="parent"
                 app:layout_constraintEnd_toEndOf="parent"
                 />
@@ -321,15 +348,51 @@
                 />
         </androidx.constraintlayout.widget.ConstraintLayout>
 
-        <include
-            android:id="@+id/user_profile_section_shipping"
-            layout="@layout/activity_shipping_2"
+        <Button
+            android:id="@+id/btn_hitung_ongkir"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_marginTop="10dp"
-            app:layout_constraintTop_toBottomOf="@id/cl_ongkir_total_pengiriman_paket"
+            android:layout_marginStart="40dp"
+            android:layout_marginEnd="40dp"
+            android:textColor="@color/white"
+            android:textSize="14sp"
+            android:paddingHorizontal="30dp"
+            android:text="@string/hitung_ongkir"
+            android:fontFamily="@font/plus_jakarta_sans_bold"
+            android:textAllCaps="false"
+            app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintEnd_toEndOf="parent" />
+            app:layout_constraintTop_toBottomOf="@+id/cl_ongkir_total_pengiriman_paket"
+            app:cornerRadius="15dp"
+            android:paddingTop="12dp"
+            android:paddingBottom="12dp"
+            app:backgroundTint="@color/hijau_primary"
+            android:letterSpacing="0">
+        </Button>
+
+        <Button
+            android:id="@+id/btn_ongkir_pesan_paket"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:layout_marginStart="40dp"
+            android:layout_marginEnd="40dp"
+            android:textColor="@color/white"
+            android:textSize="14sp"
+            android:paddingHorizontal="30dp"
+            android:text="@string/pesan_paket"
+            android:fontFamily="@font/plus_jakarta_sans_bold"
+            android:textAllCaps="false"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@+id/btn_hitung_ongkir"
+            app:cornerRadius="15dp"
+            android:paddingTop="12dp"
+            android:paddingBottom="12dp"
+            app:backgroundTint="@color/hijau_primary"
+            android:letterSpacing="0">
+        </Button>
 
         <ProgressBar
             android:id="@+id/progressBar"
@@ -343,4 +406,4 @@
             android:visibility="gone"/>
 
     </androidx.constraintlayout.widget.ConstraintLayout>
-</ScrollView>
+</androidx.core.widget.NestedScrollView>

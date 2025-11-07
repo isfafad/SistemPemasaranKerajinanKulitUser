@@ -3,6 +3,7 @@ package com.isfa.sistempemasarankerajinankulituser.data.repository
 import com.isfa.sistempemasarankerajinankulituser.data.response.AddCartItemResponse
 import com.isfa.sistempemasarankerajinankulituser.data.response.CatalogResponse
 import com.isfa.sistempemasarankerajinankulituser.data.response.CreateOrderWithCodResponse
+import com.isfa.sistempemasarankerajinankulituser.data.response.CreateOrderWithShippingResponse
 import com.isfa.sistempemasarankerajinankulituser.data.response.DetailProductResponse
 import com.isfa.sistempemasarankerajinankulituser.data.response.GetAllOrderResponse
 import com.isfa.sistempemasarankerajinankulituser.data.response.GetCartResponse
@@ -52,6 +53,10 @@ class DataRepository private constructor(private val apiService: ApiService) {
 
     suspend fun getShipping(token: String, id_keranjang: Int) : GetShippingResponse {
         return apiService.getShipping(token, id_keranjang)
+    }
+
+    suspend fun createOrderWithShipping(token: String, idKeranjang: Int, biayaOngkir: Int, provinsi: String, kota: String, kurir: String, alamatLengkap: String) : CreateOrderWithShippingResponse {
+        return apiService.createOrderWithShipping(token, idKeranjang, biayaOngkir, provinsi, kota, kurir, alamatLengkap)
     }
 
 }

@@ -132,16 +132,17 @@ class DetailProductActivity : AppCompatActivity() {
         }
     }
 
+    private fun formatRupiah(harga: Int): String {
+        val formatter = NumberFormat.getInstance(Locale("id", "ID"))
+        return formatter.format(harga)
+    }
+
+    private fun formatStok(stok: Int): String {
+        return String.format("%,d", stok).replace(',', '.')
+    }
+
     companion object {
         const val EXTRAIDPRODUCT = "extra_id_product"
     }
 }
 
-private fun formatRupiah(harga: Int): String {
-    val formatter = NumberFormat.getInstance(Locale("id", "ID"))
-    return formatter.format(harga)
-}
-
-private fun formatStok(stok: Int): String {
-    return String.format("%,d", stok).replace(',', '.')
-}

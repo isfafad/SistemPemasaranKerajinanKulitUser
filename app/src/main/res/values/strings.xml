@@ -49,7 +49,8 @@
     <string name="keranjang_subtotal">Subtotal</string>
     <string name="keranjang_isi_subtotal">Rp. %1$s</string>
     <string name="keranjang_biaya_pengiriman">Biaya Pengiriman</string>
-    <string name="keranjang_isi_biaya_pengiriman">Rp. 0</string>
+    <string name="keranjang_isi_biaya_pengiriman_default">Rp. 0</string>
+    <string name="keranjang_isi_biaya_pengiriman">Rp. %1$s</string>
     <string name="keranjang_total">Total</string>
     <string name="keranjang_isi_total">Rp. %1$s </string>
     <string name="pesan_cod">Pesan COD</string>
@@ -111,6 +112,8 @@
     <string name="ongkir_isi_total_berat_barang">%1$s Gram</string>
     <string name="ongkir_harga_total">Rp. %1$s</string>
     <string name="ongkir_harga_subtotal">Rp. %1$s</string>
+    <string name="ongkir_kecamatan">Kecamatan</string>
+    <string name="keranjang_isi_biaya_pengiriman_2">Rp. 0</string>
 
 
     <!-- Category Recycler View -->
@@ -137,5 +140,13 @@
         <item>@drawable/category_sepatu</item>
         <item>@drawable/category_strap</item>
         <item>@drawable/category_tas</item>
+    </string-array>
+    <string-array name="data_kurir">
+        <item>jne</item>
+        <item>sicepat</item>
+        <item>jnt</item>
+        <item>anteraja</item>
+        <item>tiki</item>
+        <item>ninja</item>
     </string-array>
 </resources>

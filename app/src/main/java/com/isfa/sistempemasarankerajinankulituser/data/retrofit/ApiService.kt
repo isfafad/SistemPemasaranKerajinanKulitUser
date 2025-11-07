@@ -3,12 +3,15 @@ package com.isfa.sistempemasarankerajinankulituser.data.retrofit
 import com.isfa.sistempemasarankerajinankulituser.data.response.AddCartItemResponse
 import com.isfa.sistempemasarankerajinankulituser.data.response.CatalogResponse
 import com.isfa.sistempemasarankerajinankulituser.data.response.CreateOrderWithCodResponse
+import com.isfa.sistempemasarankerajinankulituser.data.response.CreateOrderWithShippingResponse
 import com.isfa.sistempemasarankerajinankulituser.data.response.DetailProductResponse
 import com.isfa.sistempemasarankerajinankulituser.data.response.GetAllOrderResponse
 import com.isfa.sistempemasarankerajinankulituser.data.response.GetCartResponse
 import com.isfa.sistempemasarankerajinankulituser.data.response.GetShippingResponse
 import com.isfa.sistempemasarankerajinankulituser.data.response.LoginResponse
+import com.isfa.sistempemasarankerajinankulituser.data.response.RajaOngkirCalculatCostResponse
 import com.isfa.sistempemasarankerajinankulituser.data.response.RajaOngkirCityResponse
+import com.isfa.sistempemasarankerajinankulituser.data.response.RajaOngkirDistrictResponse
 import com.isfa.sistempemasarankerajinankulituser.data.response.RajaOngkirProvinceResponse
 import retrofit2.http.Field
 import retrofit2.http.FormUrlEncoded
@@ -76,4 +79,33 @@ interface ApiService {
         @Header("Key") apiKey: String,
         @Path("province_id") idProvince: Int
     ): RajaOngkirCityResponse
+
+    @GET("api/v1/destination/district/{city_id}")
+    suspend fun getDistrict(
+        @Header("Key") apiKey: String,
+        @Path("city_id") idCity: Int
+    ) : RajaOngkirDistrictResponse
+
+    @FormUrlEncoded
+    @POST("api/v1/calculate/district/domestic-cost")
+    suspend fun calculateCost(
+        @Header("key") apiKey: String,
+        @Field("origin") originDistrictId: Int,
+        @Field("destination") destinationDistrictId: Int,
+        @Field("weight") weight: Int,
+        @Field("courier") courier: String,
+        @Field("price") priceSort: String = "lowest"
+    ): RajaOngkirCalculatCostResponse
+
+    @FormUrlEncoded
+    @POST("user/postshipping/order/{id_keranjang}")
+    suspend fun createOrderWithShipping(
+        @Header("Authorization") token: String,
+        @Path("id_keranjang") idKeranjang: Int,
+        @Field("biaya_ongkir") biayaOngkir: Int,
+        @Field("provinsi") provinsi: String,
+        @Field("kota") kota: String,
+        @Field("kurir") kurir: String,
+        @Field("alamat_lengkap") alamatLengkap: String
+    ):CreateOrderWithShippingResponse
 }

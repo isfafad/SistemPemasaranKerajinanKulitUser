@@ -73,9 +73,9 @@
             android:layout_marginBottom="8dp">
 
             <TextView
-                android:textStyle="bold"
                 android:layout_marginEnd="16dp"
-                android:textSize="12sp"
+                android:textSize="13sp"
+                android:textColor="@color/black"
                 android:text="@string/tanggal" />
 
             <TextView
@@ -86,7 +86,8 @@
 
             <TextView
                 android:id="@+id/iv_content_pesanan_masuk_tanggal"
-                android:textSize="12sp"
+                android:textSize="13sp"
+                android:textColor="@color/black"
                 tools:text="@string/status_string_format_tanggal" />
         </TableRow>
 
@@ -97,9 +98,9 @@
             android:layout_marginBottom="8dp">
 
             <TextView
-                android:textStyle="bold"
                 android:layout_marginEnd="16dp"
-                android:textSize="12sp"
+                android:textSize="13sp"
+                android:textColor="@color/black"
                 android:text="@string/nama_user" />
 
             <TextView
@@ -111,7 +112,8 @@
             <TextView
                 android:id="@+id/iv_content_pesanan_masuk_namaUser"
                 android:layout_weight="1"
-                android:textSize="12sp"
+                android:textSize="13sp"
+                android:textColor="@color/black"
                 tools:text="@string/status_nama_user" />
         </TableRow>
 
@@ -122,9 +124,9 @@
             android:layout_marginBottom="8dp">
 
             <TextView
-                android:textStyle="bold"
                 android:layout_marginEnd="16dp"
-                android:textSize="12sp"
+                android:textSize="13sp"
+                android:textColor="@color/black"
                 android:text="@string/no_telp_user" />
 
             <TextView
@@ -137,6 +139,7 @@
                 android:id="@+id/iv_content_pesanan_masuk_noTelpUser"
                 android:layout_weight="1"
                 android:textSize="12sp"
+                android:textColor="@color/black"
                 tools:text="@string/status_no_telp_user" />
         </TableRow>
 
@@ -147,9 +150,9 @@
             android:layout_marginBottom="8dp">
 
             <TextView
-                android:textStyle="bold"
                 android:layout_marginEnd="16dp"
-                android:textSize="12sp"
+                android:textSize="13sp"
+                android:textColor="@color/black"
                 android:text="@string/metode_pembayaran" />
 
             <TextView
@@ -161,7 +164,8 @@
             <TextView
                 android:id="@+id/iv_content_pesanan_masuk_metodePemb"
                 android:layout_weight="1"
-                android:textSize="12sp"
+                android:textSize="13sp"
+                android:textColor="@color/black"
                 tools:text="@string/status_metode_pembayaran" />
         </TableRow>
 

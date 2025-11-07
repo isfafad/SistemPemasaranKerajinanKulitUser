@@ -18,7 +18,6 @@ class HomeFragment : Fragment(), View.OnClickListener {
     private var _binding: FragmentHomeBinding? = null
     private val binding get() = _binding!!
     private lateinit var rvCategory: RecyclerView
-    private val list = ArrayList<Category>()
 
     override fun onCreateView(
         inflater: LayoutInflater,
@@ -38,8 +37,8 @@ class HomeFragment : Fragment(), View.OnClickListener {
         rvCategory = binding.userProfileSection2.rvProdukKami
         rvCategory.setHasFixedSize(true)
 
-        list.addAll(getListCategory())
-        showRecyclerList()
+        val list = getListCategory()
+        showRecyclerList(list)
 
         binding.btnExploreProduk.setOnClickListener(this)
         binding.userProfileSection3.btnLivechat.setOnClickListener(this)
@@ -57,6 +56,7 @@ class HomeFragment : Fragment(), View.OnClickListener {
             val oneCategory = Category(dataCategoryName[i], dataPhoto.getResourceId(i, -1))
             listCategory.add(oneCategory)
         }
+        dataPhoto.recycle()
         return listCategory
     }
 
@@ -64,8 +64,8 @@ class HomeFragment : Fragment(), View.OnClickListener {
         if (v != null) {
             when (v.id){
                 R.id.btn_explore_produk -> {
-    //                val moveStatistik = Intent(this@MainActivity, StatistikActivity::class.java)
-    //                startActivity(moveStatistik)
+                    val bottomNavView = requireActivity().findViewById<com.google.android.material.bottomnavigation.BottomNavigationView>(R.id.nav_view)
+                    bottomNavView.selectedItemId = R.id.navigation_catalog
                 }
                 R.id.btn_livechat -> {
     //                val moveProdi = Intent(this@MainActivity, ProdiActivity::class.java)
@@ -81,15 +81,11 @@ class HomeFragment : Fragment(), View.OnClickListener {
                 R.id.btn_youtube -> {
 
                 }
-                R.id.btn_explore_produk -> {
-                    val bottomNavView = requireActivity().findViewById<com.google.android.material.bottomnavigation.BottomNavigationView>(R.id.nav_view)
-                    bottomNavView.selectedItemId = R.id.navigation_catalog
-                }
             }
         }
     }
 
-    private fun showRecyclerList() {
+    private fun showRecyclerList(list: ArrayList<Category>) {
         rvCategory.layoutManager = LinearLayoutManager(requireActivity())
         val listCategoryAdapter = ListCategoryAdapter(list)
         rvCategory.adapter = listCategoryAdapter

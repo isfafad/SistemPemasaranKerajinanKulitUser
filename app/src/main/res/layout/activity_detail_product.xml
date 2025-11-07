@@ -56,7 +56,7 @@
             android:layout_height="258dp"
             android:layout_marginTop="10dp"
             android:layout_marginBottom="20dp"
-            android:src="@drawable/ex_dompet_ular_pelangi"
+            tools:src="@drawable/ex_dompet_ular_pelangi"
             app:layout_constraintTop_toBottomOf="@+id/appbar_detail_product"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintEnd_toEndOf="parent"/>
