@@ -2,22 +2,28 @@ package com.isfa.sistempemasarankerajinankulituser.data.retrofit
 
 import com.isfa.sistempemasarankerajinankulituser.data.response.AddCartItemResponse
 import com.isfa.sistempemasarankerajinankulituser.data.response.CatalogResponse
+import com.isfa.sistempemasarankerajinankulituser.data.response.ChangePasswordResponse
 import com.isfa.sistempemasarankerajinankulituser.data.response.CreateOrderWithCodResponse
 import com.isfa.sistempemasarankerajinankulituser.data.response.CreateOrderWithShippingResponse
 import com.isfa.sistempemasarankerajinankulituser.data.response.DetailProductResponse
 import com.isfa.sistempemasarankerajinankulituser.data.response.GetAllOrderResponse
 import com.isfa.sistempemasarankerajinankulituser.data.response.GetCartResponse
+import com.isfa.sistempemasarankerajinankulituser.data.response.GetProofOfPaymentResponse
 import com.isfa.sistempemasarankerajinankulituser.data.response.GetShippingResponse
 import com.isfa.sistempemasarankerajinankulituser.data.response.LoginResponse
 import com.isfa.sistempemasarankerajinankulituser.data.response.RajaOngkirCalculatCostResponse
 import com.isfa.sistempemasarankerajinankulituser.data.response.RajaOngkirCityResponse
 import com.isfa.sistempemasarankerajinankulituser.data.response.RajaOngkirDistrictResponse
 import com.isfa.sistempemasarankerajinankulituser.data.response.RajaOngkirProvinceResponse
+import com.isfa.sistempemasarankerajinankulituser.data.response.UploadProofOfPaymentResponse
+import okhttp3.MultipartBody
 import retrofit2.http.Field
 import retrofit2.http.FormUrlEncoded
 import retrofit2.http.GET
 import retrofit2.http.Header
+import retrofit2.http.Multipart
 import retrofit2.http.POST
+import retrofit2.http.Part
 import retrofit2.http.Path
 
 interface ApiService {
@@ -108,4 +114,28 @@ interface ApiService {
         @Field("kurir") kurir: String,
         @Field("alamat_lengkap") alamatLengkap: String
     ):CreateOrderWithShippingResponse
+
+    @GET("user/get/order/proofoftransfer/{id_order}")
+    suspend fun getProofOfPayment(
+        @Header("Authorization") token: String,
+        @Path("id_order") idOrder: Int
+    ): GetProofOfPaymentResponse
+
+    @Multipart
+    @POST("user/post/order/proofoftransfer/{id_order}")
+    suspend fun uploadProofOfPayment(
+        @Header("Authorization") token: String,
+        @Path("id_order") idOrder: Int,
+        @Part image: MultipartBody.Part
+    ): UploadProofOfPaymentResponse
+
+    @FormUrlEncoded
+    @POST("user/getprofile/changepassword")
+    suspend fun changePassword(
+        @Header("Authorization") token: String,
+        @Field("old_password") email: String,
+        @Field("new_password") password: String,
+        @Field("confirm_password") confirmPassword: String
+    ): ChangePasswordResponse
+
 }

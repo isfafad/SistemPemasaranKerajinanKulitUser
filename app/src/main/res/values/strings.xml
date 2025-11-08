@@ -114,6 +114,11 @@
     <string name="ongkir_harga_subtotal">Rp. %1$s</string>
     <string name="ongkir_kecamatan">Kecamatan</string>
     <string name="keranjang_isi_biaya_pengiriman_2">Rp. 0</string>
+    <string name="ganti_password">Ganti Password</string>
+    <string name="form">Isi form dibawah :</string>
+    <string name="old_pass">Password Lama</string>
+    <string name="new_pass">Password Baru</string>
+    <string name="confirm_pass">Konfirmasi Password Baru</string>
 
 
     <!-- Category Recycler View -->

@@ -2,6 +2,7 @@ package com.isfa.sistempemasarankerajinankulituser.ui.bottomnav.orderstatus
 
 import android.view.LayoutInflater
 import android.view.ViewGroup
+import android.widget.Button
 import androidx.recyclerview.widget.DiffUtil
 import androidx.recyclerview.widget.ListAdapter
 import androidx.recyclerview.widget.RecyclerView
@@ -12,7 +13,11 @@ import java.text.NumberFormat
 import java.util.Locale
 import androidx.recyclerview.widget.LinearLayoutManager
 
-class ListOrderStatusAdapter : ListAdapter<ResultsItemAllOrder, ListOrderStatusAdapter.MyViewHolder>(DIFF_CALLBACK){
+class ListOrderStatusAdapter(
+    private val onResiClick: (ResultsItemAllOrder) -> Unit,
+    private val onChatClick: (ResultsItemAllOrder) -> Unit,
+    private val onBuktiTransferClick: (ResultsItemAllOrder) -> Unit
+) : ListAdapter<ResultsItemAllOrder, ListOrderStatusAdapter.MyViewHolder>(DIFF_CALLBACK){
 
     override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): MyViewHolder {
         val binding = ItemStatusPesananBinding.inflate(LayoutInflater.from(parent.context), parent, false)
@@ -22,6 +27,18 @@ class ListOrderStatusAdapter : ListAdapter<ResultsItemAllOrder, ListOrderStatusA
     override fun onBindViewHolder(holder: MyViewHolder, position: Int) {
         val user = getItem(position)
         holder.bind(user)
+
+        holder.btnResi.setOnClickListener{
+            onResiClick(user)
+        }
+
+        holder.btnChat.setOnClickListener {
+            onChatClick(user)
+        }
+
+        holder.btnBuktiTransfer.setOnClickListener {
+            onBuktiTransferClick(user)
+        }
     }
 
     class MyViewHolder(private val binding: ItemStatusPesananBinding) : RecyclerView.ViewHolder(binding.root) {
@@ -46,6 +63,8 @@ class ListOrderStatusAdapter : ListAdapter<ResultsItemAllOrder, ListOrderStatusA
             )
             binding.tvPesananMasukTotalHarga.text = formattedPrice
 
+            binding.btnChat
+
             val idOrder = item.id
 
             val detailItems = item.itemPesanan ?: emptyList()
@@ -56,6 +75,10 @@ class ListOrderStatusAdapter : ListAdapter<ResultsItemAllOrder, ListOrderStatusA
                 setHasFixedSize(true)
             }
         }
+
+        val btnResi: Button = binding.btnResi
+        val btnChat: Button = binding.btnChat
+        val btnBuktiTransfer: Button = binding.btnBuktiTransfer
     }
 
     companion object {

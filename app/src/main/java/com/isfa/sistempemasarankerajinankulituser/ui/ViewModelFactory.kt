@@ -7,8 +7,10 @@ import com.isfa.sistempemasarankerajinankulituser.data.repository.DataRepository
 import com.isfa.sistempemasarankerajinankulituser.ui.bottomnav.cart.CartViewModel
 import com.isfa.sistempemasarankerajinankulituser.ui.bottomnav.cart.OrderStatusViewModel
 import com.isfa.sistempemasarankerajinankulituser.ui.bottomnav.catalog.CatalogViewModel
+import com.isfa.sistempemasarankerajinankulituser.ui.bottomnav.profile.ProfileViewModel
 import com.isfa.sistempemasarankerajinankulituser.ui.detailproduct.DetailProductViewModel
 import com.isfa.sistempemasarankerajinankulituser.ui.login.LoginViewModel
+import com.isfa.sistempemasarankerajinankulituser.ui.proofupload.ProofUploadViewModel
 import com.isfa.sistempemasarankerajinankulituser.ui.shipping.ShippingViewModel
 
 class ViewModelFactory(private val repository: DataRepository) :
@@ -34,6 +36,12 @@ class ViewModelFactory(private val repository: DataRepository) :
             }
             modelClass.isAssignableFrom(ShippingViewModel::class.java) -> {
                 ShippingViewModel(repository) as T
+            }
+            modelClass.isAssignableFrom(ProofUploadViewModel::class.java) -> {
+                ProofUploadViewModel(repository) as T
+            }
+            modelClass.isAssignableFrom(ProfileViewModel::class.java) -> {
+                ProfileViewModel(repository) as T
             }
             else -> throw IllegalArgumentException("Unknown ViewModel class: " + modelClass.name)
         }

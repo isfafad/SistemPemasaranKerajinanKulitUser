@@ -1,31 +1,60 @@
 package com.isfa.sistempemasarankerajinankulituser.ui.bottomnav.profile
 
-import androidx.fragment.app.viewModels
+import android.content.Context
+import android.content.Intent
 import android.os.Bundle
 import androidx.fragment.app.Fragment
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
-import com.isfa.sistempemasarankerajinankulituser.R
+import android.widget.Toast
+import androidx.lifecycle.lifecycleScope
+import com.isfa.sistempemasarankerajinankulituser.databinding.FragmentProfileBinding
+import com.isfa.sistempemasarankerajinankulituser.ui.login.LoginActivity
+import kotlinx.coroutines.delay
+import kotlinx.coroutines.launch
 
 class ProfileFragment : Fragment() {
 
-    companion object {
-        fun newInstance() = ProfileFragment()
-    }
-
-    private val viewModel: ProfileViewModel by viewModels()
-
-    override fun onCreate(savedInstanceState: Bundle?) {
-        super.onCreate(savedInstanceState)
-
-        // TODO: Use the ViewModel
-    }
+    private var _binding: FragmentProfileBinding? = null
+    private val binding get() = _binding!!
 
     override fun onCreateView(
         inflater: LayoutInflater, container: ViewGroup?,
         savedInstanceState: Bundle?
     ): View {
-        return inflater.inflate(R.layout.fragment_profile, container, false)
+        _binding = FragmentProfileBinding.inflate(inflater, container, false)
+        val root: View = binding.root
+        return root
+    }
+
+    override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
+        super.onViewCreated(view, savedInstanceState)
+
+        binding.rlPassword.setOnClickListener{
+            val dialog = ChangePasswordFragment()
+            dialog.show(parentFragmentManager, ChangePasswordFragment::class.java.simpleName)
+        }
+
+        binding.btnLogout.setOnClickListener{
+            val sharedPrefToken = requireActivity().getSharedPreferences("TokenUserPref", Context.MODE_PRIVATE)
+            with(sharedPrefToken.edit()) {
+                remove("token")
+                apply()
+            }
+            lifecycleScope.launch {
+                Toast.makeText(requireActivity(), "Logout Berhasil", Toast.LENGTH_SHORT).show()
+                delay(1500)
+                val intent = Intent(requireActivity(), LoginActivity::class.java)
+                intent.addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP or Intent.FLAG_ACTIVITY_NEW_TASK)
+                startActivity(intent)
+            }
+        }
+    }
+
+
+    override fun onDestroyView() {
+        super.onDestroyView()
+        _binding = null
     }
 }

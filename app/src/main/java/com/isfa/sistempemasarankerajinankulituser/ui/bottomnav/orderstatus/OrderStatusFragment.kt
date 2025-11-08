@@ -1,6 +1,7 @@
 package com.isfa.sistempemasarankerajinankulituser.ui.bottomnav.orderstatus
 
 import android.content.Context
+import android.content.Intent
 import android.os.Bundle
 import android.util.Log
 import android.view.LayoutInflater
@@ -16,13 +17,13 @@ import com.isfa.sistempemasarankerajinankulituser.data.response.ResultsItemAllOr
 import com.isfa.sistempemasarankerajinankulituser.databinding.FragmentOrderStatusBinding
 import com.isfa.sistempemasarankerajinankulituser.ui.ViewModelFactory
 import com.isfa.sistempemasarankerajinankulituser.ui.bottomnav.cart.OrderStatusViewModel
+import com.isfa.sistempemasarankerajinankulituser.ui.proofupload.ProofUploadActivity
 
 class OrderStatusFragment : Fragment() {
 
     private var _binding: FragmentOrderStatusBinding? = null
     private val binding get() = _binding!!
     private lateinit var orderStatusViewModel: OrderStatusViewModel
-    private val listOrderStatusAdapter = ListOrderStatusAdapter()
 
     override fun onCreateView(
         inflater: LayoutInflater,
@@ -44,13 +45,42 @@ class OrderStatusFragment : Fragment() {
         val factory = ViewModelFactory(repository)
         orderStatusViewModel = ViewModelProvider(this, factory).get(OrderStatusViewModel::class.java)
 
-        binding.rvKelolaProduk.apply {
-            layoutManager = LinearLayoutManager(requireContext())
-            adapter = listOrderStatusAdapter
-        }
+        setupRecyclerView()
 
         getAllOrderStatus()
         observeViewModel()
+    }
+
+    private fun setupRecyclerView() {
+        val layoutManager = LinearLayoutManager(requireContext())
+        binding.rvKelolaProduk.layoutManager = layoutManager
+        binding.rvKelolaProduk.adapter = ListOrderStatusAdapter(
+            onResiClick = { item ->
+                navigateToResi(item)
+            },
+            onChatClick = { item ->
+                navigateToChat(item)
+            },
+            onBuktiTransferClick = { item ->
+                navigateToBuktiTransfer(item)
+            }
+        )
+    }
+
+    private fun navigateToResi(item: ResultsItemAllOrder) {
+//        val intent = Intent(requireActivity(), )
+    }
+
+    private fun navigateToChat(item: ResultsItemAllOrder) {
+        // TODO: Implementasi navigasi ke halaman chat
+        Toast.makeText(requireContext(), "Chat untuk Order ID: ${item.id}", Toast.LENGTH_SHORT).show()
+
+    }
+
+    private fun navigateToBuktiTransfer(item: ResultsItemAllOrder) {
+        val intent = Intent(requireActivity(), ProofUploadActivity::class.java)
+        intent.putExtra(ProofUploadActivity.EXTRAIDORDER, item.id)
+        startActivity(intent)
     }
 
     private fun getAllOrderStatus(){
@@ -87,7 +117,7 @@ class OrderStatusFragment : Fragment() {
     }
 
     private fun showRecyclerList(results: List<ResultsItemAllOrder?>) {
-        listOrderStatusAdapter.submitList(results)
+        (binding.rvKelolaProduk.adapter as? ListOrderStatusAdapter)?.submitList(results)
     }
 
     private fun showLoading(isLoading: Boolean) {
