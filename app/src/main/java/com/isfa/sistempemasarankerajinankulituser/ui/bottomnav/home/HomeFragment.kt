@@ -45,7 +45,6 @@ class HomeFragment : Fragment(), View.OnClickListener {
         binding.userProfileSection3.btnFacebook.setOnClickListener(this)
         binding.userProfileSection3.btnInstagram.setOnClickListener(this)
         binding.userProfileSection3.btnYoutube.setOnClickListener(this)
-        binding.btnExploreProduk.setOnClickListener(this)
     }
 
     private fun getListCategory(): ArrayList<Category> {

@@ -12,6 +12,7 @@ import com.isfa.sistempemasarankerajinankulituser.databinding.ItemStatusPesananB
 import java.text.NumberFormat
 import java.util.Locale
 import androidx.recyclerview.widget.LinearLayoutManager
+import com.isfa.sistempemasarankerajinankulituser.ui.bottomnav.orderstatus.viewpager.OrderListFragment
 
 class ListOrderStatusAdapter(
     private val onResiClick: (ResultsItemAllOrder) -> Unit,
@@ -51,6 +52,8 @@ class ListOrderStatusAdapter(
             binding.ivContentPesananMasukMetodePemb.text = item.metodePembayaran
             binding.ivContentOngkosKirim.text = if (item.totalOngkir == 0) "-" else item.totalOngkir.toString()
 
+            binding.statusPesanan.text = item.status
+
             if (item.metodePembayaran == "cod"){
                 binding.tvPesananMasukAlamat.text = binding.root.context.getString(R.string.status_pesanan_isi_alamat)
             } else {
@@ -66,6 +69,8 @@ class ListOrderStatusAdapter(
             binding.btnChat
 
             val idOrder = item.id
+
+            binding.tvTindakanYangDilakukan.text = actionTaken(item.status)
 
             val detailItems = item.itemPesanan ?: emptyList()
             val innerAdapter = ListDetailPesananAdapter(detailItems)
@@ -97,4 +102,17 @@ class ListOrderStatusAdapter(
 private fun formatRupiah(harga: Int): String {
     val formatter = NumberFormat.getInstance(Locale("id", "ID"))
     return formatter.format(harga)
+}
+
+private fun actionTaken(status : String?) : String {
+    return when (status) {
+        "Menunggu Pertemuan Janji" -> "Silakan chat Admin terlebih dahulu untuk menyusun janji pertemuan"
+        "Menunggu Pembayaran" -> "Silakan lakukan pembayaran via transfer, lalu upload bukti tersebut"
+        "Menunggu Verifikasi Admin" -> "Mohon menunggu Admin memverifikasi pembayaran anda"
+        "Sedang Dikemas" -> "Pesanan Anda sedang dikemas oleh Admin"
+        "Pengiriman" -> "Pesanan Anda sedang dikirim, silakan cek resi"
+        "Gagal" -> "Pesanan Anda Gagal"
+        "Diterima" -> "Pesanan Anda Diterima"
+        else -> throw IllegalArgumentException("Status Tidak Diketahui")
+    }
 }

@@ -25,6 +25,8 @@ class DetailProductActivity : AppCompatActivity() {
     private lateinit var binding: ActivityDetailProductBinding
     private lateinit var detailProductViewModel: DetailProductViewModel
     private var idProduct: Int? = null
+    private var quantity = 1
+    private var stockProduct = 0
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -40,9 +42,31 @@ class DetailProductActivity : AppCompatActivity() {
 
         getDetailProduct()
         observeViewModel()
-        binding.btnTambahProduk.setOnClickListener {
-            addCartItem()
+
+        binding.tvJumlah.text = quantity.toString()
+
+        binding.btnPlus.setOnClickListener {
+            if (quantity < stockProduct) {
+                quantity++
+                binding.tvJumlah.text = quantity.toString()
+            } else {
+                Toast.makeText(this, "Stok tidak mencukupi", Toast.LENGTH_SHORT).show()
+            }
         }
+
+        binding.btnMinus.setOnClickListener {
+            if (quantity > 1) {
+                quantity--
+                binding.tvJumlah.text = quantity.toString()
+            }
+        }
+
+        binding.btnTambahProduk.setOnClickListener {
+            if (validateStock()) {
+                addCartItem()
+            }
+        }
+
         binding.btnLihatKeranjang.setOnClickListener{
             val intent = Intent(this, MainActivity::class.java)
             intent.putExtra(MainActivity.EXTRA_TARGET_FRAGMENT, MainActivity.FRAGMENT_KERANJANG)
@@ -106,7 +130,26 @@ class DetailProductActivity : AppCompatActivity() {
         )
         binding.tvDetailStokProduk.text = formatStok
 
+        stockProduct = data.product.stok
+
         binding.tvDetailDetailProduk.text = data.product.deskripsi
+    }
+
+    private fun validateStock(): Boolean {
+        val quantityText: String = binding.tvJumlah.text.toString()
+        val quantityAsInt: Int = quantityText.toIntOrNull() ?: 0
+
+        return when {
+            quantityAsInt <= 0 -> {
+                Toast.makeText(this, "Jumlah harus lebih dari 0", Toast.LENGTH_SHORT).show()
+                false
+            }
+            quantityAsInt > stockProduct -> {
+                Toast.makeText(this, "Stok tidak mencukupi. Stok tersedia: $stockProduct", Toast.LENGTH_SHORT).show()
+                false
+            }
+            else -> true
+        }
     }
 
     private fun addCartItem(){

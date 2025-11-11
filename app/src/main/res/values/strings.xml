@@ -119,6 +119,11 @@
     <string name="old_pass">Password Lama</string>
     <string name="new_pass">Password Baru</string>
     <string name="confirm_pass">Konfirmasi Password Baru</string>
+    <string name="empty_order">Belum ada Pesanan</string>
+    <string name="menunggu_pertemuan_janji">Menunggu Pertemuan Janji</string>
+    <string name="tindakan">Tindakan</string>
+    <string name="tindakan_yang_dilakukan">Tindakan yang dilakukan</string>
+    <string name="resi_pengiriman_warning">Sekali lagi, resi pengiriman hanya digunakan untuk metode pembayaran pesan paket</string>
 
 
     <!-- Category Recycler View -->
