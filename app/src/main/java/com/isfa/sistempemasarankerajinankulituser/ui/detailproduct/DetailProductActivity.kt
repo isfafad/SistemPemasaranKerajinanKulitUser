@@ -9,12 +9,14 @@ import android.widget.Toast
 import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
 import androidx.lifecycle.ViewModelProvider
+import androidx.recyclerview.widget.GridLayoutManager
 import coil.load
 import com.isfa.sistempemasarankerajinankulitadmin.data.retrofit.ApiConfig
 import com.isfa.sistempemasarankerajinankulitadmin.data.retrofit.ApiConfig.Companion.BASE_URL
 import com.isfa.sistempemasarankerajinankulituser.MainActivity
 import com.isfa.sistempemasarankerajinankulituser.R
 import com.isfa.sistempemasarankerajinankulituser.data.repository.DataRepository
+import com.isfa.sistempemasarankerajinankulituser.data.response.RecommendationsItem
 import com.isfa.sistempemasarankerajinankulituser.data.response.ResultsDetailProduct
 import com.isfa.sistempemasarankerajinankulituser.databinding.ActivityDetailProductBinding
 import com.isfa.sistempemasarankerajinankulituser.ui.ViewModelFactory
@@ -133,6 +135,16 @@ class DetailProductActivity : AppCompatActivity() {
         stockProduct = data.product.stok
 
         binding.tvDetailDetailProduk.text = data.product.deskripsi
+
+        data.recommendations?.let { showRecyclerList(it) }
+    }
+
+    private fun showRecyclerList(results: List<RecommendationsItem?>) {
+        binding.rvRecommendation.layoutManager = GridLayoutManager(binding.root.context, 2)
+
+        val adapter = ListRecommendationAdapter()
+        adapter.submitList(results)
+        binding.rvRecommendation.adapter = adapter
     }
 
     private fun validateStock(): Boolean {

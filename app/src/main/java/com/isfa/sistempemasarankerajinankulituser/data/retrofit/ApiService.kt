@@ -8,6 +8,7 @@ import com.isfa.sistempemasarankerajinankulituser.data.response.CreateOrderWithS
 import com.isfa.sistempemasarankerajinankulituser.data.response.DetailProductResponse
 import com.isfa.sistempemasarankerajinankulituser.data.response.GetAllOrderResponse
 import com.isfa.sistempemasarankerajinankulituser.data.response.GetCartResponse
+import com.isfa.sistempemasarankerajinankulituser.data.response.GetChatResponse
 import com.isfa.sistempemasarankerajinankulituser.data.response.GetProofOfPaymentResponse
 import com.isfa.sistempemasarankerajinankulituser.data.response.GetShippingResponse
 import com.isfa.sistempemasarankerajinankulituser.data.response.LoginResponse
@@ -15,6 +16,7 @@ import com.isfa.sistempemasarankerajinankulituser.data.response.RajaOngkirCalcul
 import com.isfa.sistempemasarankerajinankulituser.data.response.RajaOngkirCityResponse
 import com.isfa.sistempemasarankerajinankulituser.data.response.RajaOngkirDistrictResponse
 import com.isfa.sistempemasarankerajinankulituser.data.response.RajaOngkirProvinceResponse
+import com.isfa.sistempemasarankerajinankulituser.data.response.SendChatResponse
 import com.isfa.sistempemasarankerajinankulituser.data.response.UploadProofOfPaymentResponse
 import okhttp3.MultipartBody
 import retrofit2.http.Field
@@ -137,5 +139,19 @@ interface ApiService {
         @Field("new_password") password: String,
         @Field("confirm_password") confirmPassword: String
     ): ChangePasswordResponse
+
+    @GET("user/chat/history/{id_order}")
+    suspend fun getChatMessages(
+        @Header("Authorization") token: String,
+        @Path("id_order") orderId: Int
+    ): GetChatResponse
+
+    @FormUrlEncoded
+    @POST("admin/send/message/{id_order}")
+    suspend fun sendChatMessage(
+        @Header("Authorization") token: String,
+        @Path("id_order") orderId: Int,
+        @Field("message") message : String,
+    ): SendChatResponse
 
 }

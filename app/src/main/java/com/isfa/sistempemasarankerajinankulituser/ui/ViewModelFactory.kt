@@ -8,6 +8,7 @@ import com.isfa.sistempemasarankerajinankulituser.ui.bottomnav.cart.CartViewMode
 import com.isfa.sistempemasarankerajinankulituser.ui.bottomnav.cart.OrderStatusViewModel
 import com.isfa.sistempemasarankerajinankulituser.ui.bottomnav.catalog.CatalogViewModel
 import com.isfa.sistempemasarankerajinankulituser.ui.bottomnav.profile.ProfileViewModel
+import com.isfa.sistempemasarankerajinankulituser.ui.chat.ChatViewModel
 import com.isfa.sistempemasarankerajinankulituser.ui.detailproduct.DetailProductViewModel
 import com.isfa.sistempemasarankerajinankulituser.ui.login.LoginViewModel
 import com.isfa.sistempemasarankerajinankulituser.ui.proofupload.ProofUploadViewModel
@@ -42,6 +43,9 @@ class ViewModelFactory(private val repository: DataRepository) :
             }
             modelClass.isAssignableFrom(ProfileViewModel::class.java) -> {
                 ProfileViewModel(repository) as T
+            }
+            modelClass.isAssignableFrom(ChatViewModel::class.java) -> {
+                ChatViewModel(repository) as T
             }
             else -> throw IllegalArgumentException("Unknown ViewModel class: " + modelClass.name)
         }

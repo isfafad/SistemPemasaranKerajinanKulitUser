@@ -10,8 +10,10 @@ import android.view.ViewGroup
 import android.widget.Toast
 import androidx.fragment.app.Fragment
 import androidx.lifecycle.ViewModelProvider
+import androidx.lifecycle.lifecycleScope
 import androidx.recyclerview.widget.LinearLayoutManager
 import com.isfa.sistempemasarankerajinankulitadmin.data.retrofit.ApiConfig
+import com.isfa.sistempemasarankerajinankulituser.MainActivity
 import com.isfa.sistempemasarankerajinankulituser.R
 import com.isfa.sistempemasarankerajinankulituser.data.repository.DataRepository
 import com.isfa.sistempemasarankerajinankulituser.data.response.ItemsItemCart
@@ -19,6 +21,8 @@ import com.isfa.sistempemasarankerajinankulituser.data.response.ResultsGetCart
 import com.isfa.sistempemasarankerajinankulituser.databinding.FragmentCartBinding
 import com.isfa.sistempemasarankerajinankulituser.ui.ViewModelFactory
 import com.isfa.sistempemasarankerajinankulituser.ui.shipping.ShippingActivity
+import kotlinx.coroutines.delay
+import kotlinx.coroutines.launch
 import java.text.NumberFormat
 import java.util.Locale
 
@@ -143,6 +147,13 @@ class CartFragment : Fragment() {
         val token = sharedPrefToken.getString("token", null)
         if (token != null){
             cartViewModel.createOrderWithCod("Bearer $token", id_keranjang!!)
+            lifecycleScope.launch {
+                delay(1500)
+                val intent = Intent(requireActivity(), MainActivity::class.java)
+                intent.putExtra(MainActivity.EXTRA_TARGET_FRAGMENT, MainActivity.FRAGMENT_ORDER_STATUS)
+                intent.addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP or Intent.FLAG_ACTIVITY_NEW_TASK)
+                startActivity(intent)
+            }
         } else {
             Toast.makeText(requireActivity(), "Token atau id keranjang tidak ditemukan", Toast.LENGTH_SHORT).show()
         }

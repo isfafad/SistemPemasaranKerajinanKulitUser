@@ -8,9 +8,11 @@ import com.isfa.sistempemasarankerajinankulituser.data.response.CreateOrderWithS
 import com.isfa.sistempemasarankerajinankulituser.data.response.DetailProductResponse
 import com.isfa.sistempemasarankerajinankulituser.data.response.GetAllOrderResponse
 import com.isfa.sistempemasarankerajinankulituser.data.response.GetCartResponse
+import com.isfa.sistempemasarankerajinankulituser.data.response.GetChatResponse
 import com.isfa.sistempemasarankerajinankulituser.data.response.GetProofOfPaymentResponse
 import com.isfa.sistempemasarankerajinankulituser.data.response.GetShippingResponse
 import com.isfa.sistempemasarankerajinankulituser.data.response.LoginResponse
+import com.isfa.sistempemasarankerajinankulituser.data.response.SendChatResponse
 import com.isfa.sistempemasarankerajinankulituser.data.response.UploadProofOfPaymentResponse
 import com.isfa.sistempemasarankerajinankulituser.data.retrofit.ApiService
 import okhttp3.MultipartBody
@@ -73,5 +75,13 @@ class DataRepository private constructor(private val apiService: ApiService) {
 
     suspend fun changePassword(token: String, oldPassword: String, newPassword: String, confirmPassword: String) : ChangePasswordResponse {
         return apiService.changePassword(token, oldPassword, newPassword, confirmPassword)
+    }
+
+    suspend fun getChat(token: String, orderId: Int) : GetChatResponse {
+        return apiService.getChatMessages(token, orderId)
+    }
+
+    suspend fun sendChatMessage(token: String, orderId: Int, message: String) : SendChatResponse {
+        return apiService.sendChatMessage(token, orderId, message)
     }
 }

@@ -1,6 +1,5 @@
 package com.isfa.sistempemasarankerajinankulituser.ui.bottomnav.cart
 
-import android.content.Intent
 import android.view.LayoutInflater
 import android.view.ViewGroup
 import androidx.recyclerview.widget.DiffUtil
@@ -40,9 +39,7 @@ class ListCartAdapter : ListAdapter<ItemsItemCart, ListCartAdapter.MyViewHolder>
             )
             binding.ivKeranjangProdukHarga.text = formattedPrice
 
-//            binding.btnHapusKeranjang.setOnClickListener{
-//
-//            }
+            binding.tvJumlah.text = item.jumlahItem.toString()
         }
     }
 

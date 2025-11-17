@@ -9,6 +9,7 @@ import androidx.fragment.app.Fragment
 import com.google.android.material.tabs.TabLayoutMediator
 import com.isfa.sistempemasarankerajinankulituser.databinding.FragmentOrderStatusBinding
 import com.isfa.sistempemasarankerajinankulituser.ui.bottomnav.orderstatus.viewpager.OrderStatusPagerAdapter
+import com.isfa.sistempemasarankerajinankulituser.R
 
 class OrderStatusFragment : Fragment() {
 

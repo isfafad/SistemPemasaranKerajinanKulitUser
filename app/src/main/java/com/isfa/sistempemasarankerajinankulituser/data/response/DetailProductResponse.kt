@@ -11,24 +11,6 @@ data class DetailProductResponse(
 	val results: ResultsDetailProduct? = null
 )
 
-data class RecommendationsItem(
-
-	@field:SerializedName("similarity")
-	val similarity: Any? = null,
-
-	@field:SerializedName("product_id")
-	val productId: Int? = null
-)
-
-data class MetaDetailProduct(
-
-	@field:SerializedName("success")
-	val success: Boolean? = null,
-
-	@field:SerializedName("message")
-	val message: String? = null
-)
-
 data class Kategori(
 
 	@field:SerializedName("Nama")
@@ -84,4 +66,31 @@ data class ResultsDetailProduct(
 
 	@field:SerializedName("recommendations")
 	val recommendations: List<RecommendationsItem?>? = null
+)
+
+data class RecommendationsItem(
+
+	@field:SerializedName("nama")
+	val nama: String? = null,
+
+	@field:SerializedName("harga")
+	val harga: Int? = null,
+
+	@field:SerializedName("similarity")
+	val similarity: Any? = null,
+
+	@field:SerializedName("product_id")
+	val productId: Int? = null,
+
+	@field:SerializedName("gambar")
+	val gambar: String? = null
+)
+
+data class MetaDetailProduct(
+
+	@field:SerializedName("success")
+	val success: Boolean? = null,
+
+	@field:SerializedName("message")
+	val message: String? = null
 )

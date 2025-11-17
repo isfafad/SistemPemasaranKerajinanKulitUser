@@ -19,6 +19,7 @@ import com.isfa.sistempemasarankerajinankulituser.databinding.FragmentOrderStatu
 import com.isfa.sistempemasarankerajinankulituser.ui.ViewModelFactory
 import com.isfa.sistempemasarankerajinankulituser.ui.bottomnav.cart.OrderStatusViewModel
 import com.isfa.sistempemasarankerajinankulituser.ui.bottomnav.orderstatus.ListOrderStatusAdapter
+import com.isfa.sistempemasarankerajinankulituser.ui.chat.ChatActivity
 import com.isfa.sistempemasarankerajinankulituser.ui.proofupload.ProofUploadActivity
 
 class OrderListFragment : Fragment() {
@@ -86,7 +87,9 @@ class OrderListFragment : Fragment() {
     }
 
     private fun navigateToChat(item: ResultsItemAllOrder) {
-        Toast.makeText(requireContext(), "Chat untuk Order ID: ${item.id}", Toast.LENGTH_SHORT).show()
+        val intent = Intent(requireActivity(), ChatActivity::class.java)
+        intent.putExtra(ChatActivity.EXTRAIDORDER, item.id)
+        startActivity(intent)
     }
 
     private fun navigateToBuktiTransfer(item: ResultsItemAllOrder) {
