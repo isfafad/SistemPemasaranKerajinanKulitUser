@@ -123,7 +123,13 @@ class ChatActivity : AppCompatActivity() {
             status?.let {
                 if (it == "message sent" || it.contains("success", ignoreCase = true)) {
                     binding.etMessage.text?.clear()
-                    // Pesan akan muncul otomatis setelah reload dari Pusher
+
+                    // TAMBAHKAN: Reload chat messages setelah berhasil kirim
+                    if (token != null) {
+                        chatViewModel.loadChatMessages("Bearer $token", orderId)
+                    }
+
+                    Log.d(TAG, "Message sent successfully, reloading chat...")
                 } else {
                     showToast("Gagal mengirim pesan: $it")
                 }

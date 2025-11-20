@@ -147,7 +147,7 @@ interface ApiService {
     ): GetChatResponse
 
     @FormUrlEncoded
-    @POST("admin/send/message/{id_order}")
+    @POST("user/send/message/{id_order}")
     suspend fun sendChatMessage(
         @Header("Authorization") token: String,
         @Path("id_order") orderId: Int,
