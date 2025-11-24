@@ -30,8 +30,34 @@
         android:layout_marginEnd="40dp"
         android:layout_marginStart="40dp"
         android:layout_marginBottom="16dp"
+        android:nestedScrollingEnabled="false"
         app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintTop_toBottomOf="@+id/tv_company_produk_kami" />
+
+    <com.google.android.material.button.MaterialButton
+        android:id="@+id/btn_lihat_semua_produk"
+        style="@style/Widget.Material3.Button.OutlinedButton"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="50dp"
+        android:layout_marginEnd="50dp"
+        android:layout_marginTop="8dp"
+        android:text="Lihat Semua Produk"
+        android:textColor="@color/hijau_primary"
+        android:textSize="14sp"
+        android:fontFamily="@font/plus_jakarta_sans_bold"
+        android:textAllCaps="false"
+        android:letterSpacing="0"
+        android:insetTop="0dp"
+        android:insetBottom="0dp"
+        android:minHeight="48dp"
+        app:strokeColor="@color/hijau_primary"
+        app:strokeWidth="2dp"
+        app:cornerRadius="15dp"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/rv_produk_kami" />
 
     <TextView
         android:id="@+id/tv_company_testimoni_pelanggan"
@@ -47,7 +73,7 @@
         android:text="@string/company_testimoni_pelanggan"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@id/rv_produk_kami"/>
+        app:layout_constraintTop_toBottomOf="@id/btn_lihat_semua_produk"/>
 
     <TextView
         android:id="@+id/tv_testimoni_pelanggan"
@@ -59,6 +85,7 @@
         android:layout_marginStart="40dp"
         android:layout_marginEnd="40dp"
         android:textAlignment="gravity"
+        android:justificationMode="inter_word"
         android:fontFamily="@font/plus_jakarta_sans_regular"
         android:text="@string/company_testimoni_1"
         app:layout_constraintEnd_toEndOf="parent"
@@ -94,6 +121,7 @@
             android:text="@string/company_pelanggan1"/>
 
     </LinearLayout>
+
     <TextView
         android:id="@+id/tv_testimoni_pelanggan2"
         android:layout_width="0dp"
@@ -104,6 +132,7 @@
         android:layout_marginStart="40dp"
         android:layout_marginEnd="40dp"
         android:textAlignment="gravity"
+        android:justificationMode="inter_word"
         android:fontFamily="@font/plus_jakarta_sans_regular"
         android:text="@string/company_testimoni_2"
         app:layout_constraintEnd_toEndOf="parent"
@@ -138,6 +167,7 @@
             android:fontFamily="@font/plus_jakarta_sans_italic"
             android:text="@string/company_pelanggan2"/>
     </LinearLayout>
+
     <TextView
         android:id="@+id/tv_testimoni_pelanggan3"
         android:layout_width="0dp"
@@ -148,6 +178,7 @@
         android:layout_marginStart="40dp"
         android:layout_marginEnd="40dp"
         android:textAlignment="gravity"
+        android:justificationMode="inter_word"
         android:fontFamily="@font/plus_jakarta_sans_regular"
         android:text="@string/company_testimoni_3"
         app:layout_constraintEnd_toEndOf="parent"

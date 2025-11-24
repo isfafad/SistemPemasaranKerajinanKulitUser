@@ -8,6 +8,7 @@ import com.isfa.sistempemasarankerajinankulituser.data.response.CreateOrderWithS
 import com.isfa.sistempemasarankerajinankulituser.data.response.DetailProductResponse
 import com.isfa.sistempemasarankerajinankulituser.data.response.GetAllOrderResponse
 import com.isfa.sistempemasarankerajinankulituser.data.response.GetCartResponse
+import com.isfa.sistempemasarankerajinankulituser.data.response.GetCategoryFilterProductResponse
 import com.isfa.sistempemasarankerajinankulituser.data.response.GetChatResponse
 import com.isfa.sistempemasarankerajinankulituser.data.response.GetProofOfPaymentResponse
 import com.isfa.sistempemasarankerajinankulituser.data.response.GetShippingResponse
@@ -40,6 +41,12 @@ interface ApiService {
     suspend fun getAllProduct(
         @Header("Authorization") token: String
     ): CatalogResponse
+
+    @GET("user/getallproduct/filter/{id_category}")
+    suspend fun getFilterCategoryProduct(
+        @Header("Authorization") token: String,
+        @Path("id_category") id_category: Int
+    ): GetCategoryFilterProductResponse
 
     @GET("user/getdetailproduct/{id_product}")
     suspend fun getDetailProduct(

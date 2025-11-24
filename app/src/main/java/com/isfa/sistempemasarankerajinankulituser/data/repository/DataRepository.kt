@@ -8,6 +8,7 @@ import com.isfa.sistempemasarankerajinankulituser.data.response.CreateOrderWithS
 import com.isfa.sistempemasarankerajinankulituser.data.response.DetailProductResponse
 import com.isfa.sistempemasarankerajinankulituser.data.response.GetAllOrderResponse
 import com.isfa.sistempemasarankerajinankulituser.data.response.GetCartResponse
+import com.isfa.sistempemasarankerajinankulituser.data.response.GetCategoryFilterProductResponse
 import com.isfa.sistempemasarankerajinankulituser.data.response.GetChatResponse
 import com.isfa.sistempemasarankerajinankulituser.data.response.GetProofOfPaymentResponse
 import com.isfa.sistempemasarankerajinankulituser.data.response.GetShippingResponse
@@ -35,6 +36,10 @@ class DataRepository private constructor(private val apiService: ApiService) {
 
     suspend fun getAllProduct(token : String) : CatalogResponse {
         return apiService.getAllProduct(token)
+    }
+
+    suspend fun getCategoryFilterProduct(token: String, idCategory : Int) : GetCategoryFilterProductResponse{
+        return apiService.getFilterCategoryProduct(token, idCategory)
     }
 
     suspend fun getDetailProduct(token : String, idProduct : Int) : DetailProductResponse{

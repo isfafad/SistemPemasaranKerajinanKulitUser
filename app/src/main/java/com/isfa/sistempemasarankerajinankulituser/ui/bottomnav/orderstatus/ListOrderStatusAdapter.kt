@@ -110,6 +110,7 @@ private fun actionTaken(status : String?) : String {
         "Menunggu Pembayaran" -> "Silakan lakukan pembayaran via transfer, lalu upload bukti tersebut"
         "Menunggu Verifikasi Admin" -> "Mohon menunggu Admin memverifikasi pembayaran anda"
         "Sedang Dikemas" -> "Pesanan Anda sedang dikemas oleh Admin"
+        "Pembayaran Gagal" -> "Pembayaran Anda Gagal, Silakan pesan lagi dengan melampirkan bukti yang valid"
         "Pengiriman" -> "Pesanan Anda sedang dikirim, silakan cek resi"
         "Gagal" -> "Pesanan Anda Gagal"
         "Diterima" -> "Pesanan Anda Diterima"

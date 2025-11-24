@@ -33,4 +33,7 @@ data class ResultsItemCatalog(
 
 	@field:SerializedName("gambar")
 	val gambar: String? = null,
+
+	@field:SerializedName("kategori_id")
+	val categoryId: Int? = null,
 )

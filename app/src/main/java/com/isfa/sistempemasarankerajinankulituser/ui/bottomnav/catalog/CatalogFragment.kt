@@ -8,6 +8,7 @@ import android.view.View
 import android.view.ViewGroup
 import android.widget.Toast
 import androidx.fragment.app.Fragment
+import androidx.fragment.app.activityViewModels
 import androidx.lifecycle.ViewModelProvider
 import androidx.recyclerview.widget.GridLayoutManager
 import com.isfa.sistempemasarankerajinankulitadmin.data.retrofit.ApiConfig
@@ -21,73 +22,87 @@ class CatalogFragment : Fragment() {
     private var _binding: FragmentCatalogBinding? = null
     private val binding get() = _binding!!
     private lateinit var catalogViewModel: CatalogViewModel
+    private val sharedViewModel: SharedCatalogViewModel by activityViewModels()
+    private var categoryId: Int? = null
 
     override fun onCreateView(
         inflater: LayoutInflater,
         container: ViewGroup?,
         savedInstanceState: Bundle?
     ): View {
-
         _binding = FragmentCatalogBinding.inflate(inflater, container, false)
-        val root: View = binding.root
-        return root
+        return binding.root
     }
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
 
+        setupViewModel()
+        observeSharedViewModel()
+        observeCatalogViewModel()
+        if (sharedViewModel.selectedCategoryId.value == null) {
+            loadProducts()
+        }
+    }
+
+    private fun setupViewModel() {
         val apiService = ApiConfig.getApiService()
         val repository = DataRepository.getInstance(apiService)
         val factory = ViewModelFactory(repository)
-        catalogViewModel = ViewModelProvider(this, factory).get(CatalogViewModel::class.java)
-
-        getAllProduct()
-        observeViewModel()
+        catalogViewModel = ViewModelProvider(this, factory)[CatalogViewModel::class.java]
     }
 
+    private fun observeSharedViewModel() {
+        sharedViewModel.selectedCategoryId.observe(viewLifecycleOwner) { categoryId ->
+            this.categoryId = categoryId
+            Log.d("CatalogFragment", "Category ID dari SharedViewModel: $categoryId")
 
-    private fun getAllProduct() {
-        val sharedPrefToken = requireActivity().getSharedPreferences("TokenUserPref", Context.MODE_PRIVATE)
+            // Load products setiap kali category ID berubah
+            loadProducts()
+        }
+    }
+
+    private fun loadProducts() {
+        val sharedPrefToken = requireActivity()
+            .getSharedPreferences("TokenUserPref", Context.MODE_PRIVATE)
         val token = sharedPrefToken.getString("token", null)
-        if (token != null){
-            catalogViewModel.getCatalog("Bearer $token")
+
+        if (token != null) {
+            catalogViewModel.loadProducts("Bearer $token", categoryId)
         } else {
             Toast.makeText(requireActivity(), "Token tidak ditemukan", Toast.LENGTH_SHORT).show()
         }
     }
 
-
-    private fun observeViewModel() {
+    private fun observeCatalogViewModel() {
         catalogViewModel.loading.observe(viewLifecycleOwner) { isLoading ->
             showLoading(isLoading)
         }
 
         catalogViewModel.data.observe(viewLifecycleOwner) { results ->
-            if (results != null) {
-                showRecyclerList(results)
+            if (results.isNotEmpty()) {
+                showRecyclerListCatalog(results)
+            } else {
+                Toast.makeText(requireActivity(), "Tidak ada produk", Toast.LENGTH_SHORT).show()
             }
         }
 
         catalogViewModel.message.observe(viewLifecycleOwner) { message ->
-            Toast.makeText(requireActivity(), message, Toast.LENGTH_SHORT).show()
+            Log.d("CatalogFragment", "Message: $message")
         }
 
         catalogViewModel.error.observe(viewLifecycleOwner) { errorMsg ->
-            Log.e("LoginFragment", "Error: $errorMsg")
+            Toast.makeText(requireActivity(), errorMsg, Toast.LENGTH_SHORT).show()
+            Log.e("CatalogFragment", "Error: $errorMsg")
         }
     }
 
     private fun showLoading(isLoading: Boolean) {
-        if (isLoading) {
-            binding.progressBar.visibility = View.VISIBLE
-        } else {
-            binding.progressBar.visibility = View.GONE
-        }
+        binding.progressBar.visibility = if (isLoading) View.VISIBLE else View.GONE
     }
 
-    private fun showRecyclerList(results: List<ResultsItemCatalog?>) {
-        binding.rvCatalog.layoutManager = GridLayoutManager(binding.root.context, 2)
-
+    private fun showRecyclerListCatalog(results: List<ResultsItemCatalog?>) {
+        binding.rvCatalog.layoutManager = GridLayoutManager(requireContext(), 2)
         val adapter = ListCatalogAdapter()
         adapter.submitList(results)
         binding.rvCatalog.adapter = adapter

@@ -23,27 +23,34 @@ class CatalogViewModel (private val repository: DataRepository): ViewModel() {
     private val _error = MutableLiveData<String>()
     val error: LiveData<String> = _error
 
-    fun getCatalog(token : String) {
+    fun loadProducts(token: String, categoryId: Int? = null) {
         viewModelScope.launch {
             _loading.value = true
             try {
-                val response = repository.getAllProduct(token)
+                if (categoryId != null && categoryId > 0) {
+                    // Load dengan filter category
+                    val response = repository.getCategoryFilterProduct(token, categoryId)
+                    _data.value = response.results ?: emptyList()
+                    _message.value = response.meta?.message ?: "Data berhasil dimuat"
+                    Log.d(TAG, "Load Category Filter Success: ${response.results?.size} items")
 
-                _data.value = response.results?: emptyList()
-                _message.value = response.meta?.message!!
-                Log.d(TAG, "CekResponseSukses: $response")
+                } else {
+                    // Load semua produk
+                    val response = repository.getAllProduct(token)
+                    _data.value = response.results ?: emptyList()
+                    _message.value = response.meta?.message ?: "Data berhasil dimuat"
+                    Log.d(TAG, "Load All Products Success: ${response.results?.size} items")
+                }
 
             } catch (e: Exception) {
                 _error.value = e.message.toString()
-                _message.value = e.message.toString()
-                Log.e(TAG, "CekResponseError: ${e.message.toString()}")
-
+                _message.value = "Gagal memuat produk: ${e.message}"
+                Log.e(TAG, "Load Products Error: ${e.message}")
             } finally {
                 _loading.value = false
             }
         }
     }
-
     companion object {
         private const val TAG = "CatalogViewModel"
     }
