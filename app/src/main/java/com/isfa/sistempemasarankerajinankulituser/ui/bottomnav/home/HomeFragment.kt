@@ -1,5 +1,6 @@
 package com.isfa.sistempemasarankerajinankulituser.ui.bottomnav.home
 
+import android.content.Intent
 import android.os.Bundle
 import android.util.Log
 import android.view.LayoutInflater
@@ -15,6 +16,7 @@ import com.isfa.sistempemasarankerajinankulituser.R
 import com.isfa.sistempemasarankerajinankulituser.data.category.Category
 import com.isfa.sistempemasarankerajinankulituser.databinding.FragmentHomeBinding
 import com.isfa.sistempemasarankerajinankulituser.ui.bottomnav.catalog.SharedCatalogViewModel
+import com.isfa.sistempemasarankerajinankulituser.ui.livechat.LivechatActivity
 
 class HomeFragment : Fragment(), View.OnClickListener {
 
@@ -94,8 +96,9 @@ class HomeFragment : Fragment(), View.OnClickListener {
                     bottomNavView.selectedItemId = R.id.navigation_catalog
                 }
                 R.id.btn_livechat -> {
-    //                val moveProdi = Intent(this@MainActivity, ProdiActivity::class.java)
-    //                startActivity(moveProdi)
+                    val intent = Intent(requireActivity(), LivechatActivity::class.java)
+                    intent.putExtra(LivechatActivity.EXTRA_ROOM_ID, 1234)
+                    startActivity(intent)
                 }
                 R.id.btn_facebook -> {
 

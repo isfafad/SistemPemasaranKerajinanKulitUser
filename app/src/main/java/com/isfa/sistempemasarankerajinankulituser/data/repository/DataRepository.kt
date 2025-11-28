@@ -12,8 +12,10 @@ import com.isfa.sistempemasarankerajinankulituser.data.response.GetCategoryFilte
 import com.isfa.sistempemasarankerajinankulituser.data.response.GetChatResponse
 import com.isfa.sistempemasarankerajinankulituser.data.response.GetProofOfPaymentResponse
 import com.isfa.sistempemasarankerajinankulituser.data.response.GetShippingResponse
+import com.isfa.sistempemasarankerajinankulituser.data.response.LivechatResponse
 import com.isfa.sistempemasarankerajinankulituser.data.response.LoginResponse
 import com.isfa.sistempemasarankerajinankulituser.data.response.SendChatResponse
+import com.isfa.sistempemasarankerajinankulituser.data.response.SendLivechatResponse
 import com.isfa.sistempemasarankerajinankulituser.data.response.UploadProofOfPaymentResponse
 import com.isfa.sistempemasarankerajinankulituser.data.retrofit.ApiService
 import okhttp3.MultipartBody
@@ -88,5 +90,13 @@ class DataRepository private constructor(private val apiService: ApiService) {
 
     suspend fun sendChatMessage(token: String, orderId: Int, message: String) : SendChatResponse {
         return apiService.sendChatMessage(token, orderId, message)
+    }
+
+    suspend fun getLivechat(token: String, roomId: Int): LivechatResponse {
+        return apiService.getLivechatHistory(token, roomId)
+    }
+
+    suspend fun sendLivechatMessage(token: String, roomId: Int, message: String): SendLivechatResponse {
+        return apiService.sendLivechatMessage(token, roomId, message)
     }
 }

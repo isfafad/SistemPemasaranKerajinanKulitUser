@@ -1,0 +1,83 @@
+package com.isfa.sistempemasarankerajinankulituser.ui.livechat
+
+import android.util.Log
+import androidx.lifecycle.LiveData
+import androidx.lifecycle.MutableLiveData
+import androidx.lifecycle.ViewModel
+import com.isfa.sistempemasarankerajinankulituser.data.repository.DataRepository
+import com.isfa.sistempemasarankerajinankulituser.data.response.MessagesItemLivechat
+import androidx.lifecycle.viewModelScope
+import kotlinx.coroutines.launch
+
+class LivechatViewModel(private val repository: DataRepository) : ViewModel() {
+
+    private val _chatMessages = MutableLiveData<List<MessagesItemLivechat?>>()
+    val chatMessages: LiveData<List<MessagesItemLivechat?>> = _chatMessages
+
+    private val _loading = MutableLiveData<Boolean>()
+    val loading: LiveData<Boolean> = _loading
+
+    private val _error = MutableLiveData<String?>()
+    val error: LiveData<String?> = _error
+
+    private val _sendMessageSuccess = MutableLiveData<String?>()
+    val sendMessageSuccess: LiveData<String?> = _sendMessageSuccess
+
+    companion object {
+        private const val TAG = "LivechatViewModel"
+    }
+
+    fun loadLivechatMessages(token: String, roomId: Int) {
+        viewModelScope.launch {
+            _loading.value = true
+            _error.value = null
+            try {
+                val response = repository.getLivechat(token, roomId)
+
+                Log.d(TAG, "=== Livechat Messages Response ===")
+                Log.d(TAG, "Room ID: ${response.roomId}")
+                response.messages?.forEach { msg ->
+                    Log.d(TAG, "Message ID: ${msg?.id}")
+                    Log.d(TAG, "Content: ${msg?.content}")
+                    Log.d(TAG, "Sender ID: ${msg?.sender?.id}, Name: ${msg?.sender?.fullName}")
+                    Log.d(TAG, "Created At: ${msg?.createdAt}")
+                    Log.d(TAG, "---")
+                }
+                Log.d(TAG, "==============================")
+
+                _chatMessages.value = response.messages ?: emptyList()
+                Log.d(TAG, "CekResponseSukses: $response")
+            } catch (e: Exception) {
+                _error.value = e.message.toString()
+                Log.e(TAG, "CekResponseError: ${e.message.toString()}")
+            } finally {
+                _loading.value = false
+            }
+        }
+    }
+
+    fun sendMessage(token: String, roomId: Int, message: String) {
+        viewModelScope.launch {
+            _loading.value = true
+            _error.value = null
+            try {
+                val response = repository.sendLivechatMessage(token, roomId, message)
+                _sendMessageSuccess.value = response.status
+                Log.d(TAG, "CekResponse Sukses: $response")
+            } catch (e: Exception) {
+                _error.value = e.message.toString()
+                Log.e(TAG, "CekResponseError: ${e.message.toString()}")
+            } finally {
+                _loading.value = false
+            }
+        }
+    }
+
+    fun clearError() {
+        _error.value = null
+    }
+
+    fun resetSendMessageSuccess() {
+        _sendMessageSuccess.value = null
+    }
+}

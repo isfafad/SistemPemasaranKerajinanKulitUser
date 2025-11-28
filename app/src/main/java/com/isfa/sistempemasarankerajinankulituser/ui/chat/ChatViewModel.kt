@@ -68,11 +68,11 @@ class ChatViewModel(private val repository: DataRepository) : ViewModel() {
         }
     }
 
-    fun addNewMessage(message: MessagesItemGetChat) {
-        val currentMessages = _chatMessages.value?.toMutableList() ?: mutableListOf()
-        currentMessages.add(message)
-        _chatMessages.value = currentMessages
-    }
+//    fun addNewMessage(message: MessagesItemGetChat) {
+//        val currentMessages = _chatMessages.value?.toMutableList() ?: mutableListOf()
+//        currentMessages.add(message)
+//        _chatMessages.value = currentMessages
+//    }
 
     fun clearError() {
         _error.value = null

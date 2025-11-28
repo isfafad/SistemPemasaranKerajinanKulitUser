@@ -12,12 +12,14 @@ import com.isfa.sistempemasarankerajinankulituser.data.response.GetCategoryFilte
 import com.isfa.sistempemasarankerajinankulituser.data.response.GetChatResponse
 import com.isfa.sistempemasarankerajinankulituser.data.response.GetProofOfPaymentResponse
 import com.isfa.sistempemasarankerajinankulituser.data.response.GetShippingResponse
+import com.isfa.sistempemasarankerajinankulituser.data.response.LivechatResponse
 import com.isfa.sistempemasarankerajinankulituser.data.response.LoginResponse
 import com.isfa.sistempemasarankerajinankulituser.data.response.RajaOngkirCalculatCostResponse
 import com.isfa.sistempemasarankerajinankulituser.data.response.RajaOngkirCityResponse
 import com.isfa.sistempemasarankerajinankulituser.data.response.RajaOngkirDistrictResponse
 import com.isfa.sistempemasarankerajinankulituser.data.response.RajaOngkirProvinceResponse
 import com.isfa.sistempemasarankerajinankulituser.data.response.SendChatResponse
+import com.isfa.sistempemasarankerajinankulituser.data.response.SendLivechatResponse
 import com.isfa.sistempemasarankerajinankulituser.data.response.UploadProofOfPaymentResponse
 import okhttp3.MultipartBody
 import retrofit2.http.Field
@@ -160,5 +162,19 @@ interface ApiService {
         @Path("id_order") orderId: Int,
         @Field("message") message : String,
     ): SendChatResponse
+
+    @GET("user/livechat/history/{room_id}")
+    suspend fun getLivechatHistory(
+        @Header("Authorization") token: String,
+        @Path("room_id") roomId: Int
+    ): LivechatResponse
+
+    @FormUrlEncoded
+    @POST("user/send/messagelivechat/{room_id}")
+    suspend fun sendLivechatMessage(
+        @Header("Authorization") token: String,
+        @Path("room_id") roomId: Int,
+        @Field("message") message : String,
+    ): SendLivechatResponse
 
 }
