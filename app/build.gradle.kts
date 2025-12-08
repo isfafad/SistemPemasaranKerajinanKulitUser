@@ -2,6 +2,7 @@ plugins {
     alias(libs.plugins.android.application)
     alias(libs.plugins.kotlin.android)
     id ("kotlin-parcelize")
+    id ("com.google.gms.google-services")
 }
 
 android {
@@ -75,6 +76,9 @@ dependencies {
     implementation("androidx.navigation:navigation-ui-ktx:2.7.7")
     implementation("io.coil-kt:coil:2.5.0")
     implementation("com.pusher:pusher-java-client:2.4.2")
+    implementation("com.google.firebase:firebase-analytics")
+    implementation(platform("com.google.firebase:firebase-bom:33.7.0"))
+    implementation("com.google.firebase:firebase-messaging-ktx")
     implementation(libs.androidx.fragment.ktx)
     implementation(libs.androidx.scenecore)
     testImplementation(libs.junit)

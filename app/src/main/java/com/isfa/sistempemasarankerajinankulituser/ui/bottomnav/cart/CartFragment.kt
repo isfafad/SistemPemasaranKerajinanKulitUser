@@ -31,18 +31,18 @@ class CartFragment : Fragment() {
     private var _binding: FragmentCartBinding? = null
     private val binding get() = _binding!!
     private lateinit var cartViewModel: CartViewModel
-    private val listCartAdapter = ListCartAdapter()
+    private lateinit var listCartAdapter: ListCartAdapter
+
     var id_keranjang : Int? = null
+    var quantity: Int? = null
 
     override fun onCreateView(
         inflater: LayoutInflater,
         container: ViewGroup?,
         savedInstanceState: Bundle?
     ): View {
-
         _binding = FragmentCartBinding.inflate(inflater, container, false)
         val root: View = binding.root
-
         return root
     }
 
@@ -54,10 +54,7 @@ class CartFragment : Fragment() {
         val factory = ViewModelFactory(repository)
         cartViewModel = ViewModelProvider(this, factory).get(CartViewModel::class.java)
 
-        binding.rvKeranjang.apply {
-            layoutManager = LinearLayoutManager(requireContext())
-            adapter = listCartAdapter
-        }
+        setupRecyclerView()
         getDataCart()
         observeViewModel()
 
@@ -70,6 +67,78 @@ class CartFragment : Fragment() {
             intent.putExtra(ShippingActivity.EXTRAIDKERANJANG, id_keranjang)
             startActivity(intent)
         }
+    }
+
+    private fun setupRecyclerView() {
+        binding.rvKeranjang.layoutManager = LinearLayoutManager(requireContext())
+        listCartAdapter = ListCartAdapter(
+            onPlusClick = { item ->
+                addItem(item)
+            },
+            onMinusClick = { item ->
+                reduceItem(item)
+            },
+        )
+        binding.rvKeranjang.adapter = listCartAdapter
+    }
+
+    private fun addItem(item: ItemsItemCart) {
+        val sharedPrefToken = requireActivity().getSharedPreferences("TokenUserPref", Context.MODE_PRIVATE)
+        val token = sharedPrefToken.getString("token", null)
+        if (token != null) {
+           val stok = item.produk?.stok ?: 0
+           if ((item.jumlahItem ?: 0) < stok) {
+               showLoading(true)
+
+               item.produk?.id?.let { productId ->
+                   viewLifecycleOwner.lifecycleScope.launch {
+                       try {
+                           cartViewModel.updateCartItem("Bearer $token", productId, (item.jumlahItem ?: 0) + 1)
+                           // Delay kecil untuk memastikan backend sudah update
+                           delay(300)
+
+                           getDataCart()
+                       } catch (e: Exception) {
+                           showLoading(false)
+                           Toast.makeText(requireActivity(), "Gagal update: ${e.message}", Toast.LENGTH_SHORT).show()
+                       }
+                   }
+               }
+           } else {
+               Toast.makeText(requireActivity(), "Stok tidak mencukupi", Toast.LENGTH_SHORT).show()
+           }
+       } else {
+           Toast.makeText(requireActivity(), "Token tidak ditemukan", Toast.LENGTH_SHORT).show()
+       }
+    }
+
+    private fun reduceItem(item: ItemsItemCart) {
+       val sharedPrefToken = requireActivity().getSharedPreferences("TokenUserPref", Context.MODE_PRIVATE)
+       val token = sharedPrefToken.getString("token", null)
+       if (token != null) {
+           if ((item.jumlahItem ?: 0) > 1) {
+               showLoading(true)
+
+               item.produk?.id?.let { productId ->
+                   viewLifecycleOwner.lifecycleScope.launch {
+                       try {
+                           cartViewModel.updateCartItem("Bearer $token", productId, (item.jumlahItem ?: 0) - 1)
+                           // Delay kecil untuk memastikan backend sudah update
+                           delay(300)
+
+                           getDataCart()
+                       } catch (e: Exception) {
+                           showLoading(false)
+                           Toast.makeText(requireActivity(), "Gagal update: ${e.message}", Toast.LENGTH_SHORT).show()
+                       }
+                   }
+               }
+           } else {
+               Toast.makeText(requireActivity(), "Jumlah tidak dapat kurang dari 1", Toast.LENGTH_SHORT).show()
+           }
+       } else {
+           Toast.makeText(requireActivity(), "Token tidak ditemukan", Toast.LENGTH_SHORT).show()
+       }
     }
 
     private fun getDataCart(){
@@ -117,7 +186,34 @@ class CartFragment : Fragment() {
     }
 
     private fun showRecyclerList(results: List<ItemsItemCart?>) {
-        listCartAdapter.submitList(results)
+        listCartAdapter.submitList(results.filterNotNull())
+
+        if (results.isEmpty()) {
+            binding.rvKeranjang.visibility = View.GONE
+            binding.emptyStateLayout.visibility = View.VISIBLE
+
+            binding.tvKeranjangTotalBeratBarang.visibility = View.GONE
+            binding.tvKeranjangIsiTotalBeratBarang.visibility = View.GONE
+            binding.tvKeranjangInvoice.visibility = View.GONE
+            binding.clKeranjangSubtotal.visibility = View.GONE
+            binding.clKeranjangBiayaPengiriman.visibility = View.GONE
+            binding.clKeranjangTotal.visibility = View.GONE
+            binding.tvKeranjangMetodePemb.visibility = View.GONE
+            binding.llBtnEditHapus.visibility = View.GONE
+        } else {
+            binding.rvKeranjang.visibility = View.VISIBLE
+            binding.emptyStateLayout.visibility = View.GONE
+
+            // Tampilkan kembali semua elemen
+            binding.tvKeranjangTotalBeratBarang.visibility = View.VISIBLE
+            binding.tvKeranjangIsiTotalBeratBarang.visibility = View.VISIBLE
+            binding.tvKeranjangInvoice.visibility = View.VISIBLE
+            binding.clKeranjangSubtotal.visibility = View.VISIBLE
+            binding.clKeranjangBiayaPengiriman.visibility = View.VISIBLE
+            binding.clKeranjangTotal.visibility = View.VISIBLE
+            binding.tvKeranjangMetodePemb.visibility = View.VISIBLE
+            binding.llBtnEditHapus.visibility = View.VISIBLE
+        }
     }
 
     private fun setData(data: ResultsGetCart?) {

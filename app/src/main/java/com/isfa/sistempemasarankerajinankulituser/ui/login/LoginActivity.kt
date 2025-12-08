@@ -15,6 +15,7 @@ import com.isfa.sistempemasarankerajinankulituser.data.repository.DataRepository
 import com.isfa.sistempemasarankerajinankulituser.data.response.ResultsLogin
 import com.isfa.sistempemasarankerajinankulituser.databinding.ActivityLoginBinding
 import com.isfa.sistempemasarankerajinankulituser.ui.ViewModelFactory
+import com.isfa.sistempemasarankerajinankulituser.ui.register.RegisterActivity
 
 class LoginActivity : AppCompatActivity() {
     private lateinit var binding: ActivityLoginBinding
@@ -35,6 +36,11 @@ class LoginActivity : AppCompatActivity() {
             val email = binding.etUsername.text.toString()
             val password = binding.etPassword.text.toString()
             loginViewModel.userLogin(email, password)
+        }
+
+        binding.btnToRegister.setOnClickListener{
+            val intent = Intent(this, RegisterActivity::class.java)
+            startActivity(intent)
         }
 
         observeViewModel()

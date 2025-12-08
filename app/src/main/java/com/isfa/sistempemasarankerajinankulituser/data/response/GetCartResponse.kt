@@ -53,7 +53,10 @@ data class Produk(
 	val id: Int? = null,
 
 	@field:SerializedName("gambar")
-	val gambar: String? = null
+	val gambar: String? = null,
+
+	@field:SerializedName("stok")
+	val stok: Int? = null
 )
 
 data class ResultsGetCart(

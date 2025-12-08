@@ -158,7 +158,7 @@ class LivechatActivity : AppCompatActivity() {
             runOnUiThread {
                 try {
                     val gson = Gson()
-                    val pusherData = gson.fromJson(event.data, PusherLivechatData::class.java)
+                    val pusherData = gson.fromJson(event.data, LivechatViewModel.PusherLivechatData::class.java)
 
                     // Validasi apakah pesan untuk room ini
                     if (pusherData.roomId == roomId) {
@@ -217,17 +217,4 @@ class LivechatActivity : AppCompatActivity() {
     private fun showToast(message: String) {
         Toast.makeText(this, message, Toast.LENGTH_SHORT).show()
     }
-}
-
-// Data class untuk parsing Pusher event
-data class PusherLivechatData(
-    val message: String,
-    val user_id: Int,
-    val room_id: Int,
-    val sent_at: String
-) {
-    // Properti tambahan untuk memudahkan akses (sesuai naming convention Kotlin)
-    val userId: Int get() = user_id
-    val roomId: Int get() = room_id
-    val sentAt: String get() = sent_at
 }

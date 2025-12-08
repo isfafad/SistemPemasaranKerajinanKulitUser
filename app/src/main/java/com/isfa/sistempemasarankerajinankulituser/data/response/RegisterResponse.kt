@@ -5,19 +5,7 @@ import com.google.gson.annotations.SerializedName
 data class RegisterResponse(
 
 	@field:SerializedName("meta")
-	val meta: MetaRegister? = null,
-
-	@field:SerializedName("results")
-	val results: ResultsRegister? = null
-)
-
-data class ResultsRegister(
-
-	@field:SerializedName("email")
-	val email: String? = null,
-
-	@field:SerializedName("username")
-	val username: String? = null
+	val meta: MetaRegister? = null
 )
 
 data class MetaRegister(

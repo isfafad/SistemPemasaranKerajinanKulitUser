@@ -1,11 +1,13 @@
 package com.isfa.sistempemasarankerajinankulituser.data.repository
 
 import com.isfa.sistempemasarankerajinankulituser.data.response.AddCartItemResponse
+import com.isfa.sistempemasarankerajinankulituser.data.response.AddOrUpdateCartItemResponse
 import com.isfa.sistempemasarankerajinankulituser.data.response.CatalogResponse
 import com.isfa.sistempemasarankerajinankulituser.data.response.ChangePasswordResponse
 import com.isfa.sistempemasarankerajinankulituser.data.response.CreateOrderWithCodResponse
 import com.isfa.sistempemasarankerajinankulituser.data.response.CreateOrderWithShippingResponse
 import com.isfa.sistempemasarankerajinankulituser.data.response.DetailProductResponse
+import com.isfa.sistempemasarankerajinankulituser.data.response.EditProfileResponse
 import com.isfa.sistempemasarankerajinankulituser.data.response.GetAllOrderResponse
 import com.isfa.sistempemasarankerajinankulituser.data.response.GetCartResponse
 import com.isfa.sistempemasarankerajinankulituser.data.response.GetCategoryFilterProductResponse
@@ -14,6 +16,8 @@ import com.isfa.sistempemasarankerajinankulituser.data.response.GetProofOfPaymen
 import com.isfa.sistempemasarankerajinankulituser.data.response.GetShippingResponse
 import com.isfa.sistempemasarankerajinankulituser.data.response.LivechatResponse
 import com.isfa.sistempemasarankerajinankulituser.data.response.LoginResponse
+import com.isfa.sistempemasarankerajinankulituser.data.response.RegisterResponse
+import com.isfa.sistempemasarankerajinankulituser.data.response.SaveDeviceToken
 import com.isfa.sistempemasarankerajinankulituser.data.response.SendChatResponse
 import com.isfa.sistempemasarankerajinankulituser.data.response.SendLivechatResponse
 import com.isfa.sistempemasarankerajinankulituser.data.response.UploadProofOfPaymentResponse
@@ -30,6 +34,10 @@ class DataRepository private constructor(private val apiService: ApiService) {
         ): DataRepository = INSTANCE ?: synchronized(this) {
             DataRepository(apiService).also { INSTANCE = it }
         }
+    }
+
+    suspend fun register(username: String, email: String, password: String) : RegisterResponse{
+        return apiService.register(username, email, password)
     }
 
     suspend fun login(email : String, password : String ) : LoginResponse{
@@ -55,6 +63,15 @@ class DataRepository private constructor(private val apiService: ApiService) {
     suspend fun getCart(token: String) : GetCartResponse {
         return apiService.getCart(token)
     }
+
+    suspend fun editProfile(username: String, email: String, password: String, noHp: String, fullname: String) : EditProfileResponse{
+        return apiService.editProfile(username, email, password, noHp, fullname)
+    }
+
+    suspend fun updateCartItem(token: String, idProduct: Int, quantity : Int) : AddOrUpdateCartItemResponse {
+        return apiService.updateCartItem(token, idProduct, quantity)
+    }
+
 
     suspend fun createOrderWithCod(token: String, idKeranjang : Int) : CreateOrderWithCodResponse {
         return apiService.createOrderWithCod(token, idKeranjang)
@@ -98,5 +115,9 @@ class DataRepository private constructor(private val apiService: ApiService) {
 
     suspend fun sendLivechatMessage(token: String, roomId: Int, message: String): SendLivechatResponse {
         return apiService.sendLivechatMessage(token, roomId, message)
+    }
+
+    suspend fun saveDeviceToken(token: String, deviceToken: String): SaveDeviceToken{
+        return apiService.saveDeviceToken(token, deviceToken)
     }
 }

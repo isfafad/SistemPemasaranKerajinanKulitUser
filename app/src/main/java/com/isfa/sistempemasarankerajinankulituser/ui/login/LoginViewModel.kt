@@ -31,7 +31,7 @@ class LoginViewModel (private val repository: DataRepository) : ViewModel(){
 
                 _data.value = response.results
                 _message.value = response.meta?.message!!
-                Log.d(TAG, "CekResponse Sukses: $response")
+                Log.d(TAG, "CekResponseSukses: $response")
 
             } catch (e: Exception) {
                 _error.value = e.message.toString()

@@ -8,6 +8,8 @@ import androidx.lifecycle.viewModelScope
 import com.isfa.sistempemasarankerajinankulituser.data.repository.DataRepository
 import com.isfa.sistempemasarankerajinankulituser.data.response.ItemsItemCart
 import com.isfa.sistempemasarankerajinankulituser.data.response.ResultsGetCart
+import com.isfa.sistempemasarankerajinankulituser.ui.detailproduct.DetailProductViewModel
+import com.isfa.sistempemasarankerajinankulituser.ui.detailproduct.DetailProductViewModel.Companion
 import kotlinx.coroutines.launch
 
 class CartViewModel (private val repository: DataRepository) : ViewModel() {
@@ -38,13 +40,32 @@ class CartViewModel (private val repository: DataRepository) : ViewModel() {
 
                 _dataCart.value = response.results
                 _dataItemCart.value = response.results?.items?: emptyList()
-                _message.value = response.meta?.message!!
                 Log.d(TAG, "CekResponse Sukses: $response")
 
             } catch (e: Exception) {
                 _error.value = e.message.toString()
                 _message.value = e.message.toString()
                 Log.e(TAG, "CekResponseError: ${e.message.toString()}")
+
+            } finally {
+                _isCartLoading.value = false
+            }
+        }
+    }
+
+    fun updateCartItem(token: String, id_product: Int, quantity: Int) {
+        viewModelScope.launch {
+            _isCartLoading.value = true
+            try {
+                val response = repository.updateCartItem(token, id_product, quantity)
+
+                _message.value = response.meta?.message!!
+                Log.d(TAG, "CekResponse Post Sukses: $response")
+
+            } catch (e: Exception) {
+                _error.value = e.message.toString()
+                _message.value = e.message.toString()
+                Log.e(TAG, "CekResponse Post Error: ${e.message.toString()}")
 
             } finally {
                 _isCartLoading.value = false

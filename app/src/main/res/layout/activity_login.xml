@@ -47,7 +47,7 @@
             android:layout_width="match_parent"
             android:layout_height="match_parent"
             android:layout_margin="8dp"
-            android:paddingBottom="20dp">
+            android:paddingBottom="24dp">
 
             <TextView
                 android:id="@+id/textView3"
@@ -60,7 +60,6 @@
                 android:textColor="@color/grey"
                 android:textSize="30sp"
                 app:layout_constraintEnd_toEndOf="parent"
-                app:layout_constraintHorizontal_bias="0.0"
                 app:layout_constraintStart_toStartOf="parent"
                 app:layout_constraintTop_toTopOf="parent" />
 
@@ -70,7 +69,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginStart="20dp"
-                android:layout_marginTop="20dp"
+                android:layout_marginTop="24dp"
                 android:layout_marginEnd="20dp"
                 android:background="@android:color/transparent"
                 android:backgroundTint="@android:color/transparent"
@@ -84,7 +83,6 @@
                 app:hintTextAppearance="@style/TextAppearance.AppCompat.Small"
                 app:hintTextColor="#000000"
                 app:layout_constraintEnd_toEndOf="parent"
-                app:layout_constraintHorizontal_bias="1.0"
                 app:layout_constraintStart_toStartOf="parent"
                 app:layout_constraintTop_toBottomOf="@+id/textView3">
 
@@ -93,14 +91,15 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:inputType="textEmailAddress"
-                    android:maxLength="30"
+                    android:maxLength="50"
                     android:textColor="@color/black"
-                    android:textSize="14sp" />
+                    android:textSize="14sp"
+                    android:paddingVertical="14dp" />
 
             </com.google.android.material.textfield.TextInputLayout>
 
             <com.google.android.material.textfield.TextInputLayout
-                android:id="@+id/layuotPassword"
+                android:id="@+id/layoutPassword"
                 style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
@@ -116,15 +115,12 @@
                 app:boxCornerRadiusTopEnd="10dp"
                 app:boxCornerRadiusTopStart="10dp"
                 app:endIconMode="password_toggle"
-                app:endIconTint="@color/black"
-                app:passwordToggleTint="@color/black"
+                app:endIconTint="#9E9C9C"
                 app:hintTextAppearance="@style/TextAppearance.AppCompat.Small"
                 app:hintTextColor="#000000"
                 app:layout_constraintEnd_toEndOf="parent"
-                app:layout_constraintHorizontal_bias="1.0"
                 app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintTop_toBottomOf="@+id/layoutEmail"
-                app:passwordToggleEnabled="true">
+                app:layout_constraintTop_toBottomOf="@+id/layoutEmail">
 
                 <EditText
                     android:id="@+id/etPassword"
@@ -133,46 +129,67 @@
                     android:inputType="textPassword"
                     android:maxLength="50"
                     android:textColor="@color/black"
-                    android:textSize="14sp" />
+                    android:textSize="14sp"
+                    android:paddingVertical="14dp" />
             </com.google.android.material.textfield.TextInputLayout>
 
-            <com.google.android.material.button.MaterialButton
-                android:id="@+id/textView4"
-                style="@style/Widget.MaterialComponents.Button.TextButton"
+            <LinearLayout
+                android:id="@+id/layoutRegisterLink"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="8dp"
-                android:layout_marginEnd="20dp"
-                android:fontFamily="@font/poppins_medium"
-                android:text="Lupa Password?"
-                android:textColor="@color/black"
-                android:textSize="12sp"
-                android:letterSpacing="0"
-                android:textAllCaps="false"
+                android:layout_marginTop="12dp"
+                android:orientation="horizontal"
+                android:gravity="center"
                 app:layout_constraintEnd_toEndOf="parent"
-                app:layout_constraintTop_toBottomOf="@+id/layuotPassword" />
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@+id/layoutPassword">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:fontFamily="@font/poppins_regular"
+                    android:text="Belum punya akun? "
+                    android:textColor="#666666"
+                    android:textSize="12sp" />
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btnToRegister"
+                    style="@style/Widget.MaterialComponents.Button.TextButton"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:fontFamily="@font/poppins_bold"
+                    android:text="Register"
+                    android:textColor="@color/hijau_primary"
+                    android:textSize="12sp"
+                    android:minWidth="0dp"
+                    android:minHeight="0dp"
+                    android:paddingHorizontal="4dp"
+                    android:paddingVertical="0dp"
+                    android:letterSpacing="0"
+                    android:textAllCaps="false"
+                    android:insetTop="0dp"
+                    android:insetBottom="0dp" />
+            </LinearLayout>
 
             <Button
                 android:id="@+id/btn_login"
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="20dp"
+                android:layout_marginTop="16dp"
                 android:textColor="@color/white"
                 android:textSize="14sp"
                 android:layout_marginStart="20dp"
                 android:layout_marginEnd="20dp"
-                android:text="Masuk"
+                android:text="Login"
                 android:fontFamily="@font/plus_jakarta_sans_bold"
                 android:textAllCaps="false"
                 app:layout_constraintEnd_toEndOf="parent"
                 app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintTop_toBottomOf="@+id/textView4"
-                app:cornerRadius="15dp"
-                android:paddingTop="12dp"
-                android:paddingBottom="12dp"
+                app:layout_constraintTop_toBottomOf="@+id/layoutRegisterLink"
+                app:cornerRadius="10dp"
+                android:paddingVertical="14dp"
                 app:backgroundTint="@color/hijau_primary"
-                android:letterSpacing="0">
-            </Button>
+                android:letterSpacing="0" />
 
         </androidx.constraintlayout.widget.ConstraintLayout>
     </androidx.cardview.widget.CardView>

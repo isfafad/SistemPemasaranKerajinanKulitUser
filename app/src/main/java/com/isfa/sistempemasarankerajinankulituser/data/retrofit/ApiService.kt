@@ -1,11 +1,13 @@
 package com.isfa.sistempemasarankerajinankulituser.data.retrofit
 
 import com.isfa.sistempemasarankerajinankulituser.data.response.AddCartItemResponse
+import com.isfa.sistempemasarankerajinankulituser.data.response.AddOrUpdateCartItemResponse
 import com.isfa.sistempemasarankerajinankulituser.data.response.CatalogResponse
 import com.isfa.sistempemasarankerajinankulituser.data.response.ChangePasswordResponse
 import com.isfa.sistempemasarankerajinankulituser.data.response.CreateOrderWithCodResponse
 import com.isfa.sistempemasarankerajinankulituser.data.response.CreateOrderWithShippingResponse
 import com.isfa.sistempemasarankerajinankulituser.data.response.DetailProductResponse
+import com.isfa.sistempemasarankerajinankulituser.data.response.EditProfileResponse
 import com.isfa.sistempemasarankerajinankulituser.data.response.GetAllOrderResponse
 import com.isfa.sistempemasarankerajinankulituser.data.response.GetCartResponse
 import com.isfa.sistempemasarankerajinankulituser.data.response.GetCategoryFilterProductResponse
@@ -18,6 +20,8 @@ import com.isfa.sistempemasarankerajinankulituser.data.response.RajaOngkirCalcul
 import com.isfa.sistempemasarankerajinankulituser.data.response.RajaOngkirCityResponse
 import com.isfa.sistempemasarankerajinankulituser.data.response.RajaOngkirDistrictResponse
 import com.isfa.sistempemasarankerajinankulituser.data.response.RajaOngkirProvinceResponse
+import com.isfa.sistempemasarankerajinankulituser.data.response.RegisterResponse
+import com.isfa.sistempemasarankerajinankulituser.data.response.SaveDeviceToken
 import com.isfa.sistempemasarankerajinankulituser.data.response.SendChatResponse
 import com.isfa.sistempemasarankerajinankulituser.data.response.SendLivechatResponse
 import com.isfa.sistempemasarankerajinankulituser.data.response.UploadProofOfPaymentResponse
@@ -32,6 +36,15 @@ import retrofit2.http.Part
 import retrofit2.http.Path
 
 interface ApiService {
+
+    @FormUrlEncoded
+    @POST("user/register")
+    suspend fun register(
+        @Field("username") username: String,
+        @Field("email") email: String,
+        @Field("password") password: String,
+    ): RegisterResponse
+
     @FormUrlEncoded
     @POST("user/login")
     suspend fun login(
@@ -68,6 +81,24 @@ interface ApiService {
     suspend fun getCart(
         @Header("Authorization") token: String
     ): GetCartResponse
+
+    @FormUrlEncoded
+    @POST("user/register")
+    suspend fun editProfile(
+        @Field("username") username: String,
+        @Field("email") email: String,
+        @Field("password") password: String,
+        @Field("no_hp") noHp: String,
+        @Field("fullname") fullname: String
+    ): EditProfileResponse
+
+    @FormUrlEncoded
+    @POST("user/postaddcart/items")
+    suspend fun updateCartItem(
+        @Header("Authorization") token: String,
+        @Field("product_id") id_product: Int,
+        @Field("quantity") quantity: Int
+    ): AddOrUpdateCartItemResponse
 
     @POST("user/postcod/order/{id_keranjang}")
     suspend fun createOrderWithCod(
@@ -177,4 +208,10 @@ interface ApiService {
         @Field("message") message : String,
     ): SendLivechatResponse
 
+    @FormUrlEncoded
+    @POST("user/device-token")
+    suspend fun saveDeviceToken(
+        @Header("Authorization") token: String,
+        @Field("device_token") deviceToken: String
+    ): SaveDeviceToken
 }

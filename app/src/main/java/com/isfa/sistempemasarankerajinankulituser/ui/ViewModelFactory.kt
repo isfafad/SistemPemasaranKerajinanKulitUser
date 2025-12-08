@@ -7,12 +7,14 @@ import com.isfa.sistempemasarankerajinankulituser.data.repository.DataRepository
 import com.isfa.sistempemasarankerajinankulituser.ui.bottomnav.cart.CartViewModel
 import com.isfa.sistempemasarankerajinankulituser.ui.bottomnav.cart.OrderStatusViewModel
 import com.isfa.sistempemasarankerajinankulituser.ui.bottomnav.catalog.CatalogViewModel
+import com.isfa.sistempemasarankerajinankulituser.ui.bottomnav.home.HomeViewModel
 import com.isfa.sistempemasarankerajinankulituser.ui.bottomnav.profile.ProfileViewModel
 import com.isfa.sistempemasarankerajinankulituser.ui.chat.ChatViewModel
 import com.isfa.sistempemasarankerajinankulituser.ui.detailproduct.DetailProductViewModel
 import com.isfa.sistempemasarankerajinankulituser.ui.livechat.LivechatViewModel
 import com.isfa.sistempemasarankerajinankulituser.ui.login.LoginViewModel
 import com.isfa.sistempemasarankerajinankulituser.ui.proofupload.ProofUploadViewModel
+import com.isfa.sistempemasarankerajinankulituser.ui.register.RegisterViewModel
 import com.isfa.sistempemasarankerajinankulituser.ui.shipping.ShippingViewModel
 
 class ViewModelFactory(private val repository: DataRepository) :
@@ -21,6 +23,9 @@ class ViewModelFactory(private val repository: DataRepository) :
     @Suppress("UNCHECKED_CAST")
     override fun <T : ViewModel> create(modelClass: Class<T>): T =
         when {
+            modelClass.isAssignableFrom(RegisterViewModel::class.java) -> {
+                RegisterViewModel(repository) as T
+            }
             modelClass.isAssignableFrom(LoginViewModel::class.java) -> {
                 LoginViewModel(repository) as T
             }
@@ -50,6 +55,9 @@ class ViewModelFactory(private val repository: DataRepository) :
             }
             modelClass.isAssignableFrom(LivechatViewModel::class.java) -> {
                 LivechatViewModel(repository) as T
+            }
+            modelClass.isAssignableFrom(HomeViewModel::class.java) -> {
+                HomeViewModel(repository) as T
             }
             else -> throw IllegalArgumentException("Unknown ViewModel class: " + modelClass.name)
         }

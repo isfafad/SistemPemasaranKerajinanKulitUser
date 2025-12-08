@@ -1,7 +1,9 @@
 package com.isfa.sistempemasarankerajinankulituser.ui.bottomnav.cart
 
+import android.util.Log
 import android.view.LayoutInflater
 import android.view.ViewGroup
+import android.widget.ImageButton
 import androidx.recyclerview.widget.DiffUtil
 import androidx.recyclerview.widget.ListAdapter
 import androidx.recyclerview.widget.RecyclerView
@@ -13,7 +15,10 @@ import com.isfa.sistempemasarankerajinankulituser.databinding.ItemKeranjangBindi
 import java.text.NumberFormat
 import java.util.Locale
 
-class ListCartAdapter : ListAdapter<ItemsItemCart, ListCartAdapter.MyViewHolder>(DIFF_CALLBACK){
+class ListCartAdapter(
+    private val onPlusClick: (ItemsItemCart) -> Unit,
+    private val onMinusClick: (ItemsItemCart) -> Unit,
+) : ListAdapter<ItemsItemCart, ListCartAdapter.MyViewHolder>(DIFF_CALLBACK){
 
     override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): MyViewHolder {
         val binding = ItemKeranjangBinding.inflate(LayoutInflater.from(parent.context), parent, false)
@@ -23,6 +28,14 @@ class ListCartAdapter : ListAdapter<ItemsItemCart, ListCartAdapter.MyViewHolder>
     override fun onBindViewHolder(holder: MyViewHolder, position: Int) {
         val user = getItem(position)
         holder.bind(user)
+
+        holder.btnPlus.setOnClickListener{
+            onPlusClick(user)
+        }
+
+        holder.btnMinus.setOnClickListener {
+            onMinusClick(user)
+        }
     }
 
     class MyViewHolder(private val binding: ItemKeranjangBinding) : RecyclerView.ViewHolder(binding.root) {
@@ -41,16 +54,23 @@ class ListCartAdapter : ListAdapter<ItemsItemCart, ListCartAdapter.MyViewHolder>
 
             binding.tvJumlah.text = item.jumlahItem.toString()
         }
+
+        val btnPlus: ImageButton = binding.btnPlus
+        val btnMinus: ImageButton = binding.btnMinus
     }
 
     companion object {
         val DIFF_CALLBACK = object : DiffUtil.ItemCallback<ItemsItemCart>(){
             override fun areItemsTheSame(oldItem: ItemsItemCart, newItem: ItemsItemCart): Boolean {
-                return oldItem == newItem
+                // Gunakan ID unik untuk membandingkan item yang sama
+                return oldItem.id == newItem.id // atau field ID yang sesuai
             }
 
             override fun areContentsTheSame(oldItem: ItemsItemCart, newItem: ItemsItemCart): Boolean {
-                return oldItem == newItem
+                // Hanya bandingkan field yang bisa berubah
+                return oldItem.jumlahItem == newItem.jumlahItem &&
+                       oldItem.produk?.nama == newItem.produk?.nama &&
+                       oldItem.produk?.harga == newItem.produk?.harga
             }
         }
     }

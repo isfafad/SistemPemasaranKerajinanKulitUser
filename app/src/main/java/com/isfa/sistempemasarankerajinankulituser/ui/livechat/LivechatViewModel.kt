@@ -80,4 +80,17 @@ class LivechatViewModel(private val repository: DataRepository) : ViewModel() {
     fun resetSendMessageSuccess() {
         _sendMessageSuccess.value = null
     }
+
+    // Data class untuk parsing Pusher event
+    data class PusherLivechatData(
+        val message: String,
+        val user_id: Int,
+        val room_id: Int,
+        val sent_at: String
+    ) {
+        // Properti tambahan untuk memudahkan akses (sesuai naming convention Kotlin)
+        val userId: Int get() = user_id
+        val roomId: Int get() = room_id
+        val sentAt: String get() = sent_at
+    }
 }
