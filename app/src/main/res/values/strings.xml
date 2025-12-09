@@ -124,6 +124,8 @@
     <string name="tindakan">Tindakan</string>
     <string name="tindakan_yang_dilakukan">Tindakan yang dilakukan</string>
     <string name="resi_pengiriman_warning">Sekali lagi, resi pengiriman hanya digunakan untuk metode pembayaran pesan paket</string>
+    <string name="no_res">Nomor Resi</string>
+    <string name="bukti_no_resi">GDAS23414352</string>
 
 
     <!-- Category Recycler View -->

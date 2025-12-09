@@ -13,6 +13,7 @@ import com.isfa.sistempemasarankerajinankulituser.data.response.GetCartResponse
 import com.isfa.sistempemasarankerajinankulituser.data.response.GetCategoryFilterProductResponse
 import com.isfa.sistempemasarankerajinankulituser.data.response.GetChatResponse
 import com.isfa.sistempemasarankerajinankulituser.data.response.GetProofOfPaymentResponse
+import com.isfa.sistempemasarankerajinankulituser.data.response.GetReceiptShippingResponse
 import com.isfa.sistempemasarankerajinankulituser.data.response.GetShippingResponse
 import com.isfa.sistempemasarankerajinankulituser.data.response.LivechatResponse
 import com.isfa.sistempemasarankerajinankulituser.data.response.LoginResponse
@@ -157,11 +158,17 @@ interface ApiService {
         @Field("alamat_lengkap") alamatLengkap: String
     ):CreateOrderWithShippingResponse
 
-    @GET("user/get/order/proofoftransfer/{id_order}")
+    @GET("user/getallorder/order/proofoftransfer/{id_order}")
     suspend fun getProofOfPayment(
         @Header("Authorization") token: String,
         @Path("id_order") idOrder: Int
     ): GetProofOfPaymentResponse
+
+    @GET("user/getallorder/order/receiptshipping/{id_order}")
+    suspend fun getReceiptShipping(
+        @Header("Authorization") token: String,
+        @Path("id_order") idOrder: Int
+    ): GetReceiptShippingResponse
 
     @Multipart
     @POST("user/post/order/proofoftransfer/{id_order}")

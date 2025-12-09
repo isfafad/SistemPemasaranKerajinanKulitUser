@@ -13,6 +13,7 @@ import com.isfa.sistempemasarankerajinankulituser.data.response.GetCartResponse
 import com.isfa.sistempemasarankerajinankulituser.data.response.GetCategoryFilterProductResponse
 import com.isfa.sistempemasarankerajinankulituser.data.response.GetChatResponse
 import com.isfa.sistempemasarankerajinankulituser.data.response.GetProofOfPaymentResponse
+import com.isfa.sistempemasarankerajinankulituser.data.response.GetReceiptShippingResponse
 import com.isfa.sistempemasarankerajinankulituser.data.response.GetShippingResponse
 import com.isfa.sistempemasarankerajinankulituser.data.response.LivechatResponse
 import com.isfa.sistempemasarankerajinankulituser.data.response.LoginResponse
@@ -91,6 +92,10 @@ class DataRepository private constructor(private val apiService: ApiService) {
 
     suspend fun getProofOfPayment(token: String, idOrder: Int) : GetProofOfPaymentResponse {
         return apiService.getProofOfPayment(token, idOrder)
+    }
+
+    suspend fun getReceiptShipping(token: String, idOrder: Int) : GetReceiptShippingResponse {
+        return apiService.getReceiptShipping(token, idOrder)
     }
 
     suspend fun uploadProofOfPayment(token : String, idOrder : Int, image : MultipartBody.Part) : UploadProofOfPaymentResponse {

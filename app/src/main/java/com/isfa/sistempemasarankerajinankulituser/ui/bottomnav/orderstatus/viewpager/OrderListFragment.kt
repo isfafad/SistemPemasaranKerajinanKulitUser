@@ -21,6 +21,7 @@ import com.isfa.sistempemasarankerajinankulituser.ui.bottomnav.cart.OrderStatusV
 import com.isfa.sistempemasarankerajinankulituser.ui.bottomnav.orderstatus.ListOrderStatusAdapter
 import com.isfa.sistempemasarankerajinankulituser.ui.chat.ChatActivity
 import com.isfa.sistempemasarankerajinankulituser.ui.proofupload.ProofUploadActivity
+import com.isfa.sistempemasarankerajinankulituser.ui.resi.ReceiptActivity
 
 class OrderListFragment : Fragment() {
 
@@ -83,7 +84,9 @@ class OrderListFragment : Fragment() {
     }
 
     private fun navigateToResi(item: ResultsItemAllOrder) {
-        Toast.makeText(requireContext(), "Resi untuk Order ID: ${item.id}", Toast.LENGTH_SHORT).show()
+        val intent = Intent(requireActivity(), ReceiptActivity::class.java)
+        intent.putExtra(ReceiptActivity.EXTRAIDORDER, item.id)
+        startActivity(intent)
     }
 
     private fun navigateToChat(item: ResultsItemAllOrder) {
