@@ -12,11 +12,17 @@
         android:layout_height="wrap_content"
         tools:context=".ui.resi.ReceiptActivity">
 
+        <Space
+            android:id="@+id/space_top_receipt"
+            android:layout_width="match_parent"
+            android:layout_height="30dp"
+            app:layout_constraintTop_toTopOf="parent" />
+
         <com.google.android.material.appbar.AppBarLayout
             android:id="@+id/appbar_proof_upload"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:background="@android:color/transparent" app:elevation="0dp" app:layout_constraintTop_toTopOf="parent">
+            android:background="@android:color/transparent" app:elevation="0dp" app:layout_constraintTop_toBottomOf="@+id/space_top_receipt">
 
             <com.google.android.material.appbar.MaterialToolbar
                 android:id="@+id/toolbar_proof_upload"
@@ -219,6 +225,12 @@
             android:background="@android:color/transparent"
             />
 
+        <Space
+            android:id="@+id/space_bottom_receipt"
+            android:layout_width="match_parent"
+            android:layout_height="24dp"
+            app:layout_constraintTop_toBottomOf="@id/iv_proof_foto_receipt_shipping"
+            app:layout_constraintBottom_toBottomOf="parent" />
 
         <ProgressBar
             android:id="@+id/progressBar"

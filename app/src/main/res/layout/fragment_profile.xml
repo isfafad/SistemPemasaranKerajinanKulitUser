@@ -58,7 +58,7 @@
         android:layout_height="wrap_content"
         android:layout_marginTop="16dp"
         android:fontFamily="@font/plus_jakarta_sans_bold"
-        android:text="@string/isfa"
+        tools:text="Isfafad"
         android:textColor="@color/black"
         android:textSize="18sp"
         app:layout_constraintEnd_toEndOf="parent"
@@ -78,17 +78,59 @@
         app:layout_constraintTop_toBottomOf="@+id/tvName" />
 
     <RelativeLayout
-        android:id="@+id/relativeLayout"
+        android:id="@+id/relativeLayout_fullname"
         android:layout_width="0dp"
         android:layout_height="wrap_content"
         android:layout_marginStart="16dp"
         android:layout_marginEnd="16dp"
         android:layout_marginTop="20dp"
         android:background="@drawable/border_edit"
-        android:padding="12dp"
+        android:padding="6dp"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="@+id/white_background">
+
+        <ImageView
+            android:id="@+id/image_view_fullname"
+            android:layout_width="45dp"
+            android:layout_height="45dp"
+            android:src="@drawable/ic_idcard" />
+
+        <TextView
+            android:id="@+id/text_view_fullname"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="18dp"
+            android:layout_toEndOf="@+id/image_view_fullname"
+            android:fontFamily="@font/plus_jakarta_sans_bold"
+            android:text="Fullname"
+            android:textColor="@color/black"
+            android:textSize="15sp" />
+
+        <TextView
+            android:id="@+id/tv_profile_fullname"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_below="@+id/text_view_fullname"
+            android:layout_marginStart="18dp"
+            android:layout_toEndOf="@+id/image_view_fullname"
+            android:fontFamily="@font/plus_jakarta_sans_medium"
+            tools:text="@string/isfa" />
+
+    </RelativeLayout>
+
+    <RelativeLayout
+        android:id="@+id/relativeLayout"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="16dp"
+        android:layout_marginEnd="16dp"
+        android:layout_marginTop="8dp"
+        android:background="@drawable/border_edit"
+        android:padding="6dp"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/relativeLayout_fullname">
 
         <ImageView
             android:id="@+id/imageView2"
@@ -115,7 +157,7 @@
             android:layout_marginStart="18dp"
             android:layout_toEndOf="@+id/imageView2"
             android:fontFamily="@font/plus_jakarta_sans_medium"
-            android:text="istafadlima@gmail.com" />
+            tools:text="istafadlima@gmail.com" />
 
     </RelativeLayout>
 
@@ -127,7 +169,7 @@
         android:layout_marginTop="8dp"
         android:layout_marginEnd="16dp"
         android:background="@drawable/border_edit"
-        android:padding="12dp"
+        android:padding="6dp"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toBottomOf="@+id/relativeLayout">
@@ -157,7 +199,7 @@
             android:layout_marginStart="18dp"
             android:layout_toEndOf="@+id/imageView3"
             android:fontFamily="@font/plus_jakarta_sans_medium"
-            android:text="+62 89723142343" />
+            tools:text="+62 89723142343" />
 
 
     </RelativeLayout>
@@ -170,7 +212,7 @@
         android:layout_marginTop="8dp"
         android:layout_marginEnd="16dp"
         android:background="@drawable/border_edit"
-        android:padding="12dp"
+        android:padding="6dp"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toBottomOf="@+id/relativeLayout2">
@@ -200,10 +242,31 @@
             android:layout_marginStart="18dp"
             android:layout_toEndOf="@+id/imageView4"
             android:fontFamily="@font/plus_jakarta_sans_medium"
-            android:text="***********" />
+            android:text="********" />
 
 
     </RelativeLayout>
+
+    <Button
+        android:id="@+id/btn_edit_profile"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="10dp"
+        android:textColor="@color/white"
+        android:textSize="14sp"
+        android:layout_marginStart="40dp"
+        android:layout_marginEnd="40dp"
+        android:text="Edit Profile"
+        android:fontFamily="@font/plus_jakarta_sans_bold"
+        android:textAllCaps="false"
+        app:layout_constraintBottom_toTopOf="@+id/btn_logout"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:cornerRadius="15dp"
+        android:paddingTop="12dp"
+        android:paddingBottom="12dp"
+        app:backgroundTint="@color/hijau_primary"
+        android:letterSpacing="0"/>
 
     <Button
         android:id="@+id/btn_logout"
@@ -224,7 +287,7 @@
         app:cornerRadius="15dp"
         android:paddingTop="12dp"
         android:paddingBottom="12dp"
-        app:backgroundTint="@color/hijau_primary"
+        app:backgroundTint="@color/merah_bata"
         android:letterSpacing="0"/>
 
     <ProgressBar

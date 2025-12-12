@@ -12,6 +12,7 @@ import com.isfa.sistempemasarankerajinankulituser.data.response.GetAllOrderRespo
 import com.isfa.sistempemasarankerajinankulituser.data.response.GetCartResponse
 import com.isfa.sistempemasarankerajinankulituser.data.response.GetCategoryFilterProductResponse
 import com.isfa.sistempemasarankerajinankulituser.data.response.GetChatResponse
+import com.isfa.sistempemasarankerajinankulituser.data.response.GetProfileResponse
 import com.isfa.sistempemasarankerajinankulituser.data.response.GetProofOfPaymentResponse
 import com.isfa.sistempemasarankerajinankulituser.data.response.GetReceiptShippingResponse
 import com.isfa.sistempemasarankerajinankulituser.data.response.GetShippingResponse
@@ -82,6 +83,11 @@ interface ApiService {
     suspend fun getCart(
         @Header("Authorization") token: String
     ): GetCartResponse
+
+    @GET("user/getprofile")
+    suspend fun getProfile(
+        @Header("Authorization") token: String
+    ): GetProfileResponse
 
     @FormUrlEncoded
     @POST("user/register")
