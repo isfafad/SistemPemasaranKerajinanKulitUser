@@ -3,8 +3,8 @@ package com.isfa.sistempemasarankerajinankulituser.ui.bottomnav.profile
 import android.content.Context
 import android.content.Intent
 import android.os.Bundle
+import android.text.Html
 import android.util.Log
-import androidx.fragment.app.Fragment
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
@@ -14,11 +14,11 @@ import androidx.fragment.app.DialogFragment
 import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.lifecycleScope
 import com.isfa.sistempemasarankerajinankulitadmin.data.retrofit.ApiConfig
-import com.isfa.sistempemasarankerajinankulituser.R
+import com.isfa.sistempemasarankerajinankulituser.MainActivity
 import com.isfa.sistempemasarankerajinankulituser.data.repository.DataRepository
+import com.isfa.sistempemasarankerajinankulituser.data.response.ResultsGetProfile
 import com.isfa.sistempemasarankerajinankulituser.databinding.FragmentEditProfileBinding
 import com.isfa.sistempemasarankerajinankulituser.ui.ViewModelFactory
-import com.isfa.sistempemasarankerajinankulituser.ui.login.LoginActivity
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 
@@ -48,40 +48,81 @@ class EditProfileFragment : DialogFragment() {
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
 
+        setupViewModel()
+        getProfile()
+        observeViewModel()
+
+        binding.btnCancel.setOnClickListener {
+            dismiss()
+        }
+
+        binding.btnSave.setOnClickListener {
+            val fullname = binding.etFullname.text.toString()
+            val username = binding.etUsername.text.toString()
+            val email = binding.etEmail.text.toString()
+            val noHp = binding.etPhone.text.toString()
+            when {
+                fullname.isNullOrEmpty() -> {
+                    Toast.makeText(requireActivity(), "Isi Nama Lengkap Anda terlebih dahulu", Toast.LENGTH_SHORT).show()
+                    return@setOnClickListener
+                }
+                username.isNullOrEmpty() -> {
+                    Toast.makeText(requireActivity(), "Isi Username Anda terlebih dahulu", Toast.LENGTH_SHORT).show()
+                    return@setOnClickListener
+                }
+                email.isNullOrEmpty() -> {
+                    Toast.makeText(requireActivity(), "Isi Email Anda terlebih dahulu", Toast.LENGTH_SHORT).show()
+                    return@setOnClickListener
+                }
+                noHp.isNullOrEmpty() -> {
+                    Toast.makeText(requireActivity(), "Isi Nomor Hp Anda Terlebih Dahulu", Toast.LENGTH_SHORT).show()
+                    return@setOnClickListener
+                }
+
+                else -> {
+                    val sharedPrefToken = requireActivity().getSharedPreferences("TokenUserPref", Context.MODE_PRIVATE)
+                    val token = sharedPrefToken.getString("token", null)
+
+                    if (token != null) {
+                        val finalFullname = fullname!!
+                        val finalUsername = username!!
+                        val finalEmail = email!!
+                        val finalNoHp = noHp!!
+
+                        viewModel.editProfile("Bearer $token", finalUsername, finalFullname, finalEmail, finalNoHp)
+
+                        lifecycleScope.launch {
+                            delay(1500)
+                            val intent = Intent(requireActivity(), MainActivity::class.java)
+                            intent.putExtra(MainActivity.EXTRA_TARGET_FRAGMENT, MainActivity.FRAGMENT_PROFILE)
+                            intent.addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP or Intent.FLAG_ACTIVITY_NEW_TASK)
+                            startActivity(intent)
+                        }
+                    } else {
+                        Toast.makeText(requireActivity(), "Token tidak ditemukan", Toast.LENGTH_SHORT).show()
+                        return@setOnClickListener
+                    }
+                }
+            }
+        }
+    }
+
+    private fun setupViewModel() {
         val apiService = ApiConfig.getApiService()
         val repository = DataRepository.getInstance(apiService)
         val factory = ViewModelFactory(repository)
         viewModel = ViewModelProvider(this, factory).get(ProfileViewModel::class.java)
-
-        binding.btnChangePass.setOnClickListener {
-            changePassword()
-            lifecycleScope.launch {
-                delay(1500)
-                val sharedPrefToken = requireActivity().getSharedPreferences("TokenUserPref", Context.MODE_PRIVATE)
-                with(sharedPrefToken.edit()) {
-                    remove("token")
-                    apply()
-                }
-                Toast.makeText(requireActivity(), "Silakan Login Ulang", Toast.LENGTH_SHORT).show()
-                val intent = Intent(requireActivity(), LoginActivity::class.java)
-                intent.addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP or Intent.FLAG_ACTIVITY_NEW_TASK)
-                startActivity(intent)
-            }
-        }
-
-        observeViewModel()
     }
 
-    private fun changePassword(){
+    private fun getProfile() {
         val sharedPrefToken = requireActivity().getSharedPreferences("TokenUserPref", Context.MODE_PRIVATE)
         val token = sharedPrefToken.getString("token", null)
-        if (token != null){
-            val oldPassword = binding.etOldPass.text.toString()
-            val newPassword = binding.etNewPass.text.toString()
-            val confirmPassword = binding.etConfirmPass.text.toString()
-            viewModel.changePassword(token, oldPassword, newPassword, confirmPassword)
+
+        if (token != null) {
+            viewModel.getProfile("Bearer $token")
         } else {
             Toast.makeText(requireActivity(), "Token tidak ditemukan", Toast.LENGTH_SHORT).show()
+            return
         }
     }
 
@@ -94,9 +135,33 @@ class EditProfileFragment : DialogFragment() {
             Toast.makeText(requireActivity(), message, Toast.LENGTH_SHORT).show()
         }
 
-        viewModel.error.observe(viewLifecycleOwner) { errorMsg ->
-            Log.e("LoginFragment", "Error: $errorMsg")
+        viewModel.dataProfile.observe(viewLifecycleOwner) { profile ->
+            if (profile != null) {
+                setData(profile)
+            }
         }
+
+        viewModel.error.observe(viewLifecycleOwner) { errorMsg ->
+            Log.e("EditProfileFragment", "Error: $errorMsg")
+        }
+    }
+
+    private fun setData(data: ResultsGetProfile?) {
+        binding.etUsername.setText(data?.username ?: "")
+        binding.etEmail.setText(data?.email ?: "")
+
+        if(!data?.fullName.isNullOrEmpty()) {
+            binding.etFullname.setText(data?.fullName)
+        } else {
+            binding.etFullname.setText("")
+        }
+
+        if(!data?.noHp.isNullOrEmpty()) {
+            binding.etPhone.setText(data?.fullName)
+        } else {
+            binding.etPhone.setText("")
+        }
+
     }
 
     private fun showLoading(isLoading: Boolean) {

@@ -63,6 +63,7 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:orientation="vertical"
+            android:layout_marginTop="60dp"
             android:gravity="center"
             android:visibility="gone"
             app:layout_constraintTop_toBottomOf="@+id/appbar_cart"
@@ -70,8 +71,8 @@
             app:layout_constraintEnd_toEndOf="parent">
 
             <ImageView
-                android:layout_width="150dp"
-                android:layout_height="150dp"
+                android:layout_width="130dp"
+                android:layout_height="130dp"
                 android:src="@drawable/box_empty_svgrepo"
                 android:contentDescription="@string/empty_order"/>
 
@@ -89,8 +90,10 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="8dp"
-                android:text="Silahkan tambahkan produk untuk menampilkan halaman keranjang"
+                android:text="Silahkan tambahkan produk \nuntuk menampilkan halaman keranjang"
                 android:fontFamily="@font/plus_jakarta_sans_regular"
+                android:layout_gravity="center"
+                android:textAlignment="center"
                 android:textSize="14sp"
                 android:textColor="@android:color/darker_gray"/>
 

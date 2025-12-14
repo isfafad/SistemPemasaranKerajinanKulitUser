@@ -108,7 +108,7 @@ class DetailProductActivity : AppCompatActivity() {
             Toast.makeText(this, message, Toast.LENGTH_SHORT).show()
         }
         detailProductViewModel.error.observe(this) { errorMsg ->
-            Log.e("LoginFragment", "Error: $errorMsg")
+            Log.e("DetailProductActivity", "Error: $errorMsg")
         }
     }
 

@@ -90,13 +90,13 @@ interface ApiService {
     ): GetProfileResponse
 
     @FormUrlEncoded
-    @POST("user/register")
+    @POST("user/getprofile/edit")
     suspend fun editProfile(
+        @Header("Authorization") token: String,
         @Field("username") username: String,
+        @Field("fullname") fullname: String,
         @Field("email") email: String,
-        @Field("password") password: String,
         @Field("no_hp") noHp: String,
-        @Field("fullname") fullname: String
     ): EditProfileResponse
 
     @FormUrlEncoded

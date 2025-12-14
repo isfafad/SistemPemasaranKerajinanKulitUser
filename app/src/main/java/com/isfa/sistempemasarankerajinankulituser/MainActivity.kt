@@ -108,6 +108,9 @@ class MainActivity : AppCompatActivity() {
         }else if (targetFragment == FRAGMENT_ORDER_STATUS) {
             binding.navView.selectedItemId = R.id.navigation_order_status
             intent.removeExtra(EXTRA_TARGET_FRAGMENT)
+        }else if (targetFragment == FRAGMENT_PROFILE) {
+            binding.navView.selectedItemId = R.id.navigation_profile
+            intent.removeExtra(EXTRA_TARGET_FRAGMENT)
         }
     }
 
@@ -137,5 +140,6 @@ class MainActivity : AppCompatActivity() {
         const val EXTRA_TARGET_FRAGMENT = "EXTRA_TARGET_FRAGMENT"
         const val FRAGMENT_KERANJANG = "FRAGMENT_KERANJANG"
         const val FRAGMENT_ORDER_STATUS = "FRAGMENT_ORDER_STATUS"
+        const val FRAGMENT_PROFILE = "FRAGMENT_PROFILE"
     }
 }

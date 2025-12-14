@@ -70,8 +70,8 @@ class DataRepository private constructor(private val apiService: ApiService) {
         return apiService.getProfile(token)
     }
 
-    suspend fun editProfile(username: String, email: String, password: String, noHp: String, fullname: String) : EditProfileResponse{
-        return apiService.editProfile(username, email, password, noHp, fullname)
+    suspend fun editProfile(token: String, username: String, fullname: String, email: String, noHp: String, ) : EditProfileResponse{
+        return apiService.editProfile(token, username, fullname, email, noHp)
     }
 
     suspend fun updateCartItem(token: String, idProduct: Int, quantity : Int) : AddOrUpdateCartItemResponse {

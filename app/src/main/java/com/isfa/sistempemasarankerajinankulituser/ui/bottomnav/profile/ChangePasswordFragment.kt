@@ -52,6 +52,10 @@ class ChangePasswordFragment : DialogFragment() {
         val factory = ViewModelFactory(repository)
         viewModel = ViewModelProvider(this, factory).get(ProfileViewModel::class.java)
 
+        binding.btnCancel.setOnClickListener {
+            dismiss()
+        }
+
         binding.btnChangePass.setOnClickListener {
             changePassword()
             lifecycleScope.launch {
@@ -94,7 +98,7 @@ class ChangePasswordFragment : DialogFragment() {
         }
 
         viewModel.error.observe(viewLifecycleOwner) { errorMsg ->
-            Log.e("LoginFragment", "Error: $errorMsg")
+            Log.e("ChangePasswordFragment", "Error: $errorMsg")
         }
     }
 
