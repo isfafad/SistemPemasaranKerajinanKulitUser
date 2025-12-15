@@ -11,6 +11,8 @@ import com.isfa.sistempemasarankerajinankulituser.data.response.ResultsGetCart
 import com.isfa.sistempemasarankerajinankulituser.ui.detailproduct.DetailProductViewModel
 import com.isfa.sistempemasarankerajinankulituser.ui.detailproduct.DetailProductViewModel.Companion
 import kotlinx.coroutines.launch
+import org.json.JSONObject
+import retrofit2.HttpException
 
 class CartViewModel (private val repository: DataRepository) : ViewModel() {
 
@@ -29,6 +31,12 @@ class CartViewModel (private val repository: DataRepository) : ViewModel() {
     private val _message = MutableLiveData<String>()
     val message: LiveData<String> = _message
 
+    private val _messageCreateOrder = MutableLiveData<String>()
+    val messageCreateOrder: LiveData<String> = _messageCreateOrder
+
+    private val _orderSuccess = MutableLiveData<Boolean>()
+    val orderSuccess: LiveData<Boolean> = _orderSuccess
+
     private val _error = MutableLiveData<String>()
     val error: LiveData<String> = _error
 
@@ -42,6 +50,16 @@ class CartViewModel (private val repository: DataRepository) : ViewModel() {
                 _dataItemCart.value = response.results?.items?: emptyList()
                 Log.d(TAG, "CekResponse Sukses: $response")
 
+            } catch (e: HttpException) {
+                val errorBody = e.response()?.errorBody()?.string()
+                val errorMessage = try {
+                    JSONObject(errorBody ?: "").getJSONObject("meta").getString("message")
+                } catch (ex: Exception) {
+                    "Terjadi kesalahan"
+                }
+                _error.value = errorMessage
+                _message.value = errorMessage
+                Log.e(TAG, "CekResponse Error: $errorMessage")
             } catch (e: Exception) {
                 _error.value = e.message.toString()
                 _message.value = e.message.toString()
@@ -62,6 +80,16 @@ class CartViewModel (private val repository: DataRepository) : ViewModel() {
                 _message.value = response.meta?.message!!
                 Log.d(TAG, "CekResponse Post Sukses: $response")
 
+            } catch (e: HttpException) {
+                val errorBody = e.response()?.errorBody()?.string()
+                val errorMessage = try {
+                    JSONObject(errorBody ?: "").getJSONObject("meta").getString("message")
+                } catch (ex: Exception) {
+                    "Terjadi kesalahan"
+                }
+                _error.value = errorMessage
+                _message.value = errorMessage
+                Log.e(TAG, "CekResponse Post Error: $errorMessage")
             } catch (e: Exception) {
                 _error.value = e.message.toString()
                 _message.value = e.message.toString()
@@ -79,12 +107,25 @@ class CartViewModel (private val repository: DataRepository) : ViewModel() {
             try {
                 val response = repository.createOrderWithCod(token, id_keranjang)
 
-                _message.value = response.meta?.message!!
+                _orderSuccess.value = response.meta?.success ?: false
+                _messageCreateOrder.value = response.meta?.message ?: "Berhasil"
                 Log.d(TAG, "CekResponse Sukses: $response")
 
+            } catch (e: HttpException) {
+                val errorBody = e.response()?.errorBody()?.string()
+                val errorMessage = try {
+                    JSONObject(errorBody ?: "").getJSONObject("meta").getString("message")
+                } catch (ex: Exception) {
+                    "Terjadi kesalahan"
+                }
+                _orderSuccess.value = false
+                _error.value = errorMessage
+                _messageCreateOrder.value = errorMessage
+                Log.e(TAG, "CekResponseError: $errorMessage")
             } catch (e: Exception) {
+                _orderSuccess.value = false
                 _error.value = e.message.toString()
-                _message.value = e.message.toString()
+                _messageCreateOrder.value = e.message.toString()
                 Log.e(TAG, "CekResponseError: ${e.message.toString()}")
 
             } finally {

@@ -136,7 +136,7 @@
         <item>Case</item>
         <!--        <item>Topi</item>-->
         <!--        <item>Jaket</item>-->
-        <item>Sandal</item>
+        <!--        <item>Sandal</item>-->
         <!--        <item>Sepatu</item>-->
         <!--        <item>Strap</item>-->
         <!--        <item>Tas</item>-->
@@ -148,7 +148,7 @@
         <item>@drawable/category_case</item>
         <!--        <item>@drawable/category_topi</item>-->
         <!--        <item>@drawable/category_jaket</item>-->
-        <item>@drawable/category_sandal</item>
+        <!--        <item>@drawable/category_sandal</item>-->
         <!--        <item>@drawable/category_sepatu</item>-->
         <!--        <item>@drawable/category_strap</item>-->
         <!--        <item>@drawable/category_tas</item>-->

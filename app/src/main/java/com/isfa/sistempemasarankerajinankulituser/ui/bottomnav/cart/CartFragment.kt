@@ -21,6 +21,9 @@ import com.isfa.sistempemasarankerajinankulituser.data.response.ResultsGetCart
 import com.isfa.sistempemasarankerajinankulituser.databinding.FragmentCartBinding
 import com.isfa.sistempemasarankerajinankulituser.ui.ViewModelFactory
 import com.isfa.sistempemasarankerajinankulituser.ui.shipping.ShippingActivity
+import com.google.android.material.snackbar.Snackbar
+import android.view.Gravity
+import android.widget.FrameLayout
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import java.text.NumberFormat
@@ -176,6 +179,36 @@ class CartFragment : Fragment() {
             showLoading(isLoading)
         }
 
+        cartViewModel.messageCreateOrder.observe(viewLifecycleOwner) { message ->
+            val snackbar = Snackbar.make(requireView(), message, Snackbar.LENGTH_LONG)
+                .setDuration(5000)
+
+            val view = snackbar.view
+            val params = view.layoutParams as FrameLayout.LayoutParams
+            params.gravity = Gravity.CENTER
+            view.layoutParams = params
+
+            snackbar.show()
+        }
+
+        cartViewModel.orderSuccess.observe(viewLifecycleOwner) { isSuccess ->
+            lifecycleScope.launch {
+                if (isSuccess) {
+                    delay(1500)
+                    val intent = Intent(requireActivity(), MainActivity::class.java)
+                    intent.putExtra(MainActivity.EXTRA_TARGET_FRAGMENT, MainActivity.FRAGMENT_ORDER_STATUS)
+                    intent.addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP or Intent.FLAG_ACTIVITY_NEW_TASK)
+                    startActivity(intent)
+                } else {
+                    delay(5000)
+                    val intent = Intent(requireActivity(), MainActivity::class.java)
+                    intent.putExtra(MainActivity.EXTRA_TARGET_FRAGMENT, MainActivity.FRAGMENT_PROFILE)
+                    intent.addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP or Intent.FLAG_ACTIVITY_NEW_TASK)
+                    startActivity(intent)
+                }
+            }
+        }
+
         cartViewModel.message.observe(viewLifecycleOwner) { message ->
             Toast.makeText(requireActivity(), message, Toast.LENGTH_SHORT).show()
         }
@@ -243,13 +276,6 @@ class CartFragment : Fragment() {
         val token = sharedPrefToken.getString("token", null)
         if (token != null){
             cartViewModel.createOrderWithCod("Bearer $token", id_keranjang!!)
-            lifecycleScope.launch {
-                delay(1500)
-                val intent = Intent(requireActivity(), MainActivity::class.java)
-                intent.putExtra(MainActivity.EXTRA_TARGET_FRAGMENT, MainActivity.FRAGMENT_ORDER_STATUS)
-                intent.addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP or Intent.FLAG_ACTIVITY_NEW_TASK)
-                startActivity(intent)
-            }
         } else {
             Toast.makeText(requireActivity(), "Token atau id keranjang tidak ditemukan", Toast.LENGTH_SHORT).show()
         }
