@@ -6,7 +6,11 @@ import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.isfa.sistempemasarankerajinankulituser.data.repository.DataRepository
+import com.isfa.sistempemasarankerajinankulituser.ui.bottomnav.catalog.CatalogViewModel
+import com.isfa.sistempemasarankerajinankulituser.ui.bottomnav.catalog.CatalogViewModel.Companion
 import kotlinx.coroutines.launch
+import org.json.JSONObject
+import retrofit2.HttpException
 
 class RegisterViewModel (private val repository: DataRepository) : ViewModel(){
 
@@ -28,6 +32,16 @@ class RegisterViewModel (private val repository: DataRepository) : ViewModel(){
                 _message.value = response.meta?.message!!
                 Log.d(TAG, "CekResponseSukses: $response")
 
+            } catch (e: HttpException) {
+                val errorBody = e.response()?.errorBody()?.string()
+                val errorMessage = try {
+                    JSONObject(errorBody ?: "").getJSONObject("meta").getString("message")
+                } catch (ex: Exception) {
+                    "Terjadi kesalahan"
+                }
+                _error.value = errorMessage
+                _message.value = errorMessage
+                Log.e(TAG, "CekResponseError: $errorMessage")
             } catch (e: Exception) {
                 _error.value = e.message.toString()
                 _message.value = e.message.toString()

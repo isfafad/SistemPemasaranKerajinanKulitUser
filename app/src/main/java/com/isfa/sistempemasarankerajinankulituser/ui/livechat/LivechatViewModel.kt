@@ -7,7 +7,11 @@ import androidx.lifecycle.ViewModel
 import com.isfa.sistempemasarankerajinankulituser.data.repository.DataRepository
 import com.isfa.sistempemasarankerajinankulituser.data.response.MessagesItemLivechat
 import androidx.lifecycle.viewModelScope
+import com.isfa.sistempemasarankerajinankulituser.ui.bottomnav.catalog.CatalogViewModel
+import com.isfa.sistempemasarankerajinankulituser.ui.bottomnav.catalog.CatalogViewModel.Companion
 import kotlinx.coroutines.launch
+import org.json.JSONObject
+import retrofit2.HttpException
 
 class LivechatViewModel(private val repository: DataRepository) : ViewModel() {
 
@@ -47,6 +51,15 @@ class LivechatViewModel(private val repository: DataRepository) : ViewModel() {
 
                 _chatMessages.value = response.messages ?: emptyList()
                 Log.d(TAG, "CekResponseSukses: $response")
+            } catch (e: HttpException) {
+                val errorBody = e.response()?.errorBody()?.string()
+                val errorMessage = try {
+                    JSONObject(errorBody ?: "").getJSONObject("meta").getString("message")
+                } catch (ex: Exception) {
+                    "Terjadi kesalahan"
+                }
+                _error.value = errorMessage
+                Log.e(TAG, "CekResponseError: $errorMessage")
             } catch (e: Exception) {
                 _error.value = e.message.toString()
                 Log.e(TAG, "CekResponseError: ${e.message.toString()}")

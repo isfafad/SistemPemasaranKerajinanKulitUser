@@ -8,6 +8,8 @@ import androidx.lifecycle.viewModelScope
 import com.isfa.sistempemasarankerajinankulituser.data.repository.DataRepository
 import com.isfa.sistempemasarankerajinankulituser.data.response.ResultsItemCatalog
 import kotlinx.coroutines.launch
+import org.json.JSONObject
+import retrofit2.HttpException
 
 class CatalogViewModel (private val repository: DataRepository): ViewModel() {
 
@@ -42,6 +44,16 @@ class CatalogViewModel (private val repository: DataRepository): ViewModel() {
                     Log.d(TAG, "Load All Products Success: ${response.results?.size} items")
                 }
 
+            } catch (e: HttpException) {
+                val errorBody = e.response()?.errorBody()?.string()
+                val errorMessage = try {
+                    JSONObject(errorBody ?: "").getJSONObject("meta").getString("message")
+                } catch (ex: Exception) {
+                    "Terjadi kesalahan"
+                }
+                _error.value = errorMessage
+                _message.value = errorMessage
+                Log.e(TAG, "CekResponseError: $errorMessage")
             } catch (e: Exception) {
                 _error.value = e.message.toString()
                 _message.value = "Gagal memuat produk: ${e.message}"
