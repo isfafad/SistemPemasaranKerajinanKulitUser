@@ -8,20 +8,25 @@ import androidx.lifecycle.viewModelScope
 import com.isfa.sistempemasarankerajinankulituser.data.repository.DataRepository
 import com.isfa.sistempemasarankerajinankulituser.data.response.ResultsGetShipping
 import retrofit2.HttpException
-import com.google.gson.Gson
-import com.isfa.sistempemasarankerajinankulituser.data.response.CreateOrderWithShippingResponse
 import kotlinx.coroutines.launch
+import org.json.JSONObject
 
 class ShippingViewModel (private val repository: DataRepository) : ViewModel(){
 
     private val _loading = MutableLiveData<Boolean>()
     val loading: LiveData<Boolean> = _loading
 
-    private val _isOrderWithShippingLoading = MutableLiveData<Boolean>()
-    val isOrderWithShippingLoading: LiveData<Boolean> = _isOrderWithShippingLoading
-
     private val _dataShipping = MutableLiveData<ResultsGetShipping?>()
     val dataShipping: LiveData<ResultsGetShipping?> = _dataShipping
+
+    private val _messageGetShipping = MutableLiveData<String>()
+    val messageGetShipping: LiveData<String> = _messageGetShipping
+
+    private val _orderGetShipping = MutableLiveData<Boolean>()
+    val orderGetShipping: LiveData<Boolean> = _orderGetShipping
+
+    private val _isOrderWithShippingLoading = MutableLiveData<Boolean>()
+    val isOrderWithShippingLoading: LiveData<Boolean> = _isOrderWithShippingLoading
 
     private val _message = MutableLiveData<String>()
     val message: LiveData<String> = _message
@@ -36,12 +41,29 @@ class ShippingViewModel (private val repository: DataRepository) : ViewModel(){
                 val response = repository.getShipping(token, id_keranjang)
 
                 _dataShipping.value = response.results
-                _message.value = response.meta?.message!!
+                _messageGetShipping.value = response.meta?.message ?: "Berhasil mendapatkan data ongkir"
+                _orderGetShipping.value = response.meta?.success ?: false
+
                 Log.d(TAG, "CekResponseSukses: $response")
 
+            } catch (e: HttpException) {
+                val errorBody = e.response()?.errorBody()?.string()
+                val errorMessage = try {
+                    JSONObject(errorBody ?: "").getJSONObject("meta").getString("message")
+                } catch (ex: Exception) {
+                    "Terjadi kesalahan"
+                }
+
+                _error.value = errorMessage
+                _messageGetShipping.value = errorMessage
+                _orderGetShipping.value = false
+
+                Log.e(TAG, "CekResponseError: $errorMessage")
             } catch (e: Exception) {
-                _error.value = e.message.toString()
-                _message.value = e.message.toString()
+                val errorMsg = e.message.toString()
+                _error.value = errorMsg
+                _messageGetShipping.value = errorMsg
+                _orderGetShipping.value = false
                 Log.e(TAG, "CekResponseError: ${e.message.toString()}")
 
             } finally {
@@ -66,28 +88,23 @@ class ShippingViewModel (private val repository: DataRepository) : ViewModel(){
                     token, id_keranjang, biaya_ongkir, provinsi, kota, kurir, alamat_lengkap
                 )
 
-                _message.value = response.meta?.message ?: "Order berhasil dibuat"
+                _message.value = response.meta?.message!!
                 Log.d(TAG, "CekResponse Sukses: $response")
 
-            } catch (e: HttpException) {
+            }  catch (e: HttpException) {
                 val errorBody = e.response()?.errorBody()?.string()
                 val errorMessage = try {
-                    val gson = Gson()
-                    val errorResponse = gson.fromJson(errorBody, CreateOrderWithShippingResponse::class.java)
-                    errorResponse.meta?.message ?: "Error: ${e.code()}"
-                } catch (jsonException: Exception) {
-                    "Error: ${e.code()} - ${e.message()}"
+                    JSONObject(errorBody ?: "").getJSONObject("meta").getString("message")
+                } catch (ex: Exception) {
+                    "Terjadi kesalahan"
                 }
-
                 _error.value = errorMessage
                 _message.value = errorMessage
-                Log.e(TAG, "CekResponseError: $errorMessage")
-
+                Log.e(TAG, "CekResponse Post Error: $errorMessage")
             } catch (e: Exception) {
-                val errorMsg = e.message.toString()
-                _error.value = errorMsg
-                _message.value = errorMsg
-                Log.e(TAG, "CekResponseError: $errorMsg")
+                _error.value = e.message.toString()
+                _message.value = e.message.toString()
+                Log.e(TAG, "CekResponse Post Error: ${e.message.toString()}")
 
             } finally {
                 _isOrderWithShippingLoading.value = false

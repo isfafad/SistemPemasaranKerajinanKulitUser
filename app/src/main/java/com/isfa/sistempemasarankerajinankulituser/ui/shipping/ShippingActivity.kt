@@ -9,12 +9,15 @@ import android.util.Log
 import android.view.View
 import android.widget.AdapterView
 import android.widget.ArrayAdapter
+import android.widget.FrameLayout
+import android.view.Gravity
 import android.widget.Spinner
 import android.widget.Toast
 import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
 import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.lifecycleScope
+import com.google.android.material.snackbar.Snackbar
 import com.isfa.sistempemasarankerajinankulitadmin.data.retrofit.ApiConfig
 import com.isfa.sistempemasarankerajinankulituser.R
 import com.isfa.sistempemasarankerajinankulituser.data.repository.DataRepository
@@ -150,14 +153,6 @@ class ShippingActivity : AppCompatActivity() {
                             finalCourier,
                             finalFullAddress
                         )
-
-                        lifecycleScope.launch {
-                            delay(1500)
-                            val intent = Intent(this@ShippingActivity, MainActivity::class.java)
-                            intent.putExtra(MainActivity.EXTRA_TARGET_FRAGMENT, MainActivity.FRAGMENT_ORDER_STATUS)
-                            intent.addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP or Intent.FLAG_ACTIVITY_NEW_TASK)
-                            startActivity(intent)
-                        }
                     } else {
                         Toast.makeText(this, "Token tidak ditemukan", Toast.LENGTH_SHORT).show()
                     }
@@ -241,6 +236,38 @@ class ShippingActivity : AppCompatActivity() {
         // Create Order With Shipping
         shippingViewModel.isOrderWithShippingLoading.observe(this){ isLoading ->
             showLoading(isLoading)
+        }
+
+        shippingViewModel.orderGetShipping.observe(this) { isSuccess ->
+            if (isSuccess) {
+                shippingViewModel.messageGetShipping.value?.let { message ->
+                    Toast.makeText(this@ShippingActivity, message, Toast.LENGTH_SHORT).show()
+                }
+            } else {
+                val message = shippingViewModel.messageGetShipping.value
+                Log.d("ShippingActivity", "Message: $message, IsSuccess: $isSuccess")
+
+                if (message != null) {
+                    val snackbar = Snackbar.make(findViewById(android.R.id.content), message, Snackbar.LENGTH_LONG)
+                        .setDuration(5000)
+
+                    val view = snackbar.view
+                    val params = view.layoutParams as FrameLayout.LayoutParams
+                    params.gravity = Gravity.CENTER
+                    view.layoutParams = params
+
+                    snackbar.show()
+                    Log.d("ShippingActivity", "Snackbar shown")
+                }
+
+                lifecycleScope.launch {
+                    delay(5000)
+                    val intent = Intent(this@ShippingActivity, MainActivity::class.java)
+                    intent.putExtra(MainActivity.EXTRA_TARGET_FRAGMENT, MainActivity.FRAGMENT_PROFILE)
+                    intent.addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP or Intent.FLAG_ACTIVITY_NEW_TASK)
+                    startActivity(intent)
+                }
+            }
         }
     }
 
