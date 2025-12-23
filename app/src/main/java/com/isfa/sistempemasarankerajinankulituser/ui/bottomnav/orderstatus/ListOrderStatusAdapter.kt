@@ -57,7 +57,7 @@ class ListOrderStatusAdapter(
             if (item.metodePembayaran == "cod"){
                 binding.tvPesananMasukAlamat.text = binding.root.context.getString(R.string.status_pesanan_isi_alamat)
             } else {
-                binding.tvPesananMasukAlamat.text = "Alamat Netnot"
+                binding.tvPesananMasukAlamat.text = item.alamat
             }
 
             val formattedPrice = binding.root.context.getString(

@@ -81,6 +81,9 @@ class CartFragment : Fragment() {
             onMinusClick = { item ->
                 reduceItem(item)
             },
+            onDeleteClick = { item ->
+                deleteItem(item)
+            },
         )
         binding.rvKeranjang.adapter = listCartAdapter
     }
@@ -142,6 +145,31 @@ class CartFragment : Fragment() {
        } else {
            Toast.makeText(requireActivity(), "Token tidak ditemukan", Toast.LENGTH_SHORT).show()
        }
+    }
+
+    private fun deleteItem(item: ItemsItemCart) {
+        val sharedPrefToken = requireActivity().getSharedPreferences("TokenUserPref", Context.MODE_PRIVATE)
+        val token = sharedPrefToken.getString("token", null)
+        if (token != null) {
+                showLoading(true)
+
+                item.produk?.id?.let { productId ->
+                    viewLifecycleOwner.lifecycleScope.launch {
+                        try {
+                            cartViewModel.deleteCartItem("Bearer $token", productId)
+                            // Delay kecil untuk memastikan backend sudah update
+                            delay(300)
+
+                            getDataCart()
+                        } catch (e: Exception) {
+                            showLoading(false)
+                            Toast.makeText(requireActivity(), "Gagal update: ${e.message}", Toast.LENGTH_SHORT).show()
+                        }
+                    }
+                }
+        } else {
+            Toast.makeText(requireActivity(), "Token tidak ditemukan", Toast.LENGTH_SHORT).show()
+        }
     }
 
     private fun getDataCart(){

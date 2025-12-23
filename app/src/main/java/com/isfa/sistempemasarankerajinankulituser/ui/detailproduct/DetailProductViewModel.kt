@@ -35,7 +35,7 @@ class DetailProductViewModel (private val repository: DataRepository) : ViewMode
                 val response = repository.getDetailProduct(token, id_product)
 
                 _dataProductDetail.value = response.results
-                _message.value = response.meta?.message!!
+//                _message.value = response.meta?.message!!
                 Log.d(TAG, "CekResponse Sukses: $response")
 
             } catch (e: HttpException) {

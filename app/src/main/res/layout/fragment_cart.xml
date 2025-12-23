@@ -253,13 +253,41 @@
                 />
         </androidx.constraintlayout.widget.ConstraintLayout>
 
+        <ImageView
+            android:id="@+id/tv_keranjang_warning"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="30dp"
+            android:layout_marginStart="30dp"
+            android:layout_marginEnd="30dp"
+            android:textAlignment="gravity"
+            android:fontFamily="@font/plus_jakarta_sans_medium"
+            android:src="@drawable/ic_error_warn"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/cl_keranjang_total"/>
+
+        <TextView
+            android:id="@+id/tv_keranjang_text_warning"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:textColor="@color/black"
+            android:textSize="12sp"
+            android:layout_marginTop="24dp"
+            android:layout_marginStart="8dp"
+            android:layout_marginEnd="30dp"
+            android:textAlignment="gravity"
+            android:fontFamily="@font/plus_jakarta_sans_medium"
+            android:text="@string/warn"
+            app:layout_constraintStart_toEndOf="@+id/tv_keranjang_warning"
+            app:layout_constraintTop_toBottomOf="@id/cl_keranjang_total"/>
+
         <TextView
             android:id="@+id/tv_keranjang_metode_pemb"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:textColor="@color/black"
             android:textSize="16sp"
-            android:layout_marginTop="28dp"
+            android:layout_marginTop="6dp"
             android:layout_marginStart="30dp"
             android:layout_marginEnd="30dp"
             android:textAlignment="gravity"
@@ -267,7 +295,7 @@
             android:text="@string/metode_pembayaran"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toBottomOf="@id/cl_keranjang_total"/>
+            app:layout_constraintTop_toBottomOf="@id/tv_keranjang_text_warning"/>
 
         <LinearLayout
             android:id="@+id/ll_btn_edit_hapus"

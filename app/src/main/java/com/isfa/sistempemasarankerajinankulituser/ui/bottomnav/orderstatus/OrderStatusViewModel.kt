@@ -32,7 +32,7 @@ class OrderStatusViewModel (private val repository: DataRepository): ViewModel()
                 val response = repository.getAllOrder(token)
 
                 _data.value = response.results?: emptyList()
-                _message.value = response.meta?.message!!
+//                _message.value = response.meta?.message!!
                 Log.d(TAG, "CekResponseSukses: $response")
 
             } catch (e: HttpException) {

@@ -38,7 +38,10 @@ data class ResultsItemAllOrder(
 	val totalBayar: Int? = null,
 
 	@field:SerializedName("status")
-	val status: String? = null
+	val status: String? = null,
+
+	@field:SerializedName("alamat")
+	val alamat: String? = null
 )
 
 data class ItemPesananItem(

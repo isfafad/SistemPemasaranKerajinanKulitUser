@@ -1,6 +1,7 @@
 package com.isfa.sistempemasarankerajinankulituser.ui.bottomnav.catalog
 
 import android.content.Intent
+import android.util.Log
 import android.view.LayoutInflater
 import android.view.ViewGroup
 import androidx.recyclerview.widget.DiffUtil
@@ -33,6 +34,10 @@ class ListCatalogAdapter : ListAdapter<ResultsItemCatalog, ListCatalogAdapter.My
                 placeholder(R.drawable.default_foto)
                 error(R.drawable.error_image)
             }
+
+            val fullUrl = BASE_URL + "images/" + item.gambar
+            Log.d("CEK_IMAGE", "URL Gambar: $fullUrl")
+
             binding.tvItemNameProduct.text = item.nama
             val formattedPrice = binding.root.context.getString(
                 R.string.catalog_string_format_harga_produk,

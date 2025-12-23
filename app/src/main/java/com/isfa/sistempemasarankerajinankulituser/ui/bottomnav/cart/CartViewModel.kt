@@ -71,6 +71,36 @@ class CartViewModel (private val repository: DataRepository) : ViewModel() {
         }
     }
 
+    fun deleteCartItem(token: String, idProduct: Int) {
+        viewModelScope.launch {
+            _isCartLoading.value = true
+            try {
+                val response = repository.deleteCart(token, idProduct)
+
+                _message.value = response.meta?.message!!
+                Log.d(TAG, "CekResponse Post Sukses: $response")
+
+            } catch (e: HttpException) {
+                val errorBody = e.response()?.errorBody()?.string()
+                val errorMessage = try {
+                    JSONObject(errorBody ?: "").getJSONObject("meta").getString("message")
+                } catch (ex: Exception) {
+                    "Terjadi kesalahan"
+                }
+                _error.value = errorMessage
+                _message.value = errorMessage
+                Log.e(TAG, "CekResponse Post Error: $errorMessage")
+            } catch (e: Exception) {
+                _error.value = e.message.toString()
+                _message.value = e.message.toString()
+                Log.e(TAG, "CekResponse Post Error: ${e.message.toString()}")
+
+            } finally {
+                _isCartLoading.value = false
+            }
+        }
+    }
+
     fun updateCartItem(token: String, id_product: Int, quantity: Int) {
         viewModelScope.launch {
             _isCartLoading.value = true

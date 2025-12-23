@@ -6,6 +6,7 @@ import com.isfa.sistempemasarankerajinankulituser.data.response.CatalogResponse
 import com.isfa.sistempemasarankerajinankulituser.data.response.ChangePasswordResponse
 import com.isfa.sistempemasarankerajinankulituser.data.response.CreateOrderWithCodResponse
 import com.isfa.sistempemasarankerajinankulituser.data.response.CreateOrderWithShippingResponse
+import com.isfa.sistempemasarankerajinankulituser.data.response.DeleteCartItemResponse
 import com.isfa.sistempemasarankerajinankulituser.data.response.DetailProductResponse
 import com.isfa.sistempemasarankerajinankulituser.data.response.EditProfileResponse
 import com.isfa.sistempemasarankerajinankulituser.data.response.GetAllOrderResponse
@@ -28,6 +29,7 @@ import com.isfa.sistempemasarankerajinankulituser.data.response.SendChatResponse
 import com.isfa.sistempemasarankerajinankulituser.data.response.SendLivechatResponse
 import com.isfa.sistempemasarankerajinankulituser.data.response.UploadProofOfPaymentResponse
 import okhttp3.MultipartBody
+import retrofit2.http.DELETE
 import retrofit2.http.Field
 import retrofit2.http.FormUrlEncoded
 import retrofit2.http.GET
@@ -83,6 +85,12 @@ interface ApiService {
     suspend fun getCart(
         @Header("Authorization") token: String
     ): GetCartResponse
+
+    @DELETE("user/deletecart/items/{product_id}")
+    suspend fun deleteCart(
+        @Header("Authorization") token: String,
+        @Path("product_id") product_id: Int
+    ): DeleteCartItemResponse
 
     @GET("user/getprofile")
     suspend fun getProfile(

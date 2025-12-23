@@ -27,7 +27,7 @@ class HomeViewModel (private val repository: DataRepository) : ViewModel(){
             try {
                 val response = repository.saveDeviceToken(token, deviceToken)
 
-                _message.value = response.meta?.message!!
+//                _message.value = response.meta?.message!!
                 Log.d(TAG, "CekResponseSukses: $response")
 
             } catch (e: HttpException) {

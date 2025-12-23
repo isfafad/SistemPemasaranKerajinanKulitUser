@@ -18,6 +18,7 @@ import java.util.Locale
 class ListCartAdapter(
     private val onPlusClick: (ItemsItemCart) -> Unit,
     private val onMinusClick: (ItemsItemCart) -> Unit,
+    private val onDeleteClick : (ItemsItemCart) -> Unit,
 ) : ListAdapter<ItemsItemCart, ListCartAdapter.MyViewHolder>(DIFF_CALLBACK){
 
     override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): MyViewHolder {
@@ -35,6 +36,10 @@ class ListCartAdapter(
 
         holder.btnMinus.setOnClickListener {
             onMinusClick(user)
+        }
+
+        holder.btnDelete.setOnClickListener {
+            onDeleteClick(user)
         }
     }
 
@@ -57,6 +62,7 @@ class ListCartAdapter(
 
         val btnPlus: ImageButton = binding.btnPlus
         val btnMinus: ImageButton = binding.btnMinus
+        val btnDelete: ImageButton = binding.btnHapusKeranjang
     }
 
     companion object {

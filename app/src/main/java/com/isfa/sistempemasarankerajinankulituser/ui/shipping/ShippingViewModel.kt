@@ -41,7 +41,7 @@ class ShippingViewModel (private val repository: DataRepository) : ViewModel(){
                 val response = repository.getShipping(token, id_keranjang)
 
                 _dataShipping.value = response.results
-                _messageGetShipping.value = response.meta?.message ?: "Berhasil mendapatkan data ongkir"
+//                _messageGetShipping.value = response.meta?.message ?: "Berhasil mendapatkan data ongkir"
                 _orderGetShipping.value = response.meta?.success ?: false
 
                 Log.d(TAG, "CekResponseSukses: $response")

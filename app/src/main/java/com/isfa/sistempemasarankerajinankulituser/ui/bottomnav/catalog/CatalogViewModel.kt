@@ -33,14 +33,14 @@ class CatalogViewModel (private val repository: DataRepository): ViewModel() {
                     // Load dengan filter category
                     val response = repository.getCategoryFilterProduct(token, categoryId)
                     _data.value = response.results ?: emptyList()
-                    _message.value = response.meta?.message ?: "Data berhasil dimuat"
+//                    _message.value = response.meta?.message ?: "Data berhasil dimuat"
                     Log.d(TAG, "Load Category Filter Success: ${response.results?.size} items")
 
                 } else {
                     // Load semua produk
                     val response = repository.getAllProduct(token)
                     _data.value = response.results ?: emptyList()
-                    _message.value = response.meta?.message ?: "Data berhasil dimuat"
+//                    _message.value = response.meta?.message ?: "Data berhasil dimuat"
                     Log.d(TAG, "Load All Products Success: ${response.results?.size} items")
                 }
 

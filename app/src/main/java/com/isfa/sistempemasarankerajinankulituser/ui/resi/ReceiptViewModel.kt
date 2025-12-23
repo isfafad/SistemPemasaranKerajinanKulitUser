@@ -34,7 +34,7 @@ class ReceiptViewModel (private val repository: DataRepository) : ViewModel(){
                 val response = repository.getReceiptShipping(token, idOrder)
 
                 _data.value = response.results
-                _message.value = response.meta?.message!!
+//                _message.value = response.meta?.message!!
                 Log.d(TAG, "CekResponse Sukses: $response")
 
             } catch (e: HttpException) {

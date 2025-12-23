@@ -12,6 +12,7 @@ import androidx.fragment.app.activityViewModels
 import androidx.lifecycle.ViewModelProvider
 import androidx.recyclerview.widget.GridLayoutManager
 import com.isfa.sistempemasarankerajinankulitadmin.data.retrofit.ApiConfig
+import com.isfa.sistempemasarankerajinankulituser.R
 import com.isfa.sistempemasarankerajinankulituser.data.repository.DataRepository
 import com.isfa.sistempemasarankerajinankulituser.data.response.ResultsItemCatalog
 import com.isfa.sistempemasarankerajinankulituser.databinding.FragmentCatalogBinding
@@ -40,6 +41,8 @@ class CatalogFragment : Fragment() {
         setupViewModel()
         observeSharedViewModel()
         observeCatalogViewModel()
+        setupToolbarMenu()
+
         if (sharedViewModel.selectedCategoryId.value == null) {
             loadProducts()
         }
@@ -59,6 +62,66 @@ class CatalogFragment : Fragment() {
 
             // Load products setiap kali category ID berubah
             loadProducts()
+        }
+    }
+
+    private fun setupToolbarMenu() {
+        // Mengakses toolbar dari binding
+        binding.toolbarCart.setOnMenuItemClickListener { menuItem ->
+            when (menuItem.itemId) {
+                R.id.filter_bahan -> {
+                    categoryId = 1
+                    loadProducts()
+                    true
+                }
+                R.id.filter_case -> {
+                    categoryId = 2
+                    loadProducts()
+                    true
+                }
+                R.id.filter_dompet -> {
+                    categoryId = 3
+                    loadProducts()
+                    true
+                }
+                R.id.filter_sabuk -> {
+                    categoryId = 5
+                    loadProducts()
+                    true
+                }
+                R.id.filter_sandal -> {
+                    categoryId = 6
+                    loadProducts()
+                    true
+                }
+                R.id.filter_sepatu -> {
+                    categoryId = 7
+                    loadProducts()
+                    true
+                }
+                R.id.filter_strap_jam_tangan -> {
+                    categoryId = 8
+                    loadProducts()
+                    true
+                }
+                R.id.filter_tas -> {
+                    categoryId = 9
+                    loadProducts()
+                    true
+                }
+                R.id.filter_topi_kulit -> {
+                    categoryId = 10
+                    loadProducts()
+                    true
+                }
+
+                R.id.filter_all -> {
+                    categoryId = null
+                    loadProducts()
+                    true
+                }
+                else -> false
+            }
         }
     }
 

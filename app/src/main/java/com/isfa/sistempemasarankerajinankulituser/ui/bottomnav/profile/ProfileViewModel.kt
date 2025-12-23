@@ -32,7 +32,7 @@ class ProfileViewModel (private val repository: DataRepository) : ViewModel(){
                 val response = repository.getProfile(token)
 
                 _dataProfile.value = response.results!!
-                _message.value = response.meta?.message!!
+//                _message.value = response.meta?.message!!
                 Log.d(TAG, "CekResponseSukses: $response")
 
             } catch (e: HttpException) {
