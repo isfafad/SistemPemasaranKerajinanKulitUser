@@ -145,7 +145,7 @@ class ProofUploadActivity : AppCompatActivity() {
             binding.btnUploadBukti.text = "Ganti Bukti Transfer"
         } else {
             // Belum ada gambar → tampilkan placeholder
-            binding.ibProofUpload.setImageResource(R.drawable.placeholder)
+            binding.ibProofUpload.setImageResource(R.drawable.default_foto)
             binding.btnUploadBukti.text = "Upload Bukti Transfer"
             binding.btnUploadBukti.isEnabled = false
         }
@@ -247,7 +247,7 @@ class ProofUploadActivity : AppCompatActivity() {
         }
 
         binding.ibProofUpload.load(BASE_URL + "images/" + imageUrl) {
-            placeholder(R.drawable.placeholder)
+            placeholder(R.drawable.default_foto)
             error(R.drawable.error_image)
             crossfade(true)
         }
@@ -261,12 +261,12 @@ class ProofUploadActivity : AppCompatActivity() {
         return allowedExtensions.contains(extension.lowercase())
     }
 
-    private fun showEmptyState() {
-        binding.ibProofUpload.setImageResource(R.drawable.placeholder)
-        binding.btnUploadBukti.visibility = View.VISIBLE
-        binding.btnUploadBukti.text = "Upload Bukti Transfer"
-        binding.btnUploadBukti.isEnabled = false
-    }
+//    private fun showEmptyState() {
+//        binding.ibProofUpload.setImageResource(R.drawable.placeholder)
+//        binding.btnUploadBukti.visibility = View.VISIBLE
+//        binding.btnUploadBukti.text = "Upload Bukti Transfer"
+//        binding.btnUploadBukti.isEnabled = false
+//    }
 
     private fun formatRupiah(harga: Int): String {
         val formatter = NumberFormat.getInstance(Locale("id", "ID"))

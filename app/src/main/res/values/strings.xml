@@ -73,7 +73,7 @@
     <string name="status_metode_pembayaran">COD</string>
     <string name="detail_pesanan">Detail Pesanan</string>
     <string name="ongkos_kirim">Ongkos Kirim</string>
-    <string name="status_pesanan_ongkir">-</string>
+    <string name="status_pesanan_ongkir">Rp. %1$s</string>
     <string name="tas_kulit_wanita">Tas Kulit Wanita</string>
     <string name="titik_dua">" : "</string>
     <string name="dua">2</string>
@@ -92,7 +92,7 @@
     <string name="bukti_string_format_tanggal">17/02/2025</string>
     <string name="bukti_nama_user">Yadin</string>
     <string name="bukti_string_format_total_harga">Rp. %1$s</string>
-    <string name="bukti_transfer_catatan_2">Sekali lagi, bukti transfer hanya digunakan untuk metode pembayaran pesan paket</string>
+    <string name="bukti_transfer_catatan_2">Sekali lagi, bukti transfer hanya digunakan untuk metode pembayaran pesan paket.</string>
     <string name="admin">Admin</string>
     <string name="kirim">Kirim Pesan</string>
     <string name="register">Register</string>
@@ -123,10 +123,11 @@
     <string name="menunggu_pertemuan_janji">Menunggu Pertemuan Janji</string>
     <string name="tindakan">Tindakan</string>
     <string name="tindakan_yang_dilakukan">Tindakan yang dilakukan</string>
-    <string name="resi_pengiriman_warning">Sekali lagi, resi pengiriman hanya digunakan untuk metode pembayaran pesan paket</string>
+    <string name="resi_pengiriman_warning">Sekali lagi, resi pengiriman hanya digunakan untuk metode pembayaran pesan paket. \n\nJika sudah upload bukti transfer, silakan tunggu admin untuk mengupload resi pengiriman. \nGambar Resi Pengiriman akan muncul dibawah ini</string>
     <string name="no_res">Nomor Resi</string>
     <string name="bukti_no_resi">GDAS23414352</string>
     <string name="warn">Pastikan profil sudah lengkap sebelum melanjutkan\n ke tahap selanjutnya</string>
+    <string name="bukti_transfer_catatan_3">(Tidak usah transfer, Akun Rekening diatas hanyalah dummy (bukan akun asli)). \n\nSilakan klik icon gambar dibawah ini untuk upload bukti (bukti transfer download dari google saja)</string>
 
 
     <!-- Category Recycler View -->

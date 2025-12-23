@@ -87,7 +87,7 @@ class ReceiptActivity : AppCompatActivity() {
             displayUploadedImage(data?.fotoResi)
         } else {
             // Belum ada bukti transfer - tampilkan placeholder
-            binding.ivProofFotoReceiptShipping.setImageResource(R.drawable.placeholder)
+            binding.ivProofFotoReceiptShipping.setImageResource(R.drawable.default_foto)
             showToast("Belum ada foto resi pengiriman yang diupload")
         }
     }
@@ -95,12 +95,12 @@ class ReceiptActivity : AppCompatActivity() {
     private fun displayUploadedImage(imageUrl: String?) {
         if (imageUrl.isNullOrEmpty()) {
             showToast("URL gambar tidak ditemukan")
-            binding.ivProofFotoReceiptShipping.setImageResource(R.drawable.placeholder)
+            binding.ivProofFotoReceiptShipping.setImageResource(R.drawable.default_foto)
             return
         }
 
         binding.ivProofFotoReceiptShipping.load(BASE_URL + "images/" + imageUrl) {
-            placeholder(R.drawable.placeholder)
+            placeholder(R.drawable.default_foto)
             error(R.drawable.error_image)
             crossfade(true)
         }

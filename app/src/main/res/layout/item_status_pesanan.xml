@@ -231,6 +231,7 @@
             <TextView
                 android:id="@+id/iv_content_ongkos_kirim"
                 android:textSize="12sp"
+                android:textColor="@color/black"
                 tools:text="@string/status_pesanan_ongkir" />
         </TableRow>
     </TableLayout>
@@ -328,23 +329,6 @@
         card_view:layout_constraintTop_toBottomOf="@+id/tv_tindakan_yang_dilakukan">
 
         <Button
-            android:id="@+id/btn_resi"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:textColor="@color/black"
-            android:textSize="12sp"
-            android:text="@string/resi_paket"
-            android:fontFamily="@font/plus_jakarta_sans_bold"
-            android:textAllCaps="false"
-            android:layout_marginEnd="12dp"
-            card_view:cornerRadius="15dp"
-            card_view:backgroundTint="@color/oranye_resi"
-            android:letterSpacing="0"
-            android:paddingHorizontal="10dp"
-            card_view:layout_constraintEnd_toStartOf="@+id/btn_chat"
-            card_view:layout_constraintTop_toTopOf="parent"/>
-
-        <Button
             android:id="@+id/btn_chat"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
@@ -370,9 +354,26 @@
             android:text="@string/bukti_transfer"
             android:fontFamily="@font/plus_jakarta_sans_bold"
             android:textAllCaps="false"
-            android:layout_marginEnd="2dp"
+            android:layout_marginEnd="12dp"
             card_view:cornerRadius="15dp"
             card_view:backgroundTint="@color/kuning_bukti_tf"
+            android:letterSpacing="0"
+            android:paddingHorizontal="10dp"
+            card_view:layout_constraintEnd_toStartOf="@+id/btn_resi"
+            card_view:layout_constraintTop_toTopOf="parent"/>
+
+        <Button
+            android:id="@+id/btn_resi"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:textColor="@color/black"
+            android:textSize="12sp"
+            android:text="@string/resi_paket"
+            android:fontFamily="@font/plus_jakarta_sans_bold"
+            android:textAllCaps="false"
+            android:layout_marginEnd="6dp"
+            card_view:cornerRadius="15dp"
+            card_view:backgroundTint="@color/oranye_resi"
             android:letterSpacing="0"
             android:paddingHorizontal="10dp"
             card_view:layout_constraintEnd_toEndOf="parent"

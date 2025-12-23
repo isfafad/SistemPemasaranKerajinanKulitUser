@@ -21,7 +21,7 @@
             android:layout_width="207dp"
             android:layout_height="207dp"
             android:scaleType="centerCrop"
-            android:src="@drawable/placeholder"
+            android:src="@drawable/default_foto"
             app:layout_constraintBottom_toBottomOf="parent"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintEnd_toEndOf="parent"

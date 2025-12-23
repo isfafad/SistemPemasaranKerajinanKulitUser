@@ -50,7 +50,11 @@ class ListOrderStatusAdapter(
             binding.ivContentPesananMasukNamaUser.text = item.name
             binding.ivContentPesananMasukNoTelpUser.text = item.noHp
             binding.ivContentPesananMasukMetodePemb.text = item.metodePembayaran
-            binding.ivContentOngkosKirim.text = if (item.totalOngkir == 0) "-" else item.totalOngkir.toString()
+            val formattedOngkirPrice = binding.root.context.getString(
+                R.string.status_pesanan_ongkir,
+                item.totalOngkir?.let { formatRupiah(it) }
+            )
+            binding.ivContentOngkosKirim.text = if (item.totalOngkir == 0) "-" else formattedOngkirPrice
 
             binding.statusPesanan.text = item.status
 
@@ -107,7 +111,7 @@ private fun formatRupiah(harga: Int): String {
 private fun actionTaken(status : String?) : String {
     return when (status) {
         "Menunggu Pertemuan Janji" -> "Silakan chat Admin terlebih dahulu untuk menyusun janji pertemuan"
-        "Menunggu Pembayaran" -> "Silakan lakukan pembayaran via transfer, lalu upload bukti tersebut"
+        "Menunggu Pembayaran" -> "Silakan lakukan pembayaran via transfer, lalu upload bukti tersebut melalui tombol bukti transfer pada pesanan ini"
         "Menunggu Verifikasi Admin" -> "Mohon menunggu Admin memverifikasi pembayaran anda"
         "Sedang Dikemas" -> "Pesanan Anda sedang dikemas oleh Admin"
         "Pembayaran Gagal" -> "Pembayaran Anda Gagal, Silakan pesan lagi dengan melampirkan bukti yang valid"

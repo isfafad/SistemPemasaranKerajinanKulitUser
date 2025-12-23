@@ -128,7 +128,7 @@ class ShippingActivity : AppCompatActivity() {
                     return@setOnClickListener
                 }
                 shippingCost == null || shippingCost == 0 -> {
-                    Toast.makeText(this, "Tekan button hitung ongkir terlebih dahulu", Toast.LENGTH_SHORT).show()
+                    Toast.makeText(this, "Tekan tombol hitung ongkir terlebih dahulu", Toast.LENGTH_SHORT).show()
                     return@setOnClickListener
                 }
 
@@ -153,6 +153,14 @@ class ShippingActivity : AppCompatActivity() {
                             finalCourier,
                             finalFullAddress
                         )
+
+                        lifecycleScope.launch {
+                            delay(1500)
+                            val intent = Intent(this@ShippingActivity, MainActivity::class.java)
+                            intent.putExtra(MainActivity.EXTRA_TARGET_FRAGMENT, MainActivity.FRAGMENT_ORDER_STATUS)
+                            intent.addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP or Intent.FLAG_ACTIVITY_NEW_TASK)
+                            startActivity(intent)
+                        }
                     } else {
                         Toast.makeText(this, "Token tidak ditemukan", Toast.LENGTH_SHORT).show()
                     }

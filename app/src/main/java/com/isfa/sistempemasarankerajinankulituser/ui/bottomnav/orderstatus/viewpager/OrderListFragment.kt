@@ -152,9 +152,24 @@ class OrderListFragment : Fragment() {
                 }
             }
 
+            "verifikasi" -> {
+                // Tab 2: Verifikasi
+                // Untuk Paket: Menunggu Verifikasi Admin
+                allOrders.filter { order ->
+                    val status = order?.status?.lowercase() ?: ""
+                    val metodePembayaran = order?.metodePembayaran?.lowercase() ?: ""
+
+                    if (metodePembayaran == "kirim paket") {
+                        status.contains("menunggu verifikasi")
+                    } else {
+                        false
+                    }
+                }
+            }
+
             "pengemasan" -> {
-                // Tab 2: Pengemasan
-                // Untuk Paket: Menunggu Verifikasi Admin, Sedang Dikemas, Pembayaran Gagal
+                // Tab : Pengemasan
+                // Untuk Paket: Sedang Dikemas, Pembayaran Gagal
                 allOrders.filter { order ->
                     val status = order?.status?.lowercase() ?: ""
                     val metodePembayaran = order?.metodePembayaran?.lowercase() ?: ""
@@ -171,7 +186,7 @@ class OrderListFragment : Fragment() {
             }
 
             "pengiriman" -> {
-                // Tab 3: Pengiriman
+                // Tab 4: Pengiriman
                 // Hanya untuk Paket
                 allOrders.filter { order ->
                     val status = order?.status?.lowercase() ?: ""
@@ -187,7 +202,7 @@ class OrderListFragment : Fragment() {
             }
 
             "selesai" -> {
-                // Tab 4: Selesai
+                // Tab 5: Selesai
                 // Untuk COD & Paket: Gagal Dan Diterima
                 allOrders.filter { order ->
                     val status = order?.status?.lowercase() ?: ""
