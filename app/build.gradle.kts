@@ -30,12 +30,12 @@ android {
                 getDefaultProguardFile("proguard-android-optimize.txt"),
                 "proguard-rules.pro"
             )
-            buildConfigField("String", "BASE_URL", "\"http://85.211.245.52:8080/\"")
+            buildConfigField("String", "BASE_URL", "\"http://178.83.181.103:8080/\"")
             buildConfigField("String", "RAJA_ONGKIR_API_KEY", "\"OUABjo6m546d081381ab903awCd8Yqpc\"")
         }
 
         getByName("debug") {
-            buildConfigField("String", "BASE_URL", "\"http://85.211.245.52:8080/\"")
+            buildConfigField("String", "BASE_URL", "\"http://178.83.181.103:8080/\"")
             buildConfigField("String", "RAJA_ONGKIR_API_KEY", "\"OUABjo6m546d081381ab903awCd8Yqpc\"")
         }
     }
